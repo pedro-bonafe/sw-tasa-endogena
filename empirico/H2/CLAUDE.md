@@ -89,13 +89,24 @@ away further.
 - Check any new control's actual date coverage before using it (`dolar_ccl` only from 2017 vs.
   `dolar_informal` from 2002 — cost H1 an entire round of premature conclusions).
 
-## Next steps (priority order, from `hallazgos.md` 2026-12-01)
+**Update (2026-12-01, same day, notebook §5–§8):**
+- **Population fix:** `ell_t_pc` (= `ell_t_bcra_real_ipc_empalmado`, no second division)
+  changes nothing.
+- **FBKF deflator matters:** the three consumer-price-deflated FBKF series correlate only
+  0.15–0.23 with `fbkf_trimestral_real_deflactor_indec`, the true real investment. With the
+  INDEC deflator the stock's positive sign **disappears** in pooled and pre-2019 samples; v1's
+  "wrong sign" was mostly the relative price of capital goods. The real-rate effect stays
+  negative with all four deflators, and is sharpest with INDEC (p<0.001 everywhere). Proposed:
+  INDEC-deflated FBKF as H2's main dependent.
+- **Horizon LP h=0..8, shock in Δ:** the rate→FBKF (INDEC) channel survives and persists
+  pre-2019. It is not detected in `cepo_ii+bandas` (n 22→14, low power).
+- **Credit←Δstock in `cepo_ii+bandas`:** negative at all horizons, but **vanishes when cut at
+  2023-Q4**. It is identified only by the 2024–26 unwind, so it belongs to H9, not H2.
 
-Done 2026-12-01: rate as shock, private credit as dependent, Newey-West everywhere.
+## Next steps (priority order, from `hallazgos.md` 2026-12-01, second entry)
 
-1. Take the price-vs-quantity split to the thesis director.
-2. Fix the double population division in `ell_t_percapita`; confirm nothing changes.
+1. Take to the thesis director: (i) the INDEC deflator switch, and (ii) that the
+   credit/quantity channel is H9 evidence, not H2.
+2. If approved, re-run §3 (confounders) with INDEC-deflated FBKF as the main dependent.
 3. Cover the REM gap with an alternative expectations measure (e.g. UTDT survey) as a separate
    robustness check, not as a fill.
-4. Horizon local projections $h=1..H$ with the rate shock in first differences.
-5. Vary the FBKF deflator.

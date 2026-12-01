@@ -169,6 +169,70 @@ todo capturada); no se varió el deflactor de FBKF.
 4. Proyecciones locales $h=1..H$ con el shock de tasa en primera diferencia (lección de H1).
 5. Variar el deflactor de FBKF (pendiente desde v1).
 
+## 2026-12-01 (misma sesión) — Población, deflactor y test de horizontes (`analisis_tasa_real.ipynb` §5–§8)
+
+Cierra los pasos 2, 4 y 5 de la entrada anterior. Tablas: `resultados/h2_fbkf_deflactores.csv`,
+`resultados/h2_proyecciones_locales.csv`. Figura: `fig_h2_proyecciones_locales.png`.
+
+**Doble división por población (§5): corregida, no cambia nada.** `ell_t_pc` =
+`ell_t_bcra_real_ipc_empalmado` tal cual (correlación 0.998 con la versión v1). FBKF agrupada:
++0.00188 → +0.00207 (p_nw 0.020 → 0.016); las sub-muestras quedan iguales. De acá en adelante
+se usa `ell_t_pc`.
+
+**Deflactor de la FBKF (§6): el hallazgo más importante de la tanda.** Especificación base,
+efecto en % de la media por un desvío (p_nw):
+
+| Deflactor | Shock | Agrupada | Post-default+Cepo I+Flot. | Cepo II+Bandas |
+|---|---|---|---|---|
+| IPC empalmado (v1) | tasa real | −5.6 % (0.011) | −2.9 % (0.015) | −8.1 % (<0.001) |
+| IPC empalmado (v1) | stock | +7.0 % (0.016) | +4.4 % (<0.001) | +8.1 % (<0.001) |
+| **Deflactor FBKF INDEC** | **tasa real** | **−4.6 % (<0.001)** | **−6.0 % (<0.001)** | **−6.5 % (<0.001)** |
+| **Deflactor FBKF INDEC** | **stock** | −0.7 % (0.48) | +0.2 % (0.81) | +5.6 % (0.019) |
+
+IPC oficial y CER dan lo mismo que el IPC empalmado. Las tres versiones deflactadas por precios al
+consumidor correlacionan apenas 0.15–0.23 con la FBKF real de Cuentas Nacionales: miden inversión
+nominal en unidades de consumo, así que mezclan cantidad con el precio relativo de los bienes de
+capital (muy atado al tipo de cambio). **El "signo equivocado" del stock en v1 era en buena parte
+ese precio relativo**: con la FBKF real de INDEC desaparece, salvo en `cepo_ii+bandas`. **La tasa real
+sigue negativa y significativa con los cuatro deflactores.** Propuesta: adoptar la FBKF deflactada
+por INDEC como dependiente principal de H2.
+
+**Proyecciones locales h=0…8 con el shock en primeras diferencias (§7).** Este es el test que hundió
+a H1. Especificación: $Y_{t+h}$ sobre $\Delta s_{t-1}$, $\Delta s_{t-2}$, $Y_{t-1}$, EMAE$_{t-1}$,
+ITCRM$_{t-1}$, con Newey-West de $\max(4,h+1)$ rezagos.
+
+| Dependiente ← shock (Δ) | Agrupada | Post-default+Cepo I+Flot. | Cepo II+Bandas |
+|---|---|---|---|
+| FBKF (IPC) ← tasa real | **negativo** h=3…8 | negativo solo en h=0 y h=5 | nada (n 22→14) |
+| FBKF (INDEC) ← tasa real | nada | **negativo h=0…6 y h=8 (−2 % a −9 %)** | nada; h=8 positivo (n=14) |
+| Crédito ← tasa real | nada | solo h=1 | nada |
+| Crédito ← stock | nada | **positivo** h=0…5 | **negativo h=0…8 (hasta −16 %)** |
+
+- **El canal de tasa sobre la inversión sobrevive al test de horizontes**, a diferencia de H1, pero
+  no en todas partes. Es nítido y persistente antes de 2019 con la FBKF real de INDEC. En
+  `cepo_ii+bandas` no se detecta, aunque con 14–22 observaciones la ausencia de evidencia dice poco.
+- **El canal de cantidad sobre el crédito en `cepo_ii+bandas` depende de un solo episodio.** En Δ es
+  negativo y significativo en los nueve horizontes. Pero **cortando en 2023-Q4 (antes del desarme)
+  desaparece** (n 18→10; signos alternados, el único significativo grande es h=4 *positivo*). Lo
+  identifica el desarme de LELIQ y pases 2024–2026, que es exactamente el evento de H9 y que en la
+  serie agregada se confunde con la desinflación y la remonetización. No es evidencia independiente
+  de H9.
+- El shock en nivel reproduce el artefacto de H1 (coeficientes que crecen con $h$; p. ej.
+  crédito ← nivel de tasa en `cepo_ii+bandas`, de +2 % a +27 %). No se usa.
+
+**Estado de H2 tras esta tanda:** el resultado presentable es **tasa real ex ante → FBKF real
+negativa**. Es robusto en el impacto (todas las muestras, deflactores y confusores) y persistente en
+horizontes antes de 2019. El stock de deuda no tiene un efecto propio robusto sobre la inversión, y
+sobre el crédito solo lo tiene a través del episodio 2024–2026, que pasa a H9.
+
+**Próximos pasos:**
+
+1. Llevar al director: (i) la adopción del deflactor INDEC y (ii) que el canal de cantidad sobre el
+   crédito es H9, no H2.
+2. Re-correr las tablas de §3 (confusores) con la FBKF deflactada por INDEC como dependiente
+   principal, si el director lo aprueba.
+3. Cubrir el hueco del REM con una medida alternativa de expectativas (sigue pendiente).
+
 ## Gaps conocidos
 
 **Gap conocido, no resuelto:** el proxy "ideal" de *crowding-out* del plan (participación de

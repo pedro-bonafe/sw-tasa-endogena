@@ -63,7 +63,7 @@ cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_ev
 |---|---|---|
 | `empirico/H1/analisis_datos_completo.ipynb` | H1: deuda → tasa | (en el notebook) |
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
-| `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
+| `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8 | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
 | `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
@@ -73,7 +73,7 @@ Los resultados y su interpretación están en el `hallazgos.md` de cada hipótes
 | Figura (`proyecto_final_macro3/figuras/`) | La genera |
 |---|---|
 | `fig1_motivacion.{pdf,png}` | `python proyecto_final_macro3/codigo/fig1_motivacion.py` |
-| `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png` | `empirico/H2/analisis_tasa_real.ipynb` |
+| `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
 | `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
 
 Compilación del paper, desde `proyecto_final_macro3/`:

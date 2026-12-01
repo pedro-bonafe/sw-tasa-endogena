@@ -27,7 +27,7 @@ from their own folder; they write tables to `H*/resultados/` and paper figures t
 | # | Hypothesis | Model equation | Predicts | Status |
 |---|---|---|---|---|
 | H1 | Debt raises the interest rate/sovereign spread | $r_t = \bar r + \phi\, b_{t-1}$ | $\phi>0$ | In progress — see `H1/CLAUDE.md` |
-| H2 | Rate depresses investment/activity, feeding back into deficit | $d_t = \bar d + \gamma\, r_t$ | $\gamma>0$ | In progress — ex-ante real rate gives the predicted negative sign on FBKF; debt stock doesn't (separate channel). See `H2/CLAUDE.md` |
+| H2 | Rate depresses investment/activity, feeding back into deficit | $d_t = \bar d + \gamma\, r_t$ | $\gamma>0$ | Mostly done: ex-ante real rate → FBKF negative, robust incl. deflators and Δ-shock horizon LPs (pre-2019). The stock's positive sign was mostly an FBKF-deflator artifact. See `H2/CLAUDE.md` |
 | H3 | More sterilization reduces fiscal space | $b^*_{\max}(z)$ decreasing in $z$ | High-$z$ periods precede debt-stress episodes | Not started |
 | H4 | Stability vs. structural-instability regimes exist | $\gamma\phi \lessgtr 1$ | Estimated $\hat\gamma\hat\phi$ crosses 1 in identifiable sub-periods | Not started |
 | H5 | Treasury debt "contaminates" the BCRA's own funding cost | Cross term $\frac{\phi}{1+n}b_{t-1}^T \ell_{t-1}$ | LELIQ/Pases rate responds to Treasury debt too | Not started (data ready except jun-2010/sep-2012 gap) |

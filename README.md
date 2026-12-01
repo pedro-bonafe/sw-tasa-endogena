@@ -8,6 +8,22 @@ derivado para Macroeconomía III (UCEMA).
 
 Este README explica **cómo reproducir cada número y cada figura** a partir de las fuentes.
 
+## Replicación de punta a punta (resumen)
+
+Todos los comandos se corren desde la raíz del repositorio salvo donde se indica `cd`.
+
+| Paso | Qué hace | Comando | Salida |
+|---|---|---|---|
+| 1. Descarga | Series del BCRA, fuentes externas y balances por banco | ver [Paso 1](#paso-1--datos-opcional-los-paneles-ya-están-versionados) | `empirico/datos/{bcra,externas}/*.csv` |
+| 2. Paneles | Armoniza y valida | `cd empirico/datos && python paneles/armonizar_datos.py && python validar_datos.py` | `empirico/datos/paneles/panel_*.csv` |
+| 3. Notebooks | Estimaciones de H1, H2 y H9 | ver [Paso 2](#paso-2--estimaciones) | `empirico/H*/resultados/*.csv`, `proyecto_final_macro3/figuras/fig_h*.png` |
+| 4. Tablas y figuras del paper | Tablas LaTeX desde los CSV y Figura 1 | `python proyecto_final_macro3/codigo/tablas_paper.py` y `python proyecto_final_macro3/codigo/fig1_motivacion.py` | `proyecto_final_macro3/tablas/*.tex`, `figuras/fig1_motivacion.{pdf,png}` |
+| 5. Paper | Compila | `cd proyecto_final_macro3 && pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper` | `proyecto_final_macro3/paper.pdf` |
+
+Los paneles (paso 2) están versionados, así que los pasos 3 a 5 reproducen exactamente el paper sin volver a
+descargar nada. El orden importa: las tablas del paper (paso 4) leen los CSV que escriben los notebooks
+(paso 3).
+
 ## Estructura
 
 | Carpeta | Contenido |
@@ -26,6 +42,9 @@ Este README explica **cómo reproducir cada número y cada figura** a partir de 
   ```
 - **LaTeX** (MiKTeX o TeX Live) con `pdflatex`, `biber` (manuscrito de tesis) y `bibtex` (paper de
   Macro III).
+- **7-Zip** (`7z.exe` en el PATH o en `C:/Program Files/7-Zip`), solo para descargar los balances
+  por banco. Los `.7z` mensuales (~1,2 GB en total) se guardan en `empirico/datos/bcra/entidades_crudos/`
+  (no versionado) o en la carpeta que indique la variable `BCRA_ENTIDADES_CRUDOS`.
 - **`FRED_API_KEY`** como variable de entorno, solo para descargar la tasa Fed y el VIX. Sin ella, el
   script de descarga saltea esas dos series y sigue.
   ```powershell
@@ -34,8 +53,9 @@ Este README explica **cómo reproducir cada número y cada figura** a partir de 
 
 ## Paso 1 — Datos (opcional: los paneles ya están versionados)
 
-Los paneles `empirico/datos/paneles/panel_{diario,mensual,trimestral}.csv` están en el repositorio y
-son **la base exacta que usan todos los resultados** (versión del 27-sep-2026). Volver a descargar
+Los paneles `empirico/datos/paneles/panel_{diario,mensual,trimestral}.csv` y el panel por banco
+`panel_bancos_mensual.csv` están en el repositorio y son **la base exacta que usan todos los resultados**
+(agregados: versión del 27-sep-2026; bancos: 2021-01 a 2026-08, descargado el 1-dic-2026). Volver a descargar
 puede cambiar los números, porque las fuentes revisan datos preliminares. Para reconstruirlos, corré
 cada script **desde su propia carpeta**:
 
@@ -53,12 +73,18 @@ La metodología de cada etapa está en `empirico/datos/*/metodologia_*.md`.
 
 ## Paso 2 — Estimaciones
 
-Cada notebook lee solo los paneles. Ejecución headless, desde la carpeta del notebook:
+Cada notebook lee solo los paneles. Ejecución headless, desde la carpeta de cada notebook (las rutas
+internas son relativas):
 
 ```
-cd empirico/H2 && jupyter nbconvert --to notebook --execute --inplace analisis_tasa_real.ipynb
+cd empirico/H1 && jupyter nbconvert --to notebook --execute --inplace analisis_datos_completo.ipynb
+cd ../H2       && jupyter nbconvert --to notebook --execute --inplace analisis_datos.ipynb
+                  jupyter nbconvert --to notebook --execute --inplace analisis_tasa_real.ipynb
 cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_eventos_agregado.ipynb
+                  jupyter nbconvert --to notebook --execute --inplace estudio_eventos_bancos.ipynb
 ```
+
+Tiempos aproximados: H1 30 s, cada H2 15–30 s, H9 agregado 15 s, H9 por banco 2 minutos.
 
 | Notebook | Qué estima | Salidas |
 |---|---|---|
@@ -66,7 +92,7 @@ cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_ev
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
 | `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8 | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
 | `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
-| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva | `H9/resultados/h9_bancos_*.csv`, `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` |
+| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva; reasignación entre bancos (cocientes de fondeo, terciles de exposición, crédito sobre depósitos) | `H9/resultados/h9_bancos_*.csv` (incl. `h9_bancos_reasignacion_*.csv`), `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 
@@ -95,7 +121,7 @@ El texto y las tablas del documento están en `empirico/documento/contenido.py`.
 | `tablas/*.tex` (tablas del paper) | `python proyecto_final_macro3/codigo/tablas_paper.py` (lee los CSV de `empirico/H*/resultados/`) |
 | `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
 | `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
-| `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` | `empirico/H9/estudio_eventos_bancos.ipynb` |
+| `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` | `empirico/H9/estudio_eventos_bancos.ipynb` |
 
 Compilación del paper, desde `proyecto_final_macro3/`:
 

@@ -39,6 +39,12 @@ private real credit ends well above both counterfactuals after jul-2024, but the
 - Status: link 1 is null/negative at bank level with a strong first stage. Links 2–3 are
   deprioritized.
 
+**Reallocation across banks (2026-12-02, §9):** exposed banks' credit/deposit ratio didn't move;
+deposit and credit shares moved *away* from the high-exposure tercile (−7.8 / −3.7 pp) toward the
+middle one; across banks Δcredit = 0.49·Δdeposits and exposure adds nothing. Defensible paper wording:
+"credit followed deposits, not freed balance sheets" — not a blanket "no quantity channel" (the
+control group received deposits, SUTVA fails, but in the direction opposite to hiding one).
+
 Pending: take the H2 + H9 synthesis to the director; optionally decompose which demand
 deposits left (payroll vs. corporate) against wallet/MMF growth.
 

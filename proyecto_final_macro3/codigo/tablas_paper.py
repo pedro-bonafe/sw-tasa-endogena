@@ -151,7 +151,7 @@ def tabla_h1():
         r"Proyección local, stock en diferencias & EMBI & 2019--2026 & n.s. en $h=1,\dots,20$ \\ \addlinespace",
         r"Todas las especificaciones & Pases 1 día & todas & n.s. ($p\geq0{,}054$) \\",
     ]
-    guardar("tabA_h1.tex", r"""\begin{table}[h]
+    guardar("tabA_h1.tex", r"""\begin{table}[htbp]
 \centering\small
 \caption{La deuda remunerada y la tasa de interés ($\phi$)}\label{tab:h1}
 \footnotesize
@@ -190,7 +190,7 @@ def tabla_deflactores_credito():
         x = cr[cr["shock"] == shock].set_index("muestra")
         celdas += [cel(x.loc[m, "efecto_%media"], x.loc[m, "p_nw"]) for m in MUESTRAS]
     filas.append("Crédito privado (deflactor IPC) & " + " & ".join(celdas) + r" \\")
-    guardar("tabA_deflactores.tex", r"""\begin{table}[h]
+    guardar("tabA_deflactores.tex", r"""\begin{table}[htbp]
 \centering\small
 \caption{Robustez de H2: deflactores de la inversión y crédito como dependiente}\label{tab:deflactores}
 \begin{threeparttable}
@@ -231,7 +231,7 @@ def tabla_its():
     filas += [f"{c} & " + " & ".join(v) + r" \\" for c, v in controles]
     dw = " & ".join(num(its[its["especificacion"] == e]["dw"].iloc[0], 2) for e in esps)
     filas.append(f"Durbin-Watson & {dw} \\\\")
-    guardar("tabA_its.tex", r"""\begin{table}[h]
+    guardar("tabA_its.tex", r"""\begin{table}[htbp]
 \centering\small
 \caption{El desarme en la serie agregada: series de tiempo interrumpidas}\label{tab:its}
 \begin{threeparttable}
@@ -278,7 +278,7 @@ def tabla_fondeo_exposicion():
             x = al[(al["exposición"] == expo) & (al["dependiente"] == dep)].iloc[0]
             filas.append(r"\quad\quad " + nd + " & "
                          + " & ".join(cel(x[f"_coef {t}"], x[f"_p {t}"]) for t in TRAMOS) + r" \\")
-    guardar("tabA_fondeo.tex", r"""\begin{table}[h]
+    guardar("tabA_fondeo.tex", r"""\begin{table}[htbp]
 \centering\small
 \caption{El desarme banco por banco: fondeo y exposición alternativa}\label{tab:fondeo}
 \begin{threeparttable}

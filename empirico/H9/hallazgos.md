@@ -198,3 +198,59 @@ director tal cual.
    cuentas corrientes de empresas) y cruzar con la expansión de las billeteras/FCI money market.
 3. Eslabones 2–3 (crédito → actividad → recaudación) pierden prioridad: sin eslabón 1 identificado a
    nivel banco, solo quedan como descripción agregada.
+
+## 2026-12-02 — Reasignación entre bancos: ¿el DiD subestima un canal de cantidad a nivel sistema? (`estudio_eventos_bancos.ipynb` §9)
+
+Pregunta: si los depósitos que perdieron los bancos expuestos se fueron a los no expuestos y esos prestaron
+más, el grupo de control está contaminado (SUTVA) y el DiD relativo podría esconder un canal de cantidad a nivel
+sistema. Mismo panel (61 entidades, ene-22..ago-26), exposición de nov-23, efectos fijos, controles × mes,
+ponderación por activo y errores agrupados que la Tabla 2 del paper. Tablas:
+`resultados/h9_bancos_reasignacion_{did,terciles,regresion}.csv`. Figura:
+`../../proyecto_final_macro3/figuras/fig_h9_reasignacion.png`.
+
+**1. Cocientes de fondeo (DiD por tramo, por desvío de exposición):**
+
+| Dependiente | dic-23..jun-24 | jul-24..jun-25 | jul-25..ago-26 |
+|---|---|---|---|
+| Crédito / depósitos (pp) | −0,9 [−5,1; +3,4] | −1,7 [−6,0; +2,6] | +1,7 [−3,4; +6,7] |
+| Crédito / (depósitos + PN) (pp) | −0,3 | −0,9 | +0,9 |
+| 100·log depósitos reales | −0,3 | −6,6 | −14,7 (p=0,11) |
+| 100·log crédito real | −4,7 | −7,7 (p=0,10) | −7,2 |
+
+Los cocientes se estiman en las 48 entidades con depósitos ≥ 40 % del activo en nov-23 (98,3 % del activo de la
+muestra). Las financieras de automotrices (Mercedes-Benz, Toyota, RCI, FCA, etc.) casi no captan depósitos y
+su cociente llega a miles o millones de puntos; con ellas adentro el intervalo era de ±19.000 pp. Mediana del
+cociente en nov-23: 38 %. **Ningún cociente se mueve**: los expuestos no usaron el balance liberado para prestar
+más allá de su fondeo.
+
+**2. Participación por tercil de exposición en el total del panel (%):**
+
+| | Tercil | nov-23 | jun-25 | ago-26 | Δ nov-23→ago-26 |
+|---|---|---|---|---|---|
+| Depósitos | bajo (0–12 % de E) | 11,4 | 13,4 | 13,5 | +2,1 |
+| | medio (12–29 %) | 62,0 | 66,0 | 67,8 | +5,8 |
+| | alto (32–65 %) | 26,6 | 20,5 | 18,7 | **−7,8** |
+| Crédito | bajo | 14,7 | 15,5 | 14,9 | +0,2 |
+| | medio | 64,4 | 67,3 | 68,0 | +3,6 |
+| | alto | 20,9 | 17,2 | 17,2 | **−3,7** |
+
+Hubo reasignación, pero **en contra** de los expuestos: el tercil alto pierde depósitos y crédito, y lo gana
+sobre todo el tercil medio. El tercil bajo gana depósitos pero casi nada de crédito. La pérdida de crédito del
+tercil alto ocurre entre dic-23 y mar-24; la de depósitos, sobre todo desde jul-24.
+
+**3. ¿El crédito siguió al fondeo?** Entre bancos, Δ crédito (pp del activo de nov-23, nov-23→ago-26) sobre Δ
+depósitos: **0,49** (EE 0,08, p<0,001, R² = 0,45, ponderado). Agregando la exposición, el coeficiente de
+depósitos no cambia (0,49) y el de exposición es nulo (−0,1, p = 0,95). Sin ponderar: 0,18 (n.s.). Por tercil
+(ponderado): bajo +26,2 pp de depósitos y +29,9 de crédito; medio +26,9 y +34,3; alto −5,8 y +16,1.
+
+**Qué cambia para la conclusión del paper:**
+
+- Se sostiene: **"no hubo reasignación hacia los bancos liberados"**. El fondeo se fue de los bancos expuestos y
+  su crédito lo siguió; condicionando en depósitos, haber tenido LELIQ y pases no suma crédito.
+- **No** se puede afirmar a secas "no hubo canal de cantidad": el DiD es relativo y el control recibió
+  depósitos (SUTVA no se cumple). Pero el movimiento va en la dirección opuesta a la que escondería un canal de
+  cantidad: no hay indicio de que el balance liberado se haya convertido en crédito en otro lado. La frase
+  defendible para el paper es **"el crédito siguió a los depósitos, no al balance liberado"**.
+- Advertencia de composición: el tercil alto está dominado por Provincia de Buenos Aires, Ciudad, Credicoop e
+  Hipotecario, y el medio por el Nación y los grandes privados. Parte de la caída de depósitos del tercil alto
+  son depósitos del sector público (§7), que bajaron con el ajuste fiscal.

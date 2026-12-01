@@ -31,3 +31,6 @@ venv/
 Thumbs.db
 desktop.ini
 ~$*
+
+# --- Balances por entidad del BCRA: .7z crudos (~17 MB/mes), se regeneran con el script ---
+empirico/datos/bcra/entidades_crudos/

@@ -19,6 +19,16 @@ descargar_series_bcra.py      descargar_fuentes_           armonizar_datos.py   
   `idVariable` → model notation (AT_t, M_t, ℓ_t components) and which hypothesis (H1–H8) it
   feeds. Outputs `series_bcra_{long,wide}.csv` + `diccionario_variables_bcra.csv` in the same
   folder. Methodology detail: `bcra/metodologia_datos_bcra.md`.
+- **`bcra/descargar_balances_entidades.py`** (H9, added 2026-12-01) — bank-by-bank monthly
+  balance sheets from the BCRA's "Información de Entidades Financieras" open-data `.7z`
+  (one per month, ~17 MB). URLs come from an internal API the public page uses
+  (`/api/endpoints/informacion-entidades.php?action=fechas|archivos`). Reads only
+  `Entfin/Tec_Cont/{baldet,balres}/COMPLETO.TXT`. The docstring maps which chart-of-accounts
+  codes are LELIQ/NOTALIQ/pases/LEFI/public securities. Needs 7-Zip. Raw `.7z` cache is
+  gitignored and relocatable with `BCRA_ENTIDADES_CRUDOS`. Writes
+  `bcra/balances_entidades_long.csv` and a **separate bank × month panel**
+  `paneles/panel_bancos_mensual.csv`, which is not merged by `armonizar_datos.py`. Some months
+  contain an entity's previous-month balance; these are flagged in `fecha_balance`.
 - **`externas/descargar_fuentes_externas.py`** — pulls EMBI/brecha cambiaria (ambito.com
   unofficial JSON endpoints, must paginate by calendar year or long ranges 400), FBKF/población/IPC
   Mendoza (`apis.datos.gob.ar/series`), IPMP (static BCRA Excel), Fed funds rate + VIX (FRED,

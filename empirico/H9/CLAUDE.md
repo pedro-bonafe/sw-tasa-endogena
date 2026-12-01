@@ -15,8 +15,22 @@ Full work plan, phases and data list: **`plan_trabajo_crowding_in.md`** (this fo
 Breaks at dic-2023 and jul-2024, controls inflation + EMAE, NW(6). Clean placebo pre-trend;
 private real credit ends well above both counterfactuals after jul-2024, but the size
 (+38 to +119 log pts by may-2026) depends on whether the counterfactual extrapolates the
-2022–23 trend, and the aggregate series can't separate the two break dates. Motivation only —
-the bank-level design and the consolidated treatment (data collection) are still pending.
+2022–23 trend, and the aggregate series can't separate the two break dates. Motivation only.
+
+**Bank-level design done (2026-12-01, `estudio_eventos_bancos.ipynb`; data from
+`../datos/bcra/descargar_balances_entidades.py` → `../datos/paneles/panel_bancos_mensual.csv`):**
+- 61 banks, exposure = (LELIQ + NOTALIQ + BCRA repos) / assets in nov-23.
+- The first stage is strong. More exposed banks lost ~11 pp of assets in BCRA debt. Only part was
+  replaced by Treasury paper, so total public debt fell 7–10 pp.
+- **No differential credit expansion** (credit in pp of assets: CI rules out more than ~20 %
+  pass-through, asset-weighted). Exposed banks **shrank deposits** instead.
+- The 2024–26 credit boom is common to all banks (absorbed by month FE). This is evidence
+  *against* the quantity channel as framed.
+- Consolidated treatment at the system level: public debt went 32 % → 26 % of bank assets.
+  Most LEFI holdings are booked in generic public-securities accounts.
+
+Pending: deposit split (plazo fijo vs vista), alternative exposure (2023 average), and links
+2–3 (activity, tax revenue).
 
 ## Treatment timeline (dates verified 2026-11-30 against BCRA releases and press)
 

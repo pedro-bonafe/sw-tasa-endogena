@@ -44,6 +44,7 @@ cd empirico/datos/bcra      && python descargar_series_bcra.py
 cd ../externas              && python descargar_fuentes_externas.py
                                python descargar_deuda_tesoro.py
                                python actualizar_indec_hacienda.py   # y los demás actualizar_*.py
+cd ../bcra                  && python descargar_balances_entidades.py  # H9: balances por banco (requiere 7-Zip)
 cd ../paneles               && python armonizar_datos.py
 cd ..                       && python validar_datos.py               # sale con código 1 si hay errores
 ```
@@ -65,6 +66,7 @@ cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_ev
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
 | `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8 | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
 | `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
+| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23) → crédito, deuda pública y depósitos | `H9/resultados/h9_bancos_*.csv`, `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 
@@ -75,6 +77,7 @@ Los resultados y su interpretación están en el `hallazgos.md` de cada hipótes
 | `fig1_motivacion.{pdf,png}` | `python proyecto_final_macro3/codigo/fig1_motivacion.py` |
 | `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
 | `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
+| `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` | `empirico/H9/estudio_eventos_bancos.ipynb` |
 
 Compilación del paper, desde `proyecto_final_macro3/`:
 

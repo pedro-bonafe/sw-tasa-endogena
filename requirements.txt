@@ -8,3 +8,5 @@ openpyxl==3.1.5      # pd.read_excel de los Excel estáticos del BCRA (IPMP, ITC
 nbconvert==7.17.2    # ejecución headless de los notebooks
 nbformat
 ipykernel
+nbclient==0.11.0     # ejecución de las copias de notebooks para el documento de trabajo
+mistune==3.4.0       # markdown -> HTML en el documento de trabajo

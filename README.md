@@ -70,6 +70,23 @@ cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_ev
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 
+### Documento de trabajo empírico
+
+`empirico/documento/documento_trabajo_empirico.html` reúne todo lo anterior en una sola página: el
+documento de trabajo (modelo, datos, resultados de H1, H2 y H9, vínculo con la teoría) con tablas en
+LaTeX, más los cinco notebooks completos. Se regenera con
+
+```
+python empirico/documento/armar_documento.py                 # re-ejecuta copias de los notebooks
+python empirico/documento/armar_documento.py --sin-ejecutar  # reusa las copias de documento/_ejecutados/
+```
+
+Las copias se ejecutan con una celda de estilo inyectada (`estilo_notebooks.py`: paleta y tipografía
+comunes, tablas de pandas en LaTeX); los notebooks originales no se tocan. Al ejecutarse, algunos
+notebooks vuelven a escribir las figuras de `proyecto_final_macro3/figuras/` con diferencias mínimas de
+bytes: si no hubo cambios de datos, conviene descartarlas con `git checkout -- proyecto_final_macro3/figuras/`.
+El texto y las tablas del documento están en `empirico/documento/contenido.py`.
+
 ## Paso 3 — Figuras y paper de Macroeconomía III
 
 | Figura (`proyecto_final_macro3/figuras/`) | La genera |

@@ -34,3 +34,6 @@ desktop.ini
 
 # --- Balances por entidad del BCRA: .7z crudos (~17 MB/mes), se regeneran con el script ---
 empirico/datos/bcra/entidades_crudos/
+
+# --- Documento de trabajo: copias ejecutadas de los notebooks (se regeneran) ---
+empirico/documento/_ejecutados/

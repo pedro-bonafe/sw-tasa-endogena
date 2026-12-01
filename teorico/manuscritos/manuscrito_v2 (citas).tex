@@ -1,0 +1,1240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\geometry{margin=1in}
+\usepackage{tikz}
+\usepackage{cancel}
+\usepackage{wasysym}
+\usepackage{longtable}
+\theoremstyle{plain}
+\newtheorem{proposicion}{Proposición}
+\renewcommand{\proofname}{Demostración}
+\usepackage[style=authoryear,backend=biber,maxcitenames=2,uniquename=false,uniquelist=false]{biblatex}
+\addbibresource{../referencias.bib}
+
+\title{\textbf{Modelo Sargent \& Wallace Ampliado: \\ Dinámica de Deuda, Estanflación Endógena y la Trampa de la Esterilización}}
+\author{}
+\date{}
+
+\begin{document}
+\shorthandoff{<>} % evita que babel-spanish trate "<" ">" como shorthands activos, lo cual rompe las flechas -> de los diagramas TikZ
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+El objetivo de este trabajo es analizar el comportamiento de una economía emergente como la Argentina y el impacto o capacidad de daño de una descoordinación (o coordinación negativa) entre la política monetaria y fiscal en la economía real.
+Básicamente buscamos modelar, apoyándonos en el modelo de Sargent \& Wallace (en adelante S\&W) \parencite{sargentwallace1981}, cómo el financiamiento de déficits vía endeudamiento (política monetaria restrictiva) genera una mayor acumulación de deuda per cápita y, por ende, la necesidad de una mayor emisión futura, lo cual por la anticipación de los agentes se traduce en inflación presente.
+Sino que además, la acumulación de deuda tiene un doble impacto por su efecto sobre la tasa de interés, la cual influye en la actividad económica vía crédito para la inversión, impactando finalmente en la recuperación. Una política monetaria restrictiva hoy, en un contexto de déficit fiscal, generaría no solo inflación presente, sino a su vez desinversión, caída en la actividad y contracción de la recaudación, lo que se traduce en un déficit aún más grande.
+Finalmente, analizamos un escenario donde un gobierno con una política fiscal deficitaria financiada con emisión busca esterilizar parte de esa expansión monetaria emitiendo deuda; en este caso, no solo no lograría evitar la inflación, sino que además agravaría el déficit dados los efectos causados en la actividad por los incrementos en la tasa de interés y la absorción del crédito privado. El sostenimiento de esta política genera rápidamente serios problemas de ``estanflación''.
+A diferencia de los modelos fiscalistas donde la autoridad monetaria pierde el control de la inflación al intentar combatirla \parencite{loyo1999}, aquí la suba de tasas es una consecuencia endógena de la decisión fiscal de financiar el gasto con deuda.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} Aritmética Monetarista Desagradable; dominancia fiscal; tasa de interés endógena; trampa de la esterilización; estanflación; ecuaciones en diferencias no lineales; economías emergentes; deuda cuasifiscal.
+
+\noindent\textbf{Códigos JEL:} E31, E52, E62, E63, H62, H63.
+
+\section*{Tabla de notación}
+
+\begin{longtable}{@{}p{0.22\textwidth}p{0.74\textwidth}@{}}
+\textbf{Símbolo} & \textbf{Significado} \\
+\hline
+\endhead
+\multicolumn{2}{@{}l}{\textit{Demografía y dotaciones}} \\
+$n$ & Tasa de crecimiento poblacional \\
+$N_t, N_{P,t}, N_{R,t}$ & Población total, pobres, ricos en $t$ \\
+$\alpha_1, \alpha_2$ & Dotación de los pobres (joven, viejo) \\
+$\beta$ & Dotación de los ricos (joven) \\
+$\gamma_1, \gamma_2$ & Fracciones poblacionales de jóvenes pobres ponderadas por $\alpha_1,\alpha_2$ (distinto de $\gamma$, sensibilidad del déficit) \\[0.3em]
+\multicolumn{2}{@{}l}{\textit{Precios, dinero, producción}} \\
+$P_t, Pm_t$ & Nivel de precios y su inversa (poder adquisitivo del dinero) \\
+$M_t$ & Base monetaria \\
+$K_t, Y_t, L_t$ & Capital, producto, trabajo \\
+$\delta$ & Tasa de depreciación del capital \\
+$\Omega$ & Productividad total de factores (Cobb-Douglas) \\[0.3em]
+\multicolumn{2}{@{}l}{\textit{Fiscal y deuda}} \\
+$B_t, b_t$ & Deuda pública total y per cápita ($B_t/N_t$) \\
+$G_t, T_t, D_t, d_t$ & Gasto, recaudación, déficit total y per cápita \\
+$r_t, r^k_t$ & Tasa de interés de bonos y retorno del capital (igualadas por arbitraje) \\
+$\overline{r}$ & Tasa de interés libre de riesgo (componente autónomo) \\
+$\phi$ & Sensibilidad de la prima de riesgo a la deuda: $r_t = \overline{r} + \phi\, b_{t-1}$ \\
+$\overline{d}$ & Déficit primario estructural (autónomo de la tasa) \\
+$\gamma$ & Sensibilidad del déficit a la tasa: $d_t = \overline{d} + \gamma\, r_t$ (distinto de $\gamma_1,\gamma_2$) \\
+$z$ & Fracción del déficit esterilizada con deuda en vez de emisión \\[0.3em]
+\multicolumn{2}{@{}l}{\textit{Estados estacionarios y estabilidad}} \\
+$A, B, C$ & Coeficientes de la ecuación cuadrática de movimiento de $b_t$ \\
+$b^*_{\min}, b^*_{\max}$ & Equilibrio de baja deuda (estable) y techo de deuda sostenible \\
+$z^*, z_{\max}$ & Umbrales críticos de esterilización \\
+$\mathcal{J}_1, \mathcal{J}_2 / \beta_1, \beta_2$ & Coeficientes de la linealización de segundo orden (Apéndices B-C) \\
+$\lambda_1, \lambda_2$ & Raíces del polinomio característico (siempre reales) \\
+$k, \Lambda$ & $k = (n-\overline{r})/(1+n)$; $\Lambda = 4\phi(\overline{d}+\gamma\overline{r})/(1+n)$, factor de carga de deuda y déficit (Apéndice D) \\[0.3em]
+\multicolumn{2}{@{}l}{\textit{Modelo desagregado (Apéndice E)}} \\
+$b^T_t, \ell_t$ & Deuda del Tesoro y pasivos remunerados del Banco Central, per cápita \\
+$AT_t, m_t$ & Adelantos transitorios y base monetaria real, per cápita \\
+\end{longtable}
+
+\section{Introducción y Supuestos del Modelo}
+Partimos del modelo tradicional de Sargent \& Wallace \parencite{sargentwallace1981} en el cual conviven dos tipos de agentes (Pobres y Ricos) que crecen a una tasa constante $n$, en la tradición de los modelos de generaciones traslapadas \parencite{samuelson1958,diamond1965}.
+\begin{align*}
+    N_{P,t} &= (1+n)N_{P,t-1} \quad \text{(Pobres)} \\
+    N_{R,t} &= (1+n)N_{R,t-1} \quad \text{(Ricos)} \\
+    N_t &= N_{P,t} + N_{R,t} \quad \text{(Población total)}
+\end{align*}
+
+Los agentes viven dos períodos por ende en cada período hay agentes Jóvenes ($Y$) y Ancianos ($O$).
+\begin{align}
+    N_{P,t} &= N_P^Y + N_P^O \quad \text{(Pobres)} \\
+    N_{R,t} &= N_R^Y + N_R^O \quad  \text{(Ricos)} \\
+\end{align}
+
+
+A su vez los agentes tienen dotaciones:
+\begin{align*}
+    [\alpha_1 ; \alpha_2] &\rightarrow \text{Dotación de los pobres} \\
+    [\beta ; 0] &\rightarrow \text{Dotación de los ricos}
+\end{align*}
+donde se cumplen las condiciones de consistencia:
+\[
+    \frac{\beta}{2} > \alpha_1 \quad \wedge \quad \frac{\beta}{2} > \alpha_2
+\]
+
+Las posibilidades de ahorro están segmentadas. Los agentes pobres solo pueden ahorrar en saldos reales (dinero), el cual rinde inversamente a la inflación (pérdida del poder adquisitivo del dinero). Los agentes ricos, por contar con dotaciones mayores, tienen acceso al ahorro en capital (que paga una tasa real $r^K$) y en bonos del gobierno (que pagan una tasa $r$). Ambos tienen una nómina mínima $\bar{k}$ y $\bar{b}$ tal que $\frac{\beta}{2} > \bar{k} > \alpha_1$, por simplicidad $\bar{k} = \bar{b}$.
+
+A su vez:
+\begin{equation}
+    Pm_{t} = \frac{1}{P_t}
+\end{equation}
+Luego, el rendimiento del dinero está dado por:
+\begin{equation}
+    \frac{Pm_{t+1}}{Pm_{t}} = \frac{P_{t}}{P_{t+1}} \rightarrow \text{inverso de la inflación}
+\end{equation}
+
+Dado que los ricos pueden ahorrar en bonos o en capital, el ahorro privado debe agotarse en estos dos instrumentos.
+\begin{equation}
+    N_Y^{R} \cdot S_Y^R = K_t + B_t
+\end{equation}
+
+Por condición de no arbitraje, la tasa de retorno de los bonos y el capital deben igualarse:
+\begin{equation}
+    E_t[1+r_{t+1}] = E_t[1+r^K_{t+1}]
+\end{equation}
+
+Si el gobierno requiere colocar más bonos, debe necesariamente desplazar al capital ($K \downarrow$), lo que eleva el rendimiento del capital $r^K$ y, por arbitraje, la tasa de interés de los bonos $r$.
+Si bien los ricos no tienen ninguna restricción al ahorro en saldos reales, no lo prefieren dado que el dinero posee una rentabilidad menor, además la función de utilidad definida no tiene, como veremos, un factor de preferencia por la liquidez.
+
+Dado que $S_{t}$ es relativamente elástico, para que $B_t \uparrow$ es necesario que $K_t \downarrow$. Por rendimientos marginales decrecientes del capital, $\frac{\partial^2 f}{\partial K^2} < 0$, por lo que al caer el capital necesariamente $\uparrow r_{t}^{K}$.
+
+Un análisis análogo implica que si el gobierno deseara colocar más bonos ante un nivel dado de ahorro, deberá reducir su precio. Siendo el precio de los bonos el inverso de su precio.
+\begin{equation*}
+    PB_t = \frac{1}{1+r_t^B} \rightarrow  PB_t\downarrow \iff r_t\uparrow
+\end{equation*}
+\begin{equation*}
+    \frac{\partial^2 f}{\partial K^2} < 0
+\end{equation*}
+\begin{equation*}
+    \text{Por FOC} \quad \frac{\partial f}{\partial K} = r_t^K \implies \uparrow r_t^K \iff \downarrow K_t
+\end{equation*}
+
+\section*{Problema de las Firmas}
+
+Siendo una economía con producción que utiliza trabajo y capital como factores, las firmas maximizan beneficios invirtiendo en capital y contratando trabajo hasta que la productividad marginal se iguale al costo marginal.
+
+\begin{equation*}
+\rightarrow Y_t = \Omega \cdot K_t^\alpha \cdot L_t^{(1-\alpha)} \quad \rightarrow \Pi_t = \Omega K_t^\alpha \cdot L_t^{(1-\alpha)} - w_t \cdot L_t - r_t^k \cdot K_t
+\end{equation*}
+
+\begin{equation*}
+\text{FOC} \quad \rightarrow \quad PmgK_t = r_t^k \quad ; \quad PmgL_t = w_t \quad
+\end{equation*}
+
+\begin{align*}
+r_t^k &\rightarrow \text{Precio del capital} \\
+w_t &\rightarrow \text{Salario}
+\end{align*}
+
+
+
+\begin{equation*}
+K_t^* = \frac{\alpha}{(1-\alpha)} \cdot \frac{L_t \cdot w_t}{r_t} \quad \longrightarrow \quad \frac{\partial K_t}{\partial r_t^k} < 0 \quad
+\end{equation*}
+
+Del problema de la firma se desprende la función de acumulación de capital. Dado que la firma maximizadora invertirá en la medida que $Pmg k_t > r_t^k$, la productividad que brinda una unidad adicional de capital sea mayor que su precio. Por lo tanto, dado que el capital se deprecia a una tasa $\delta$:
+
+\begin{equation*}
+\bullet \ K_{t+1} = (1-\delta) K_t + I_t \quad \text{y} \quad I_t = f(r_t^k)
+\end{equation*}
+
+Por condición de arbitraje, el rendimiento neto del capital debe ser igual al rendimiento de los bonos de deuda del gobierno:
+\begin{equation*}
+(1+r) = (1+r^k)
+\end{equation*}
+
+\begin{equation*}
+\Rightarrow \quad K_{t+1} = (1-\delta) K_t + f(r^k) = (1-\delta) K_t + f(r)
+\end{equation*}
+
+\begin{equation*}
+\bullet \ Y_t = Y(I_t) \rightarrow Y_t = Y(f(r_t)) \rightarrow Y_t = \psi(r_t) \quad \text{con } \frac{\partial \psi}{\partial r} < 0 \quad \begin{minipage}{4.2cm}
+\tiny \hfill ya que la inversión de hoy se decide en función del interés hoy afectando la \textbf{\color{red}dotación de capital de mañana}.
+\end{minipage}
+\end{equation*}
+
+Si bien la forma conceptualmente más consistente sería $Y_t = Y(f(r_{t-1})) = \psi(r_{t-1})$, lógico en un modelo de OLG, asumiremos por simplicidad matemática (evitar ecuaciones en diferencias de $2^\circ$ orden) que el efecto de la tasa de interés sobre la actividad es inmediato $\rightarrow Y_t = \psi(r_t)$. En el apéndice demostramos que se llega al mismo resultado usando $Y_t = \psi(r_{t-1})$ como correspondería.
+
+\section{Sector Gobierno}
+
+El gobierno financia sus gastos con impuestos, deuda o impuesto inflacionario o señoreaje.
+
+\begin{equation}
+G_t + B_{t-1}(1+r)= T_t + B_t + \frac{M_t - M_{t-1}}{P_t}
+\end{equation}
+
+Pero a su vez la recaudación impositiva depende de la \textit{actividad}, la cual está directamente relacionada a la inversión, crece si se invierte y decrece si no se invierte (por depreciación).
+A su vez la inversión depende inversamente de la tasa de interés.
+
+Luego el gobierno recauda vía impuestos $T_t = T(Y_t)$ con $\frac{\partial T}{\partial Y} > 0$
+\begin{equation*}
+Y_t = \psi(r_t) \text{ con } \frac{\partial \psi}{\partial r} < 0
+\end{equation*}
+
+$\rightarrow$ Por lo tanto el gobierno recauda vía impuestos: $T_t = \tau(r_t)$ con $\frac{\partial \tau}{\partial r} < 0$
+
+
+\subsection*{Definimos las relaciones deuda per cápita y déficit per cápita:}
+
+\begin{equation*}
+b_t = \frac{B_t}{N_t} \quad ; \quad d_t = \frac{D_t}{N_t}
+\end{equation*}
+
+\begin{equation*}
+B_t = G_t - \tau(r) + B_{t-1}(1+r) - \frac{M_t - M_{t-1}}{P_t}
+\end{equation*}
+
+\begin{equation*}
+\frac{B_t}{N_t} = b_t = \frac{G_t - \tau(r)}{N_t} + \frac{B_{t-1}(1+r)}{N_t} - \frac{M_t - M_{t-1}}{P_t N_t}
+\end{equation*}
+
+\begin{equation*}
+b_t = \frac{B_t}{N_t} = \frac{G_t - \tau(r)}{N_t} + \frac{(1+r)}{(1+n)} \frac{B_{t-1}}{N_{t-1}} - \frac{M_t - M_{t-1}}{P_tN_t}
+\end{equation*}
+
+\section{Problema de los agentes}
+
+\begin{equation*}
+\max U(c_y^j; c_o^j) \quad \text{s.a:} \quad
+\begin{aligned}
+c_y &= y_j - \frac{M_t}{P_t} - b_t - k_t \\
+c_o &= y_o + \frac{M_t}{P_{t+1}} + b_t(1+r) + k_t(1+r^k)
+\end{aligned}
+\end{equation*}
+
+\subsection*{Resolviendo como S\&W llegamos a que:}
+
+\begin{itemize}
+    \item La tasa a la que puede ahorrar el pobre es $\frac{Pm_{t+1}}{Pm_t} \rightarrow c_y^p = \frac{1}{2}\left(\alpha_1 + \alpha_2 (\frac{Pm_{t+1}}{Pm_t})^{-1} \right)$
+    \item Por ende el ahorro de los pobres jóvenes:
+\begin{equation*}
+    S_y^p = \alpha_1 - c_y^p = \frac{\alpha_1}{2} - \frac{\alpha_2}{2}\frac{Pm_t}{Pm_{t+1}}
+\end{equation*}
+Luego, el ahorro total de los pobres de la economía representa la demanda de saldos reales en el equilibrio del mercado de dinero:
+\begin{equation*}
+    S_Y^P \cdot N_Y^P = \frac{M_t}{P_t} = \left( \frac{\alpha_1}{2} - \frac{\alpha_2}{2}\frac{Pm_t}{Pm_{t+1}} \right)\cdot N_Y^P
+\end{equation*}
+
+
+    \begin{equation*}
+    \frac{M_t}{P_t} = \frac{1}{2}\left(\alpha_1 - \alpha_2 \frac{Pm_t}{Pm_{t+1}}\right)\cdot N_Y^P
+    \end{equation*}
+
+    \item Demanda de dinero per cápita:
+    \begin{equation}
+    \frac{M_t}{P_t N_t} = \frac{1}{2}\left(\alpha_1 \frac{N_Y^P}{N_t} - \alpha_2 \frac{N_Y^P}{N_t} \cdot \frac{Pm_t}{Pm_{t+1}}\right) = \frac{\gamma_1}{2} - \frac{\gamma_2}{2}\frac{Pm_t}{Pm_{t+1}} = \frac{\gamma_1}{2} - \frac{\gamma_2}{2}\frac{P_{t+1}}{P_t}
+    \end{equation}
+    \textit{\small * Nota: $\frac{P_{t+1}}{P_t}$ representa la inflación.}
+\end{itemize}
+
+\begin{equation*}
+\frac{M_t}{N_t} = \frac{\gamma_1}{2}P_t - \frac{\gamma_2}{2}P_{t+1} \rightarrow P_t = \left(\frac{M_t}{N_t} + \frac{\gamma_2}{2}P_{t+1}\right)\frac{2}{\gamma_1} = \frac{M_t}{N_t}\cdot \frac{2}{\gamma_1} + \frac{\gamma_2}{\gamma_1}P_{t+1}
+\end{equation*}
+
+\begin{equation}
+\hookrightarrow P_{t+1} = \frac{M_{t+1}}{N_{t+1}}\cdot \frac{2}{\gamma_1} + \frac{\gamma_2}{\gamma_1}P_{t+2} \quad \rightsquigarrow \quad \boxed{P_t = \frac{2}{\gamma_1} \sum_{j=0}^{\infty} \frac{M_{t+j}}{N_{t+j}} \cdot \left(\frac{\gamma_2}{\gamma_1}\right)^j}
+\end{equation}
+
+$\rightarrow$ El nivel de precios actual está determinado por el valor presente de la relación $\frac{M_t}{N_t}$ futura, ponderada por los ingresos de los pobres en cada período y por la proporción de los pobres en la población total.
+
+\vspace{0.5cm}
+$\rightarrow$ Además por el lado de los ricos $\rightarrow C_y^R = \frac{\beta}{2}N_y^R \rightarrow S_y^R = \frac{\beta}{2}N_y^R \rightarrow$ El cual es el máximo posible de deuda que puede colocar el gobierno.
+
+$\rightarrow$ La mayor cantidad demandada posible de bonos de deuda es igual al ahorro total de los únicos agentes que pueden ahorrar en bonos. Por ende, si $B$ crece a mayor velocidad que $n$ (tasa de crecimiento poblacional) llegamos a un límite de deuda.
+
+\subsection*{Aquí vemos dos aspectos o razones:}
+
+\begin{enumerate}
+    \item \textbf{Planteado por S y W} que es el máximo posible de ahorro de los ricos el cual sigue la ecuación de ratio de deuda per cápita:
+    \begin{equation*}
+    \bar{b}_t = \frac{B_t}{N_t} = \frac{(1+r_{t-1})}{(1+n)}\cdot \frac{B_{t-1}}{N_{t-1}} + \frac{D_t}{N_t} - \frac{M_t - M_{t-1}}{N_t P_t}
+    \end{equation*}
+    Que en estado estacionario $\dfrac{B_t}{N_t} = \dfrac{B_{t-1}}{N_{t-1}}$, por lo tanto:
+    \begin{equation*}
+    \bar{b}_t = \frac{(1+r_{t-1})}{(1+n)}\cdot \bar{b}_t + \frac{D_t}{N_t} - \frac{M_t - M_{t-1}}{N_t P_t}
+    \end{equation*}
+    Tomando $\dfrac{M_t}{P_t} = h \cdot N_t$:
+    \begin{equation*}
+    \frac{(M_t - M_{t-1})\cdot h}{M_t} = \frac{D_t}{N_t} + \frac{\bar{b}_t(r_{t-1}-n)}{(1+n)}
+    \end{equation*}
+
+Llegando a:
+\begin{equation}
+\frac{M_t - M_{t-1}}{M_t} = \left( \frac{D_t}{N_t} + \bar{b}_t \frac{(r_{t-1} - n)}{(1+n)} \right) \cdot \frac{1}{h}
+\end{equation}
+
+$\rightarrow$ Cuanto más alto sea $\bar{b}_t$, mayor será la inflación. Es decir que cuanto más deuda acumulada tengas en $\overline{T}$ mayor inflación necesitarás luego de $\overline{T}$ para financiar el flujo de déficits y mantener el ratio $\bar{b}_t$ constante.
+
+
+Aquí está el núcleo de la tesis de S\&W: a mayor deuda acumulada hasta $\overline{T}$ (estado estacionario) mayor inflación futura será necesaria para financiar los déficit fiscales, pero además por (10) dado que los agentes anticipan la inflación futura esperada en sus decisiones actuales, los precios de hoy están determinados por la inflación futura esperada, por ende una mayor inflación futura genera inflación presente. Por este motivo una política monetaria restrictiva hoy que no se coordina con una política fiscal equivalente sino que la política fiscal sostiene niveles de déficit, solo generará que una mayor parte de ese déficit deba ser financiado con deuda, luego se llega a $\overline{T}$ con un mayor stock de deuda con lo cual sería necesaria una mayor inflación para financiar el flujo de déficits futuros. Por lo tanto una política monetaria restrictiva con una política fiscal dominante y deficitaria generaría mayor inflación presente lo cual es el efecto contrario al esperado y buscado por la política monetaria.
+
+
+\vspace{0.4cm}
+Ahora bien, esa es la tesis de S\&W, nuestro planteo intenta analizar, usando el modelo de S\&W, cómo una política monetaria restrictiva también tiene efectos sobre la tasa de interés, lo cual impacta en la actividad y por ende en la recaudación complicando más el déficit fiscal.
+
+
+\item
+\vspace{0.4cm}
+Si la deuda buscara sobrepasar el límite del total de ahorro de los ricos $S_y^R = \frac{\beta}{2} N_y^R$ la oferta de deuda sería mayor a la demanda, por ende el precio de los bonos debe caer; en contrapartida sube la tasa de interés.
+
+\vspace{0.3cm}
+Como planteamos anteriormente por condición de arbitraje $(1+r) = (1+r^k)$
+\begin{align*}
+&\Rightarrow K_{t} = (1-\delta) K_t + I_t(r_t) \quad \text{(*)}\footnotemark \\
+&\Rightarrow Y_t = \psi(r_t) \rightarrow \frac{d\psi}{dr} < 0 \\
+&\Rightarrow T_t = \tau(r_t) \rightarrow \frac{dT}{dr} < 0
+\end{align*}
+\footnotetext{Lo correcto sería usar $K_{t+1} = (1-\delta)K_t + I_t(r_t)$, luego $Y_t = \psi(r_{t-1})$; $T_t = \tau(r_{t-1})$ se demuestra en el apéndice que se llega al mismo resultado.}
+
+Por lo tanto la suba de la tasa de interés de los bonos golpea la actividad y por ende la recaudación, aumentando el déficit. Como vimos esto generará un mayor endeudamiento o emisión futura para financiarlo. Tarde o temprano el gobierno deberá emitir para financiar el déficit generando inflación, por lo que dado que los agentes se anticipan, por S\&W aumenta la inflación presente. Es decir que financiar déficit fiscales con deuda pública hoy genera inflación por dos vías: o bien porque $\bar{b}_t$ se alcanzará más rápido y a un nivel más alto (tesis S\&W), o bien porque la suba de deuda incrementa la tasa de interés, vacía el mercado doméstico de deuda generando desinversión, caída de la actividad, reducción de la recaudación y por ende un mayor déficit que financiar con emisión futura, generando inflación pte S\&W.
+\end{enumerate}
+
+\vspace{0.4cm}
+Este trabajo vendría a representar una visión alternativa a la de \textcite{loyo1999}, donde se demuestra que una política agresiva del Banco Central en búsqueda de combatir la inflación mediante la suba de tasas de interés genera un círculo vicioso: la deuda del gobierno se incrementa con la suba de tasas, por lo que crece la riqueza financiera nominal de los agentes; como el fisco no la respalda con mayores superávits futuros, esa riqueza de más termina licuándose con más inflación. Para Loyo, la autoridad monetaria pierde el control del manejo de la inflación vía el manejo de las tasas.
+
+En nuestro caso el análisis es por el enfoque alternativo: el incremento del gasto público genera la previsión de necesidad de emisión futura, que como prueban S\&W, por anticipación de los agentes se traduce en inflación presente. Pero si el gobierno busca financiar ese gasto con deuda, o con una combinación de emisión y esterilización vía deuda del BC, tiene como resultado un incremento de la inflación presente (tesis S\&W) pero a su vez un incremento del déficit del gobierno por el efecto en la recaudación que genera la caída en la actividad ocasionada por la suba de tasas. Aquí no es el Central buscando combatir la inflación quien la termina acelerando, sino que la expansión del gasto financiado con deuda genera una espiral de suba de tasas, reducción de la actividad e incremento del déficit. La suba de tasas es una consecuencia --con resultados dramáticos-- de la decisión de incrementar la deuda como financiamiento del gasto.
+
+
+
+\section*{Comportamiento de la tasa de interés}
+
+S\&W plantean en su modelo una tasa de interés exógena; sin embargo aquí buscamos modelar el comportamiento del modelo con una tasa endógena. Con una curva de ahorro relativamente inelástica. Este supuesto sigue la tradición de la prima de riesgo soberano creciente con el stock de deuda \parencite{schmittgroheuribe2003}, aunque acá la simplificamos a una forma lineal (ellos usan una exponencial sobre la deuda agregada de la economía) para poder llegar a una ecuación de movimiento cuadrática cerrada.
+
+Dado que la demanda de bonos de deuda crece como máximo a tasa $n$ (tasa de crecimiento de la población y por ende del ahorro privado), si el gobierno busca incrementar su deuda a mayor velocidad y que los ahorristas decidan comprar los bonos debe ofrecer una tasa de retorno mayor ("bajar el precio"). Esto por condición de arbitraje eleva la tasa a la que se financia el capital, elevando el costo de oportunidad de la inversión.
+
+Suponiendo que la tasa de interés tiene un componente autónomo (prima libre de riesgo o tasa internacional) y un componente que como dijimos depende del stock de deuda per cápita. Si la deuda crece más que el ahorro de los ricos, el gobierno debe pagar una tasa mayor para colocarlos (oferta $>$ demanda $\rightarrow$ cae el precio de los bonos, sube la tasa).
+
+\begin{align*}
+r_t &= \overline{r} + \phi b_{t-1} \quad \longrightarrow \quad r_t = B(B_t) \text{ con } \frac{\partial B}{\partial B_t} > 0 \\
+&\quad \longrightarrow \quad \text{luego } \uparrow B_t \rightarrow \uparrow r \Rightarrow \downarrow K_t \\[0.3em]
+S_y^R \cdot N_y^R &= K_t + B_t \quad \longrightarrow \quad Pmgk_t = r_t^k \rightarrow \frac{\partial Pmgk_t}{\partial K} < 0 \\
+&\quad \rightarrow \downarrow K_t \rightarrow \uparrow r_t^k \text{ respetando la condición de arbitraje.}
+\end{align*}
+
+\begin{equation*}
+y_t = y(r) \text{ con } \frac{dy}{dr} < 0 \quad \longleftarrow \quad \text{con } \downarrow K_t \text{ cae } y_t
+\end{equation*}
+
+\begin{itemize}
+    \item Luego el déficit se vuelve endógeno ya que si la tasa sube, la actividad cae complicando la recaudación:
+    \begin{equation*}
+    d_t = \overline{d} + \gamma r_t
+    \end{equation*}
+
+    \item \begin{equation*}
+    d_t = \frac{G_t - T_t}{N_t} =  g_t - \tau_t(r_t(b_{t-1})) = \overline{d} + \gamma(\overline{r} + \phi b_{t-1})
+    \end{equation*}
+\end{itemize}
+
+\begin{equation*}
+B_t = (1 + r(B_{t-1})) B_{t-1} + G_t - \overbrace{\tau(r(b_{t-1}))}^{D_t} - \frac{M_t - M_{t-1}}{P_t} \quad \text{per cápita}
+\end{equation*}
+
+\begin{equation*}
+\frac{B_t}{N_t} = b_t = \frac{(1 + r(B_{t-1})) B_{t-1}}{N_{t-1} \cdot (1+n)} + \frac{G_t}{N_t} - \frac{\tau(r(b_{t-1}))}{N_t} - \frac{M_t - M_{t-1}}{N_t \cdot P_t}
+\end{equation*}
+
+\vspace{0.3cm}
+Si el gobierno buscara financiarse íntegramente con deuda, asumiendo una política monetaria restrictiva:
+
+\begin{equation*}
+b_t = \overbrace{\left(1 + (\overline{r} + \phi b_{t-1})\right) \cdot \frac{b_{t-1}}{1+n}}^{\text{Servicio de deuda}} + \overbrace{\vphantom{\left(\frac{b_{t-1}}{1+n}\right)} \left(\overline{d} + \gamma(\overline{r} + \phi b_{t-1})\right)}^{\text{nuevo déficit}}
+\end{equation*}
+
+\begin{equation*}
+b_t = \frac{(1 + \overline{r})}{1+n} b_{t-1} + \frac{\phi}{1+n} (b_{t-1})^2 + \overline{d} + \gamma \overline{r} + \gamma \phi b_{t-1}
+\end{equation*}
+
+\begin{equation}
+b_t = \frac{\phi}{1+n} b_{t-1}^2 + \left( \frac{1 + \overline{r}}{1+n} + \gamma \phi \right) b_{t-1} + (\overline{d} + \gamma \overline{r})\footnotemark \label{eq:quadratic}
+\end{equation}
+\footnotetext{El término $\gamma\phi\,b_{t-1}$ (proveniente del canal déficit$\to$tasa) no lleva el factor $1/(1+n)$, a diferencia del término de servicio de deuda $(1+\overline{r})/(1+n)\cdot b_{t-1}$. La razón: $b_t=B_t/N_t$ y el servicio de deuda hereda el ajuste poblacional porque $B_{t-1}/N_t = [B_{t-1}/N_{t-1}]\cdot[N_{t-1}/N_t] = b_{t-1}/(1+n)$. En cambio $d_t:=(G_t-T_t)/N_t$ ya está normalizado por la población \textit{corriente} $N_t$, no por $N_{t-1}$, así que al sumarse directamente a $b_t=B_t/N_t$ no requiere ningún ajuste adicional. Esta distinción es fácil de perder en una reformulación apurada de la restricción presupuestaria.}
+
+Obsérvese que esta ecuación anida al modelo original de S\&W como caso particular. En el límite $\phi=0$ (sin prima de riesgo soberano, tasa exógena) y $\gamma=0$ (déficit exógeno, sin retroalimentación real), la ecuación~\eqref{eq:quadratic} colapsa a
+\begin{equation*}
+b_t = \frac{1+\overline{r}}{1+n}\,b_{t-1}+\overline{d}
+\end{equation*}
+--- exactamente la ley de movimiento lineal de S\&W presentada más abajo. Las dos extensiones de este trabajo, $\phi$ y $\gamma$, son entonces los dos grados de libertad que separan este modelo del original.
+
+\begin{itemize}
+    \item Mientras en S\&W la deuda crecía linealmente, aquí lo hace mucho más rápido siguiendo una \textbf{función cuadrática}. El interés compuesto se agrava por el hecho de tener una tasa creciente sobre la deuda creciente.
+    \item El límite de deuda sostenible se vuelve mucho menor, ya no basta solo con $n > r$ sino que aun partiendo de un $\overline{r}$ bajo, \textbf{el límite se alcanza más rápidamente}.
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Definimos un espiral de la muerte:} el gobierno emite deuda para cubrir déficits $\rightarrow$ sube la tasa $\rightarrow$ recesión $\rightarrow$ cae la recaudación $\rightarrow$ aumenta el déficit $\rightarrow$ el gobierno debe emitir más deuda.
+
+    \item Aquí la restricción monetaria con déficit fiscal se vuelve doblemente contraproducente ya que no solo genera inflación futura mayor, y por ende inflación presente como concluyen S\&W, sino además se acelera esa llegada al límite de deuda por el derrumbe de la actividad, destruyendo la capacidad de pago de la economía.
+\end{itemize}
+
+\vspace{0.3cm}
+Veamos la estabilidad de la ecuación de movimiento y comparémosla con la de S\&W.
+
+\begin{itemize}
+    \item Mientras que en S\&W la ecuación de movimiento era:
+    \begin{equation*}
+    b_t = \left( \frac{1 + \overline{r}}{1 + n} \right) b_{t-1} + d \quad \rightsquigarrow \text{si el déficit se financia 100\% c/deuda, señoraje = 0}
+    \end{equation*}
+
+    En ss. $b_t = b_{t-1} = b^* \rightarrow$:
+    \begin{equation*}
+    b^* = \frac{1 + \overline{r}}{1 + n} b^* + d \;\rightarrow\; \left(1 - \frac{1 + \overline{r}}{1 + n}\right) b^* = d \;\rightarrow\; b^* \left( \frac{n - \overline{r}}{1 + n} \right) = d
+    \end{equation*}
+
+    \begin{equation*}
+    b^* = d \cdot \frac{1+n}{n-r}
+    \end{equation*}
+    Para que el equilibrio sea estable y la deuda per cápita converja a $b^*$:
+    \begin{equation*}
+    \frac{1 + \overline{r}}{1 + n} < 1 \;\Rightarrow\; \overline{r} < n
+    \end{equation*}
+    Es un equilibrio globalmente estable: no importa cuánto sea $b_{t-1}$, eventualmente converge a $b^*$.
+
+    \begin{itemize}
+        \item[] $\circ$ Si $\overline{r} > n$ el sistema explota y se llega a la aritmética desagradable.
+    \end{itemize}
+
+    \item Sin embargo, en nuestro modelo con $r$ endógena, la ecuación de movimiento es no lineal, sino que es una parábola convexa.
+\end{itemize}
+
+\begin{equation*}
+b_t = \frac{\phi}{1+n} b_{t-1}^2 + \left( \frac{1 + \overline{r}}{1+n} + \gamma \phi \right) b_{t-1} + (\overline{d} + \gamma \overline{r}) \quad \begin{minipage}{6.5cm}
+\small teniendo en cuenta que $\overline{d}$ y $\overline{r}$ son componentes exógenos al modelo, la variación en $b_t$ se da por $b_{t-1}$, $n$, $\gamma$ y $\phi$
+\end{minipage}
+\end{equation*}
+
+En estado estacionario $b_{t-1} = b_t = b^*$:
+\begin{equation*}
+b^* = \frac{\phi}{1+n} (b^*)^2 + \left( \frac{1 + \overline{r}}{1+n} + \gamma \phi \right) b^* + (\overline{d} + \gamma \overline{r})
+\end{equation*}
+
+La condición de estabilidad implica que la derivada de la función de movimiento sea menor que 1:
+\begin{equation*}
+f'(b^*) = 2 \frac{\phi}{1+n} \cdot b^* + \left( \frac{1 + \overline{r}}{1+n} + \gamma \phi \right) < 1
+\end{equation*}
+
+\begin{equation*}
+0 = \underbrace{\frac{\phi}{1+n}}_{A} (b^*)^2 + \left( \underbrace{\frac{1 + \overline{r}}{1+n} + \gamma \phi}_{B} - 1 \right) b^* + \underbrace{(\overline{d} + \gamma \overline{r})}_{C} \quad \text{buscando las raíces}
+\end{equation*}
+
+
+\begin{equation*}
+b^* = \frac{-(B-1) \pm \sqrt{(B-1)^2 - 4 \cdot A \cdot C}}{2 \cdot A} = \frac{(1-B) \pm \sqrt{(1-B)^2 - 4 \cdot A \cdot C}}{2 \cdot A}
+\end{equation*}
+
+\noindent
+\textbf{$A = \dfrac{\phi}{1+n} \rightarrow$ Factor de aceleración:} Indica qué tan rápido explota la tasa.
+
+\vspace{0.3cm}
+\noindent
+\textbf{$B = \dfrac{1 + \overline{r}}{1+n} + \gamma \phi \rightarrow$ Inercia + recesión lineal:} Indica la relación entre la acumulación de deuda y la caída en la economía.
+
+\vspace{0.3cm}
+\noindent
+\textbf{$C = \overline{d} + \gamma \overline{r} \rightarrow$ Piso de déficit estructural + costo recesivo base.}
+
+\vspace{0.4cm}
+\noindent
+\textbf{Tres escenarios posibles:}
+\begin{itemize}
+    \item \textbf{$(1-B)^2 - 4AC > 0$:} Dos soluciones, la curva corta dos veces la línea de $45^\circ$ generando dos equilibrios: $b^*_1$ (bajo) y $b^*_2$ (alto).
+    \item \textbf{$(1-B)^2 - 4AC = 0$:} La curva toca tangencialmente la línea de $45^\circ$ generando una única solución inestable (borde).
+    \item \textbf{$(1-B)^2 - 4AC < 0$:} Sin solución, la curva está totalmente por encima de la curva de $45^\circ$. La deuda explota siempre; no existe ningún nivel de deuda sostenible.
+\end{itemize}
+
+\vspace{0.5cm}
+\begin{equation*}
+b^* = \frac{(1-B) \pm \sqrt{(1-B)^2 - 4 \cdot A \cdot C}}{2 \cdot A}
+\end{equation*}
+
+\begin{equation*}
+b^* = \frac{\left(1 - \left(\dfrac{1+\overline{r}}{1+n} + \gamma \phi\right)\right) \pm \sqrt{\left(1 - \left(\dfrac{1+\overline{r}}{1+n} + \gamma \phi\right)\right)^2 - 4 \cdot \dfrac{\phi}{1+n} \cdot (\overline{d} + \gamma \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation*}
+
+Anotación marginal técnica: $\left(1 - \frac{1+\overline{r}}{1+n} = \frac{1+n - 1 - \overline{r}}{1+n} = \frac{n-\overline{r}}{1+n}\right)$
+
+\begin{equation*}
+b^* = \frac{\left(\dfrac{n - \overline{r}}{1+n} - \gamma \phi\right) \pm \sqrt{\left(\dfrac{n - \overline{r}}{1+n} - \gamma \phi\right)^2 - 4 \dfrac{\phi}{1+n} \cdot (\overline{d} + \gamma \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation*}
+
+\begin{equation}
+b^*_{\min} = \frac{\dfrac{n - \overline{r}}{1+n} - \gamma \phi - \sqrt{\left(\dfrac{n - \overline{r}}{1+n} - \gamma \phi\right)^2 - 4 \dfrac{\phi}{1+n} \cdot (\overline{d} + \gamma \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation}
+
+\vspace{0.4cm}
+Este es el equilibrio estable. Si la economía empieza con deuda baja convergerá a este punto, con una tasa de interés manejable y una recesión provocada moderada. Es el equilibrio al que la teoría monetaria ortodoxa aspira alcanzar con una política monetaria restrictiva, provocando una caída en la actividad ``aceptable'' compensado por los beneficios de la inflación contenida, aunque como demuestran S\&W si no se combina con una política fiscal ricardiana no puede sostenerse. La ``trampa de la deuda baja'' es un equilibrio ``bueno'' pero precario.\footnote{Un caso plausible en la experiencia argentina reciente es el período 2015--2017, aunque una validación rigurosa de este paralelismo excede el alcance de este capítulo teórico y queda propuesta como línea de trabajo para la extensión empírica.}
+
+\begin{equation}
+b^*_{\max} = \frac{\dfrac{n - \overline{r}}{1+n} - \gamma \phi + \sqrt{\left(\dfrac{n - \overline{r}}{1+n} - \gamma \phi\right)^2 - 4 \dfrac{\phi}{1+n} \cdot (\overline{d} + \gamma \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation}
+
+\vspace{0.2cm}
+Este es el punto de no retorno, el nivel máximo de deuda que la economía puede tolerar. Este umbral de deuda máxima sostenible es, en espíritu, el mismo concepto que el ``fiscal limit'' o techo de deuda que surge de una función de reacción fiscal cóncava en la literatura reciente \parencite{ghoshetal2013}, y guarda relación con la idea de una curva de Laffer de la deuda \parencite{krugman1988} y con la noción de ``intolerancia a la deuda'' de economías emergentes \parencite{reinhartrogoffsavastano2003}.
+\begin{itemize}
+    \item Si $b_t < b^*_{\max}$ la deuda converge a $b^*_{\min}$ hacia un equilibrio estable.
+    \item Si $b_t > b^*_{\max}$ la espiral $\text{deuda} \rightarrow \text{recesión} \rightarrow \text{mayor déficit} \rightarrow \text{mayor deuda (e inflación)}$ se vuelve explosiva. La tasa sube tanto que destruye la actividad, subiendo el déficit y por ende la necesidad de financiamiento con más deuda, o emisión tarde o temprano (más temprano que tarde).
+\end{itemize}
+
+\subsection*{Diagramas de fases}
+
+\noindent
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75, list/.style={circle,inner sep=1pt,fill}]
+    % Axes
+    \draw[->, thick] (0,0) -- (6,0) node[below] {$t$};
+    \draw[->, thick] (0,0) -- (0,5.3) node[left] {$b$};
+
+    % Dashed lines
+    \draw[dashed, blue] (0,3.8) -- (5.5,3.8) node[left, pos=0] {\tiny $b^*_{\max}\ $};
+    \draw[dashed, blue] (0,1.2) -- (5.5,1.2) node[left, pos=0] {\tiny $b^*_{\min}\ $};
+
+    % Curva 1: trayectoria explosiva, arranca justo en b*_max (equilibrio inestable)
+    \draw[domain=0:3.5, smooth, variable=\x, blue, thick] plot ({\x}, {3.8 + 0.12*(exp(0.75*\x)-1)});
+    % Curva 2: converge a b*_min desde arriba (b_0 apenas por debajo de b*_max)
+    \draw[domain=0:5.5, smooth, variable=\x, blue, thick] plot ({\x}, {1.2 + 2.4*exp(-0.55*\x)});
+    % Curva 3: converge a b*_min desde abajo (b_0 = 0)
+    \draw[domain=0:5.5, smooth, variable=\x, blue, thick] plot ({\x}, {1.2*(1-exp(-0.7*\x))});
+\end{tikzpicture}
+\par\small $\hookrightarrow$ Interpolando a forma continua la ecuación en diferencias discreta podemos ver la trayectoria temporal de la deuda per cápita.
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.75]
+    % Axes
+    \draw[->, thick] (0,0) -- (5,0) node[below right] {$b_{t-1}$};
+    \draw[->, thick] (0,0) -- (0,5.3) node[above left] {$b_t$};
+
+    % Recta de 45 grados + arco del ángulo
+    \draw[thick] (0,0) -- (4.5,4.5);
+    \draw (0.7,0) arc (0:45:0.7);
+    \node at (0.88,0.30) {\tiny $45^\circ$};
+
+    % Parábola b_t = f(b_{t-1}), corta la recta de 45° en A (estable) y B (umbral)
+    % y = x + a(x-Ax)(x-Bx),  Ax=1.3, Bx=3.4, a=1.5  -> vértice en x≈2.0
+    % Tramo 1: desde arriba baja hasta el vértice (flecha hacia abajo, converge a A)
+    \draw[->, domain=0.4:2.0, smooth, variable=\x, blue, thick]
+        plot ({\x}, {\x + 1.5*(\x-1.3)*(\x-3.4)});
+    % Tramo 2: desde el vértice sube y explota más allá de B (flecha hacia arriba)
+    \draw[->, domain=2.0:3.78, smooth, variable=\x, blue, thick]
+        plot ({\x}, {\x + 1.5*(\x-1.3)*(\x-3.4)});
+
+    % Intersection Points
+    \fill[green!70!black] (1.3, 1.3) circle (2pt) node[above left] {\color{green!50!black}\tiny A};
+    \fill[red] (3.4, 3.4) circle (2pt) node[below right] {\color{red}\tiny B};
+
+    % Shaded Areas
+    \fill[green, opacity=0.3] plot[domain=1.3:3.4] ({\x}, {\x + 1.5*(\x-1.3)*(\x-3.4)}) -- plot[domain=3.4:1.3] ({\x}, {\x}) -- cycle;
+    \fill[pink, opacity=0.5] plot[domain=3.4:3.78] ({\x}, {\x + 1.5*(\x-1.3)*(\x-3.4)}) -- (3.78,3.78) -- (3.4,3.4) -- cycle;
+
+    % Labels (colocados en las zonas libres, a la derecha del vértice y de B)
+    \node[right, red] at (3.85, 4.7) {\tiny $\text{Zona de explosión}$};
+    \node[right, black] at (3.85, 2.1) {\tiny $\bullet\ A \rightarrow b^*_{\min}$};
+    \node[right, black] at (3.85, 1.75) {\tiny $\bullet\ B \rightarrow b^*_{\max}$};
+    \node[right, green!60!black] at (3.85, 1.15) {\tiny $\text{Zona manejable:}$};
+    \node[right, green!60!black] at (3.85, 0.80) {\tiny $\text{la deuda converge a A}$};
+\end{tikzpicture}
+\par\small $\hookrightarrow$ Consistente con el modelo discreto.
+\end{minipage}
+
+\vspace{0.5cm}
+\subsection*{Variables que afectan el $b^*_{\max}$}
+El umbral máximo de deuda se reduce drásticamente si:
+\begin{itemize}
+    \item $\phi$ \textbf{sube} $\rightarrow$ Sensibilidad del mercado: si los bonistas (\textit{jóvenes ricos en nuestro modelo}) se asustan rápido ante la suba de la deuda per cápita, hay mayor prima de riesgo por unidad de deuda, el denominador $\dfrac{2\phi}{1+n}$ crece y $b^*_{\max}$ se achica.
+
+    \item $\gamma$ \textbf{sube} $\rightarrow$ Sensibilidad de la recesión: si la economía real es muy sensible a variaciones en la tasa de interés y cae más y más rápido, entonces $B = \dfrac{1 + \overline{r}}{1+n} + \gamma \phi$ y $C = (\overline{d} + \gamma \overline{r})$ se incrementan algebraicamente; esto desplaza la parábola hacia arriba.
+\end{itemize}
+
+\subsection*{Condición de existencia de la solución $\rightarrow$ Condición de supervivencia de la economía}
+\begin{equation}
+(1-B)^2 - 4 \cdot A \cdot C > 0 \quad \Rightarrow \quad \left(\frac{n - \overline{r}}{1+n} - \gamma \phi\right)^2 > 4 \frac{\phi}{1+n} \cdot (\overline{d} + \gamma \overline{r})
+\end{equation}
+
+\vspace{0.2cm}
+Con cierto nivel de $\overline{d}$ (déficit inicial), $\phi$ (sensibilidad al riesgo) y $\gamma$ (fragilidad de la economía real) la combinación se vuelve explosiva. Si la inecuación no se cumple no hay ningún nivel de deuda que pueda tomar el gobierno que sea sostenible. La parábola está completamente por encima de la línea de $45^\circ$ en este escenario; cualquier intento de financiarse con deuda lleva a una crisis inmediata sin importar cuál sea el stock inicial de deuda.
+
+\begin{proposicion}[Existencia de equilibrios]
+Si $\left(\dfrac{n-\overline{r}}{1+n}-\gamma\phi\right)^2 > 4\dfrac{\phi}{1+n}(\overline{d}+\gamma\overline{r})$, la ecuación de movimiento admite dos estados estacionarios, $b^*_{\min}$ (estable) y $b^*_{\max}$ (umbral de no retorno). Si la desigualdad no se cumple, no existe ningún nivel de deuda sostenible, para ningún stock inicial.
+\end{proposicion}
+
+% --- PÁGINA 1: image_4f1b42.jpg ---
+\noindent El máximo de deuda posible no dependería del punto de partida ni como en S\&W solo de que $r < n$, sino que depende además de las características de la economía ($\overline{d}, \gamma, \phi$). Mientras que en S\&W es un problema de coordinación de flujos (que $r$ no pase $n$), aquí se vuelve un problema de ``estado de la economía'', la credibilidad ($\phi$) y la estructura productiva ($\gamma$).
+
+\begin{itemize}
+    \item Cuando $b_t > b^*_{\max}$ no existe una tasa de interés que vacíe el mercado de bonos voluntariamente. ¿El gobierno debe ir al default \parencite{eatongersovitz1981} o licuar la deuda con hiperinflación?
+    \item Con una economía de baja credibilidad y una estructura productiva muy sensible a la tasa de interés, el espacio fiscal o de ``maniobra'' del gobierno es mucho menor que en una economía desarrollada. ¿La clásica receta del FMI (ajuste fiscal + altas tasas) terminaría siendo desestabilizadora en emergentes?
+\end{itemize}
+
+\subsection*{Efectos de la ``creativa estrategia'' de financiamiento de déficits}
+La práctica de ``esterilizar'' la emisión con deuda, análoga en su lógica a la literatura sobre financiamiento del déficit cuasifiscal en economías en desarrollo \parencite{anandvanwijnbergen1989,stella1997}.
+
+\vspace{0.3cm}
+Supongamos ahora que un gobierno de un país emergente decide financiar el déficit fiscal con emisión monetaria. Pero a su vez las autoridades monetarias deciden mantener una política monetaria restrictiva por lo que buscan ``esterilizar'' parte de (o toda) la expansión monetaria con deuda.
+
+\vspace{0.2cm}
+\textit{\small ** Por simplicidad matemática consideramos al sector gobierno como uno solo (Tesoro y Banco Central) y su restricción presupuestaria en la forma consolidada. Luego en el apéndice desarrollamos el modelo con Tesoro y Central como entidades separadas.}
+
+\vspace{0.4cm}
+La restricción presupuestaria del gobierno en su forma más simple es:
+\begin{equation*}
+\underset{\text{\textbf{\begin{tabular}{c} necesidad de \\ financiamiento \\ neto \end{tabular}}}}{\text{NF}_t} \longrightarrow \quad G_t + (1+r_{t-1})B_{t-1} = \tau_t + B_t + \frac{M_t - M_{t-1}}{P_t}
+\end{equation*}
+
+Un desglose detallado de los flujos de la ecuación:
+\begin{equation*}
+\underbrace{G_t}_{\text{\color{purple}gasto primario}} + \underbrace{(1+r_{t-1})B_{t-1}}_{\text{\color{purple}\begin{tabular}{c} servicios de \\ deuda \end{tabular}}} = \underbrace{\tau_t}_{\text{\color{purple}\begin{tabular}{c} recaudación \\ impositiva \end{tabular}}} + \underbrace{B_t}_{\text{\color{purple}\begin{tabular}{c} nueva \\ deuda \end{tabular}}} + \underbrace{\frac{M_t - M_{t-1}}{P_t}}_{\text{\color{purple}señoreaje}}
+\end{equation*}
+
+\begin{equation*}
+D_t = G_t - \tau_t = \frac{M_t - M_{t-1}}{P_t} + B_t - B_{t-1}(1+r_{t-1}) = G_t - \tau(r_t)
+\end{equation*}
+
+El gobierno financia el déficit con señoreaje, pero una fracción $z$ decide esterilizarla colocando deuda (en moneda doméstica).
+\begin{equation*}
+D_t = \frac{M_t - M_{t-1}}{P_t} \quad \longrightarrow \quad z \cdot \frac{\Delta M}{P} = B_t - B_{t-1}(1+r_{t-1}) \quad \longrightarrow \quad D_t = \frac{\Delta M_{\text{neta}}}{P} + \Delta B
+\end{equation*}
+\begin{equation*}
+(1-z) \cdot \frac{\Delta M}{P} = \frac{\Delta M_{\text{neta}}}{P} \quad \text{(no esterilizada)}
+\end{equation*}
+
+\begin{align*}
+\rightarrow B_t &= B_{t-1}(1+r_{t-1}) + z \cdot D_t \\
+\intertext{\footnotesize \hspace{2em} Asumimos por simplicidad que los intereses se paguen con nueva deuda (se rollean)}
+\rightarrow \frac{\Delta M_t}{P_t} &= (1-z) \cdot D_t
+\end{align*}
+
+
+% --- PÁGINA 2: image_4f1bbc.jpg ---
+\subsection*{Aquí aparecen tres escenarios posibles:}
+
+\begin{enumerate}
+    \item[\textbf{(1)}] \textbf{$z = 1$ (toda la emisión se esteriliza y $\Delta M_{\text{neta}} = 0$):} Es decir que todo el déficit se cubre con deuda. Estamos en el caso de nuestro modelo ampliado anterior:
+    \begin{equation*}
+    D_t = B_t - B_{t-1}(1+r) \; \Rightarrow \; \overline{d} + \gamma r_t = b_t - b_{t-1}\frac{(1+\overline{r}+\phi \cdot b_{t-1})}{1+n}
+    \end{equation*}
+    Donde llegamos a nuestra ecuación cuadrática de movimiento de deuda:
+    \begin{equation*}
+    b_t = \frac{\phi}{1+n} b_{t-1}^2 + \left(\frac{1+\overline{r}}{1+n} + \gamma \phi\right)b_{t-1} + (\overline{d} + \gamma \overline{r})
+    \end{equation*}
+    Aquí como vimos, $b^*_{\max}$ depende de las características de la economía ($\phi, \gamma, \overline{d}$). La esterilización total para frenar la inflación hoy (mantener $\Delta M_{\text{neta}} = 0$) \textbf{adelanta la llegada del $b^*_{\max}$ (peligro)}. Se busca comprar inflación baja hoy con problemas de deuda mañana y, como plantean S\&W, termina generando inflación hoy + crisis de deuda mañana y además recesión hoy (como vimos) y por ende mayor déficit.
+
+    \item[\textbf{Escenario B}] \textbf{$z > 1$ (Sobre-esterilización):} El gobierno emite deuda no solo para cubrir parte del déficit (o esterilizar una fracción de lo emitido) sino para retirar dinero de circulación.
+    \begin{equation*}
+    \Delta M < 0
+    \end{equation*}
+    Esto genera que el stock de deuda per cápita $b_t$ suba más que el déficit. Básicamente es echarle nafta al fuego:
+    \begin{itemize}
+        \item $r_t$ se dispara más rápido.
+        \item La recesión se profundiza complicando más el frente fiscal.
+        \item $b^*_{\max}$ aparece más rápidamente.
+    \end{itemize}
+    \textit{\small * Apéndice matemático.}
+
+    \item[\textbf{Escenario C}] \textbf{$0 < z < 1$ (Esterilización Parcial):} El gobierno busca comprar una menor inflación hoy con una deuda moderada. El objetivo es encontrar una ``senda estable'' que permita mantener el crecimiento de deuda controlado con una inflación también moderada.
+
+    Dado que al existir una parte que se financia con emisión ($1-z$), el stock de deuda crecería más lento manteniendo una $r_t$ menor, generando una menor recesión a costa de una \textbf{inflación persistente}.
+
+    La pregunta es si esto efectivamente es posible. Para ello hay que encontrar un $z^*$ crítico que permita mantener $b_t < b^*_{\max}$.
+    \begin{equation*}
+    B_t = B_{t-1}(1+r_{t-1}) + z \cdot D_t \quad \longrightarrow \quad b_t = b_{t-1} \cdot \frac{(1+r_{t-1})}{(1+n)} + z \cdot d_t
+    \end{equation*}
+\end{enumerate}
+
+% --- PÁGINA 1: image_4f3125.jpg ---
+Recordando la restricción presupuestaria del gobierno consolidada:
+\begin{equation*}
+D_t = B_t - B_{t-1}(1+r_{t-1}) + \frac{M_t - M_{t-1}}{P_t}
+\end{equation*}
+
+Luego $B_t = B_{t-1}(1+r_{t-1}) + z \cdot D_t \quad$ y $\quad (1-z) \cdot D_t = \frac{M_t - M_{t-1}}{P_t}$
+
+\begin{equation*}
+\frac{B_t}{N_t} = b_t = \frac{(1+r(b_{t-1}))B_{t-1}}{N_{t-1}(1+n)} + \frac{G_t}{N_t} - \frac{\tau_t(r(b_{t-1}))}{N_t} - \frac{M_t - M_{t-1}}{N_t \cdot P_t}
+\end{equation*}
+
+\begin{equation*}
+b_t = \frac{(1+r_t)}{(1+n)} \cdot b_{t-1} + d_t - (1-z)d_t = \frac{1+r_t}{1+n} \cdot b_{t-1} + z \cdot d_t
+\end{equation*}
+
+Luego recordando que $r_t = \overline{r} + \phi b_{t-1} \quad$ y $\quad d_t = \overline{d} + \gamma \cdot r_t = \overline{d} + \gamma(\overline{r} + \phi b_{t-1})$
+
+\begin{equation*}
+b_t = \left(\frac{1 + \overline{r} + \phi b_{t-1}}{1+n}\right) \cdot b_{t-1} + z \left(\overline{d} + \gamma(\overline{r} + \phi b_{t-1})\right)
+\end{equation*}
+
+\begin{equation*}
+b_t = \frac{\phi}{1+n} \cdot b_{t-1}^2 + \frac{1+\overline{r}}{1+n} \cdot b_{t-1} + z \cdot \overline{d} + z \cdot \gamma \cdot \overline{r} + z \cdot \gamma \cdot \phi b_{t-1}
+\end{equation*}
+
+\begin{equation}
+b_t = \underbrace{\frac{\phi}{1+n}}_{\text{\color{purple}\begin{tabular}{c} aceleración para \\ idem anterior \end{tabular}}} \cdot b_{t-1}^2 + \underbrace{\left(\frac{1+\overline{r}}{1+n} + z\gamma\phi\right)}_{\text{\color{purple}\begin{tabular}{c} nueva pendiente \\ lineal \end{tabular}}} b_{t-1} + \underbrace{z(\overline{d} + \gamma\cdot\overline{r})}_{\text{\color{purple}nuevo piso}}
+\end{equation}
+Esta es la nueva ecuación de movimiento.
+
+La ecuación sigue siendo cuadrática pero los coeficientes $B$ y $C$ ahora dependen de $z$.
+\begin{itemize}
+    \item $\dfrac{\partial b_t}{\partial z} > 0 \Rightarrow$ bajar $z$ (financiar más parte del déficit con señoreaje) achata la curva, aumenta el espacio fiscal ($b^*_{\max}$ sube) a costa de mayor inflación hoy.
+
+    Mayor esterilización $\uparrow z$ eleva la curva reduciendo el espacio fiscal $b^*_{\max}$ menor $\rightarrow$ acelerando la crisis de deuda.
+\end{itemize}
+
+Idem conclusión S\&W, evitar generar inflación hoy acelera la crisis de deuda y termina generando por decisiones anticipadas de los agentes inflación presente. Pero además como $r$ sube con la deuda, la esterilización convierte un problema de flujos como es el déficit fiscal en un problema de stocks (bola de nieve de deuda) activando el mecanismo recesivo de la tasa de interés endógena.
+
+En estado estacionario $b^* = b_t = b_{t-1}$:
+
+\begin{equation*}
+0 = \underbrace{\frac{\phi}{1+n}}_{A} (b^*)^2 + \left( \underbrace{\frac{1 + \overline{r}}{1+n} + z\gamma \phi}_{B} - 1 \right) b^* + \underbrace{z(\overline{d} + \gamma \overline{r})}_{C} \quad
+\end{equation*}
+
+
+\begin{equation*}
+0 = A(b^*)^2 + (B(z)-1)b^* + C(z)
+\end{equation*}
+
+Los nuevos umbrales son $\quad b^*(z)_{\min/\max} = \dfrac{-(B(z)-1) \pm \sqrt{(1-B(z))^2 - 4 \cdot A \cdot C(z)}}{2 \cdot A}$
+
+\begin{equation}
+b^*_{\min} = \frac{\dfrac{n-\overline{r}}{1+n} - z\gamma\phi - \sqrt{\left(\dfrac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - 4 \cdot \dfrac{\phi}{1+n} \cdot z(\overline{d} + \gamma \cdot \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation}
+
+\begin{equation}
+b^*_{\max} = \frac{\dfrac{n-\overline{r}}{1+n} - z\gamma\phi + \sqrt{\left(\dfrac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - 4 \cdot \dfrac{\phi}{1+n} \cdot z(\overline{d} + \gamma \cdot \overline{r})}}{2 \cdot \dfrac{\phi}{1+n}}
+\end{equation}
+
+Si analizamos cómo se comporta $b^*_{\max}$ al variar $z$ (factor de esterilización):
+\begin{equation*}
+\small
+\frac{\partial b^*_{\max}}{\partial z} = \frac{- \gamma\phi}{2\frac{\phi}{1+n}} + \frac{1}{2}\left(\left(\frac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - 4\frac{\phi}{1+n}z(\overline{d}+\gamma\overline{r})\right)^{-1/2} \cdot \left(-2\gamma\phi\left(\frac{n-\overline{r}}{1+n}-z\gamma\phi\right) - \frac{4\phi(\overline{d}+\gamma\overline{r})}{1+n}\right)
+\end{equation*}
+
+lo cual es claramente negativo $\rightarrow \dfrac{\partial b^*_{\max}}{\partial z} < 0$
+
+\begin{proposicion}[La Trampa de la Esterilización]
+El techo de deuda sostenible $b^*_{\max}(z)$ es estrictamente decreciente en el grado de esterilización: $\partial b^*_{\max}/\partial z < 0$ para todo $z\in(0,1)$.
+\end{proposicion}
+\begin{proof}
+Se sigue directamente de derivar $b^*_{\max}(z)$ respecto de $z$, como se muestra en la ecuación anterior.
+\end{proof}
+En consecuencia, un banco central que eleva $z$ para contener la inflación de corto plazo reduce, como efecto colateral, el espacio fiscal disponible y acelera la llegada a una crisis de deuda.
+
+A medida que el gobierno decide ``esterilizar'' mayor parte del déficit con deuda (Leliqs/Lebacs contra pesos) más bajo será $b^*_{\max}$, es decir más inminente se vuelve la crisis. El gobierno se está autoinfringiendo una crisis más severa, autoimponiéndose un límite de deuda más difícil. Este resultado es consistente con la lógica de equilibrios múltiples y crisis autocumplidas de la deuda soberana \parencite{calvo1988,colekehoe2000}.
+
+\vspace{0.3cm}
+¿Hay algún $z^*$ donde $z_t < z^*$ nos permita mantener $b_t < b^*_{\max}$?
+
+Primero debemos ver la condición de existencia de la solución $\rightarrow$ el discriminante:
+\begin{align*}
+&\Delta = (1-B)^2 - 4 \cdot a \cdot c \ge 0 \\
+&\rightarrow \left(1 - \left(\frac{1+\overline{r}}{1+n} + z\gamma\phi\right)\right)^2 - 4\left(\frac{\phi}{1+n}\right)\big[z(\overline{d}+\gamma\overline{r})\big] \ge 0 \\
+&\phantom{\rightarrow} \left(\frac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - \frac{4 \cdot \phi \cdot z \cdot \overline{d}}{1+n} - \frac{4 \cdot \phi \cdot z \cdot \gamma \cdot \overline{r}}{1+n} \ge 0 \quad \text{\small (*) resuelto en apéndice}
+\end{align*}
+
+
+Resolviendo esta cuadrática obtenemos el $z$ crítico. Si el gobierno fijara un $z > z_{\text{crítico}}$ la economía explota inmediatamente sin importar el nivel inicial de deuda $\rightarrow$ Trampa de la Esterilización.
+
+
+% --- PÁGINA 3: image_4f3222.jpg ---
+Luego queremos ver si hay un $z^*$ que nos mantenga debajo de $b^*_{\max}$ (¿y sea coherente con las demás ecuaciones?)
+\begin{equation*}
+b_t < b^*_{\max} = \frac{(1-B(z)) + \sqrt{(1-B(z))^2 - 4 \cdot A \cdot C}}{2 \cdot A}
+\end{equation*}
+\begin{equation*}
+2A \cdot b_t < (1-B) + \sqrt{\Delta(z)}
+\end{equation*}
+\begin{equation*}
+2A b_t - (1-B) < \sqrt{\Delta(z)}
+\end{equation*}
+
+Definiendo $A = \dfrac{\phi}{1+n}$ y $k = \dfrac{n-\overline{r}}{1+n}$, tenemos:
+\begin{align*}
+(1-B) &= \frac{n-\overline{r}}{1+n} - z\gamma\phi = k - z\gamma\phi \\
+w &= \overline{d}+\gamma\overline{r} \quad \rightarrow \quad C = z \cdot w \\
+\Delta(z) &= (1-B)^2 - 4 \cdot A \cdot C
+\end{align*}
+
+Dado que estamos en la zona válida de existencia de solución $\Delta(z) > 0$, y asumimos $b_t \ge \frac{(1-B)}{2A}$ (es decir $b_t$ está por encima del punto medio entre $b^*_{\min}$ y $b^*_{\max}$), podemos elevar ambos términos al cuadrado:\footnote{Si $b_t < \frac{(1-B)}{2A}$, el lado izquierdo de la desigualdad $\left(2A b_t - (1-B)\right)$ es negativo y la desigualdad se satisface trivialmente para todo $z$ en la zona de existencia, lo que es consistente con que la deuda converge a $b^*_{\min}$.}
+
+\begin{align*}
+&\left(2A b_t - (1-B)\right)^2 < \Delta(z) = (1-B)^2 - 4 \cdot A \cdot z \cdot w \\
+&\Rightarrow 4A^2 b_t^2 - 4A b_t(1-B) + \cancel{(1-B)^2} < \cancel{(1-B)^2} - 4Azw\footnotemark \\
+&\Rightarrow A b_t^2 - b_t(1-B) < -zw \quad \Rightarrow \quad A b_t^2 - b_t(k - z\gamma\phi) < -zw \\
+&A b_t^2 - b_t k + b_t z \gamma \phi < -zw \\
+&z(w + b_t \gamma \phi) < A b_t^2 - b_t k \\
+&\Rightarrow \boxed{z^* < \frac{b_t(A b_t - k)}{(w + b_t \gamma \phi)}}
+\end{align*}
+\footnotetext{Cancelo términos y divido por $4A > 0$.}
+Este es el umbral de esterilización, con $k = \dfrac{n-\overline{r}}{1+n}$ representando la capacidad de crecimiento estructural de la economía, y $w = \overline{d} + \gamma\overline{r}$ el déficit e intereses base.
+
+
+
+Por el lado del numerador (Para que el término sea positivo dado que $z \ge 0$):
+\begin{equation*}
+A b_t > k \;\Leftrightarrow\; \frac{\phi}{1+n}b_t > \frac{n-\overline{r}}{1+n} \;\Rightarrow\; n < \overline{r} + \phi b_t = r_t \;\longrightarrow\; \textbf{Condición de S\&W } n > r
+\end{equation*}
+
+La tasa actual (tasa base más el riesgo por la deuda actual) supera a la tasa de crecimiento poblacional; el margen para esterilizar es cero. Por lo tanto no existe ningún $z > 0$ que sea sostenible.
+Cualquier intento de emitir más deuda aún cuando $n > r$ no solo genera inflación futura y por ende presente como plantean S\&W sino que desencadena la dinámica de crisis inmediatamente.
+
+Pero además el denominador $w + b_t \gamma \phi$ muestra que cuanto mayor sea la fragilidad de la economía ($\gamma$) y mayor es la deuda $b_t$, menor es el margen de esterilización.
+
+\begin{itemize}
+    \item Si el Central insiste en fijar un $z$ alto (ej: meta de agregados monetarios) con una $b_t$ alta, es muy probable que el $z$ pase el $z^*(b_t)$ haciendo que en ese momento el techo de deuda sostenible $b^*_{\max}$ caiga por debajo del $b_t$ actual, desencadenando la crisis.
+\end{itemize}
+
+\subsection*{La trampa de la esterilización (la ineficiencia)}
+
+El gobierno enfrenta un trade-off intertemporal entre:
+
+\begin{itemize}
+    \item \textbf{Opción A ($z \rightarrow 0$): Monetización del déficit.} Generando una inflación alta hoy a cambio de que la deuda no crezca por déficit primario. El techo $b^*_{\max}$ es el más alto posible y la economía se mantiene (aparentemente) robusta a shocks. Aquí aplican todas las teorías sobre los efectos negativos de la inflación en la actividad y el efecto Olivera-Tanzi sobre las consecuencias en la recaudación, pero exceden este análisis.
+
+    \item \textbf{Opción B ($z \rightarrow 1$): Mayor esterilización.} Buscando generar una menor inflación hoy a costa de transformar pasivo a tasa 0\% (base monetaria) por un pasivo a tasa $r_t$ (bonos de deuda o letras del Central). A su vez, como $r_t = \overline{r} + \phi b_{t-1}$ (endógena), al emitir letras aumenta el stock de deuda incrementando la tasa de interés. La tasa más alta reduce o deprime la actividad $y = \psi(r)$ reduciendo la recaudación y agrandando el déficit futuro.
+
+    Se genera un círculo vicioso donde para bajar la inflación hoy un 1\% se genera una deuda que requerirá a futuro una inflación del 2\% o 3\%. A su vez, como demuestran S\&W, dado que los agentes se anticipan, termina generando mayor inflación presente. El resultado termina siendo: recesión + problemas de deuda futuros + inflación presente que persiste.
+
+    En este modelo simple la opción B es peor ya que el costo marginal de la deuda (suba de tasa, recesión, riesgo de crisis de deuda) es creciente y explosivo, mientras que el costo marginal de la inflación (distorsión de precios) es lineal.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\noindent
+\begin{minipage}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Axes
+    \draw[->, thick] (0,0) -- (5.4,0) node[below right] {$b_{t-1}$};
+    \draw[->, thick] (0,0) -- (0,5.7) node[above left] {$b_t$};
+    \draw[thick] (0,0) -- (4.5,4.5);
+    \draw (0.7,0) arc (0:45:0.7);
+    \node at (0.88,0.30) {\scriptsize $45^\circ$};
+
+    % Familia de curvas b_t = b_{t-1} + 0.5(b_{t-1}-2)^2 - h, misma forma desplazada
+    % verticalmente por h (margen de esterilización). h>0: dos raíces; h=0: tangente; h<0: sin raíces.
+    % h_verde=1.1 (vértice en y=0.4, no toca el eje); h_amarilla=0.5; h_roja=0 (tangente); h_granate=-0.75
+
+    % Áreas de espacio fiscal
+    \fill[green, opacity=0.2] plot[domain=0.517:3.483] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 1.1}) -- plot[domain=3.483:0.517] ({\x}, {\x}) -- cycle;
+    \fill[yellow, opacity=0.4] plot[domain=1.0:3.0] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 0.5}) -- plot[domain=3.0:1.0] ({\x}, {\x}) -- cycle;
+
+    % Curvas (brazo izquierdo con flecha arriba-izq., brazo derecho con flecha arriba-der.)
+    % Verde: z -> 0 (monetización pura)
+    \draw[green!70!black, thick, ->] plot[domain=1.0:0, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 1.1});
+    \draw[green!70!black, thick, ->] plot[domain=1.0:4.19, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 1.1});
+    % Amarilla: 0 < z < 1 (esterilización parcial)
+    \draw[orange, thick, ->] plot[domain=1.0:0.3, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 0.5});
+    \draw[orange, thick, ->] plot[domain=1.0:3.97, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) - 0.5});
+    % Roja: z -> 1 (tangente en (2,2) = punto B)
+    \draw[red!80!black, thick, ->] plot[domain=1.0:0.6, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2)});
+    \draw[red!80!black, thick, ->] plot[domain=1.0:3.8, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2)});
+    % Granate: z > 1 (ningún b* sostenible, la curva queda íntegramente por encima de la recta de 45°)
+    \draw[brown, thick, ->] plot[domain=1.0:0.9, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) + 0.75});
+    \draw[brown, thick, ->] plot[domain=1.0:3.47, smooth, variable=\x] ({\x}, {\x + 0.5*(\x-2)*(\x-2) + 0.75});
+
+    % Puntos: b*_min es el único mínimo marcado; cada curva con dos raíces exhibe su propio b*_max
+    \fill[green!70!black] (0.517, 0.517) circle (1.9pt);
+    \node[left, green!60!black] at (-0.05,0.78) {\scriptsize $b^*_{\min}$};
+    \node[left, green!60!black] at (-0.05,0.52) {\scriptsize $\hookrightarrow$};
+    \fill[green!70!black] (3.483, 3.483) circle (1.7pt) node[right] {\color{green!60!black}\scriptsize $b^*_{\max}$};
+    \fill[orange] (3.0, 3.0) circle (1.7pt) node[right] {\color{orange}\scriptsize $b^*_{\max}$};
+    \fill[red] (2.0, 2.0) circle (2.2pt) node[above right] {\color{black}\scriptsize B};
+
+    % Etiquetas (las flechas apuntan dentro de su propia área de color)
+    \draw[orange, ->, thin] (3.9,1.85) to[out=180,in=-20] (2.05,1.78);
+    \node[right, orange] at (3.9, 1.8) {\scriptsize espacio fiscal};
+
+    \draw[green!60!black, ->, thin] (3.9,1.05) to[out=180,in=-10] (1.55,0.85);
+    \node[right, green!60!black] at (3.9, 1.0) {\scriptsize espacio fiscal};
+\end{tikzpicture}
+\end{minipage}
+\hfill
+\begin{minipage}{0.52\textwidth}
+\small
+\begin{itemize}
+    \item[\textcolor{green!70!black}{$\bullet$}] \textbf{\color{green!70!black}Línea verde ($z \rightarrow 0$):} Monetización pura. El área verde debajo de la curva de $45^\circ$ (espacio fiscal) es grande; la economía tolera mucha deuda.
+
+    \item[\textcolor{orange}{$\bullet$}] \textbf{\color{orange}Línea amarilla ($0 < z < 1$):} Esterilización parcial. Al esterilizar un porcentaje del déficit la curva se desplaza hacia arriba ya que el stock de deuda crece más rápido. El $b^*_{\max}$ se mueve a la izquierda, colapsa el techo de la deuda y el espacio fiscal.
+
+    \item[\textcolor{red}{$\bullet$}] \textbf{\color{red}Línea roja ($z \rightarrow 1$):} La línea es tangente a la curva de $45^\circ$, tocando únicamente en el punto B. Si el gobierno quisiera esterilizar un $\varepsilon$ más de déficit, se pasa la curva completamente arriba de la línea de $45^\circ$. La deuda se vuelve explosiva para cualquier nivel inicial.
+\end{itemize}
+\end{minipage}
+
+\vspace{0.5cm}
+\noindent
+\begin{tabular}{l p{0.5\textwidth}}
+\textbf{El intento de secar la plaza genera una crisis de deuda inmediata.}\\
+Consistente con el gráfico: el colapso del área de convergencia hacia el estado estacionario.
+\end{tabular}
+
+\newpage
+% --- APÉNDICE A: image_50e89f.jpg ---
+\section*{Apéndice Matemático A}
+
+En el cuerpo principal asumimos por simplicidad algebraica que $Y_t$ responde en el mismo período al impacto de la tasa de interés $r_t$. Sin embargo lo consistente con la ecuación de movimiento del capital
+\begin{equation*}
+k_t = (1-\delta)k_{t-1} + I_{t-1}(r_{t-1}) \quad \longrightarrow \quad \text{\small La inversión se decide en $t-1$ en función de la tasa en $t-1$}
+\end{equation*}
+y el capital se vuelve operativo recién en el período siguiente, determinando así el stock de $k$ y el producto de $t$. Esto genera una ecuación de movimiento de segundo orden, pero como veremos los equilibrios de estado estacionario son los mismos del modelo simplificado.
+
+\begin{equation*}
+Y_t = F(K_t) \quad \text{con} \quad K_t = (1-\delta)K_{t-1} + I_{t-1}(r_{t-1}) \quad \text{por ende} \quad Y_t = \psi(r_{t-1})
+\end{equation*}
+
+Luego la recaudación depende también de $r_{t-1} \rightarrow T_t = T(Y_t) = \tau(r_{t-1})$, por lo que el déficit también mutará $\rightarrow d_t = \overline{d} + \gamma r_{t-1}$.
+
+Como definimos $r_t = \overline{r} + \phi b_{t-1} \rightarrow r_{t-1} = \overline{r} + \phi b_{t-2} \quad \longrightarrow \quad d_t = \overline{d} + \gamma(\overline{r} + \phi b_{t-2})$
+
+\subsection*{Restricción presupuestaria del gobierno dinámica}
+\begin{equation*}
+b_t = \left(\frac{1+r_t}{1+n}\right) b_{t-1} + d_t = \left[\frac{1+(\overline{r} + \phi b_{t-1})}{1+n}\right] b_{t-1} + \big[\overline{d} + \gamma(\overline{r} + \phi b_{t-2})\big]
+\end{equation*}
+
+\begin{equation}
+b_t = \underbrace{\frac{\phi}{1+n} b_{t-1}^2}_{\text{\color{purple}\begin{tabular}{c} efecto \\ cuadrático \end{tabular}}} + \underbrace{\frac{1+\overline{r}}{1+n} b_{t-1}}_{\text{\color{purple}\begin{tabular}{c} inercia \\ lineal \end{tabular}}} + \underbrace{\gamma \phi b_{t-2}}_{\text{\color{purple}\begin{tabular}{c} efecto \\ rezago \end{tabular}}} + \underbrace{\overline{d} + \gamma \overline{r}}_{\text{\color{purple}\begin{tabular}{c} componente \\ autónomo \end{tabular}}} \quad \longrightarrow \text{\begin{tabular}{l} Ecuación en diferencias \\ de segundo orden \\ no lineal \end{tabular}}
+\end{equation}
+
+Hay un \textbf{rezago}, la deuda actual no depende solo de la deuda inmediatamente anterior sino de la memoria de deudas pasadas.
+
+\subsection*{Equilibrio de estado estacionario}
+$\Rightarrow$ En estado estacionario $b_t = b_{t-1} = b_{t-2} = b^*$
+
+\begin{equation*}
+b^* = \frac{\phi}{1+n} (b^*)^2 + \frac{1+\overline{r}}{1+n} b^* + \gamma \phi b^* + \overline{d} + \gamma \overline{r}
+\end{equation*}
+
+\begin{equation*}
+\rightarrow \frac{\phi}{1+n} (b^*)^2 + \left(\frac{1+\overline{r}}{1+n} + \gamma \phi - 1\right) b^* + (\overline{d} + \gamma \overline{r}) = 0
+\end{equation*}
+
+La cual es idéntica a la ecuación de solución en el modelo principal bajo el supuesto del impacto inmediato.
+
+\begin{itemize}
+    \item Los valores de equilibrio $b^*_{\max}$ y $b^*_{\min}$ no varían con la forma de impacto temporal que tenga la economía.
+    \item La condición de supervivencia de la economía o existencia de solución, $(1-B)^2 - 4 \cdot A \cdot C > 0$, es más robusta al introducir rezagos de inversión.
+\end{itemize}
+
+\newpage
+% --- APÉNDICE B: image_50e933.jpg ---
+\section*{Apéndice Matemático B}
+Al tener una ecuación en diferencias de segundo orden, para analizar la estabilidad del sistema en el estado estacionario $b^*$ debemos linealizar la ecuación:
+\begin{equation*}
+b_t = \frac{\phi}{1+n} b_{t-1}^2 + \frac{1+\overline{r}}{1+n} b_{t-1} + \gamma \phi b_{t-2} + \overline{d} + \gamma \overline{r} \quad \longrightarrow \quad b_t = F(b_{t-1}, b_{t-2})
+\end{equation*}
+
+\begin{equation*}
+\left. \frac{\partial F}{\partial b_{t-1}} \right|_{b^*} = \frac{2\phi}{1+n} \cdot b^* + \frac{1+\overline{r}}{1+n} \quad \mathcal{J}_1
+\end{equation*}
+
+
+
+\begin{equation*}
+\left. \frac{\partial F}{\partial b_{t-2}} \right|_{b^*} = \gamma \phi \quad \mathcal{J}_2
+\end{equation*}
+
+
+La ecuación linealizada de las desviaciones respecto al equilibrio:
+
+\begin{equation*}
+(\tilde{b}_t = b_t - b^*):  \tilde{b}_t - \mathcal{J}_1 \tilde{b}_{t-1} - \mathcal{J}_2 \tilde{b}_{t-2} = 0
+\end{equation*}
+
+La estabilidad depende de que las raíces del polinomio característico tengan valor absoluto menor a uno: \\
+\begin{equation*}
+    P(\lambda) = \lambda^2 - \mathcal{J}_1 \lambda - \mathcal{J}_2 = 0 \quad \rightarrow \quad \begin{matrix} |\lambda_1| < 1 \\ |\lambda_2| < 1 \end{matrix}
+\end{equation*}
+
+
+
+\vspace{0.4cm}
+A su vez usando el criterio de estabilidad para ecuaciones de segundo orden:
+
+\begin{enumerate}
+    \item[\textbf{1.}] $1 - \mathcal{J}_1 - \mathcal{J}_2 > 0 \;\rightarrow\; 1 - \left(\dfrac{2\phi}{1+n} b^* + \dfrac{1+\overline{r}}{1+n}\right) - \gamma \phi > 0$, análoga a la condición de que la derivada de la ecuación de movimiento del modelo simple sea $< 1$.
+
+    \item[\textbf{2.}] $1 + \mathcal{J}_1 - \mathcal{J}_2 > 0 \;\longrightarrow\; \text{Estabilidad oscilatoria}$
+    \begin{equation*}
+    1 + \left(\frac{2\phi}{1+n} b^* + \frac{1+\overline{r}}{1+n}\right) - \gamma \phi > 0 \;\rightarrow\; \frac{2+n+2\phi b^* + \overline{r} }{1+n}> \gamma \phi
+    \end{equation*}
+    $\gamma$ y $\phi$ deberían ser muy grandes para que esto se rompa.
+
+\item[\textbf{3.}] $|\mathcal{J}_2| < 1 \quad \text{Estabilidad estructural o convergencia}$
+\begin{equation*}
+-1 < \mathcal{J}_2 < 1
+\end{equation*}
+\begin{equation*}
+\mathcal{J}_2 = \gamma\phi \;\rightarrow\; -1 < \gamma\phi < 1
+\quad \xrightarrow{\gamma,\,\phi\,>\,0} \quad \gamma\phi < 1
+\end{equation*}
+\begin{equation*}
+\text{\small (el piso $\gamma\phi > -1$ se satisface automáticamente ya que $\gamma, \phi > 0$)}
+\end{equation*}
+
+
+
+\end{enumerate}
+
+\begin{proposicion}[Condición de estabilidad estructural]
+El equilibrio $b^*$ del sistema de segundo orden es localmente estable si y solo si se cumplen simultáneamente las tres condiciones de Jury enunciadas arriba; en particular, $\gamma\phi<1$ es una condición necesaria. Si $\gamma\phi\geq 1$, la deuda diverge monótonamente para cualquier condición inicial, independientemente del nivel de $\overline{r}$ o de la deuda de partida.
+\end{proposicion}
+
+Esta es una restricción dura para la política económica, muestra como vimos en el modelo simple que incluso si la deuda fuera muy baja o cero y la tasa baja ($r < n$) el sistema puede ser inestable si hay una combinación de alta sensibilidad del mercado ($\phi$) y el sistema productivo es muy frágil ($\gamma$) alto.\footnote{La combinación de alta sensibilidad de mercado ($\phi$) y fragilidad productiva ($\gamma$) descripta aquí es sugerente del caso argentino; cuantificar $\gamma\phi$ empíricamente es precisamente el objetivo de la extensión empírica de este trabajo.}
+
+\begin{itemize}
+    \item Dado que $\mathcal{J}_2 = \gamma\phi > 0$, el discriminante del polinomio característico $\mathcal{J}_1^2 + 4\mathcal{J}_2$ es siempre positivo: las raíces son reales para cualquier valor de $\gamma\phi$, nunca complejas. Si $\gamma\phi > 1$ ambas raíces siguen siendo reales y al menos una supera 1 en valor absoluto $\rightarrow$ la deuda explota, $b_t > b_{t-1}$ siempre, sin oscilación.
+\end{itemize}
+Un shock de deuda hoy sube la tasa generando una recesión mañana, lo cual complica la recaudación y aumenta el déficit pasado mañana; este déficit genera nueva deuda, y así sucesivamente. Si este ciclo es suficientemente fuerte ($\gamma\phi \geq 1$), la trayectoria diverge monótonamente sin cota, independientemente de la deuda inicial --- es la misma dinámica de ``espiral de la muerte'' descripta en el cuerpo principal, no un régimen oscilatorio nuevo.
+
+\newpage
+% --- PÁGINA 1: image_50ecda.jpg ---
+\section*{Apéndice Matemático C}
+
+Partiendo de nuestra ecuación en diferencias no lineal de segundo orden:
+\begin{equation*}
+b_t = \frac{\phi}{1+n} b_{t-1}^2 + \frac{1+\overline{r}}{1+n} b_{t-1} + \gamma\phi b_{t-2} + \overline{d} + \gamma\overline{r}
+\end{equation*}
+
+A su vez podemos ver que $b_{t-1}$:
+\begin{equation*}
+b_{t-1} = \frac{\phi}{1+n} b_{t-2}^2 + \frac{1+\overline{r}}{1+n} b_{t-2} + \gamma\phi b_{t-3} + \overline{d} + \gamma\overline{r} \quad \rightarrow b_{t-2} \dots
+\end{equation*}
+\begin{equation*}
+\rightarrow b_t = \frac{\phi}{1+n}\left[\frac{\phi}{1+n} b_{t-2}^2 + \frac{1+\overline{r}}{1+n} b_{t-2} + \gamma\phi b_{t-3} + \overline{d} + \gamma\overline{r}\right]^2 + \frac{1+\overline{r}}{1+n}\left[\dots\right] + \gamma\phi\left[\dots\right] + \overline{d} + \gamma\overline{r}
+\end{equation*}
+
+\begin{itemize}
+    \item Dado que la ecuación de movimiento de la deuda es de segundo orden y no lineal, para analizar la dinámica de la transición y la velocidad de convergencia o divergencia debemos log-linealizar alrededor del estado estacionario $b^*$.
+\end{itemize}
+
+\begin{equation*}
+b_t = \frac{\phi}{1+n} b_{t-1}^2 + \frac{1+\overline{r}}{1+n} b_{t-1} + \gamma\phi b_{t-2} + \overbrace{\overline{d} + \gamma\overline{r}}^{C}
+\end{equation*}
+Definiendo $\hat{b}_t = \ln b_t - \ln b^* \simeq \dfrac{b_t - b^*}{b^*}$, tenemos $b_t \simeq b^*(1+\hat{b}_t)$.
+
+\begin{equation*}
+\rightarrow b^*(1+\hat{b}_t) = \frac{\phi}{1+n} \left(b^*(1+\hat{b}_{t-1})\right)^2 + \frac{1+\overline{r}}{1+n} b^*(1+\hat{b}_{t-1}) + \gamma\phi b^*(1+\hat{b}_{t-2}) + C
+\end{equation*}
+
+Aplicando serie de Taylor de $1^{\text{er}}$ orden:
+\begin{equation*}
+(1+\hat{b}_{t-1})^2 = 1 + 2\hat{b}_{t-1} + \cancel{\hat{b}_{t-1}^2} \;\simeq\; 1 + 2\hat{b}_{t-1} \quad \longrightarrow \quad \begin{minipage}{5.5cm}
+\footnotesize en desviaciones pequeñas $\hat{x} \simeq 0$ los términos de orden superior se desprecian.
+\end{minipage}
+\end{equation*}
+
+\begin{equation*}
+b^*(1+\hat{b}_t) = \frac{\phi}{1+n} (b^*)^2 \cdot (1 + 2\hat{b}_{t-1}) + \frac{1+\overline{r}}{1+n} b^*(1+\hat{b}_{t-1}) + \gamma\phi b^*(1+\hat{b}_{t-2}) + C
+\end{equation*}
+\begin{equation*}
+b^* + b^*\hat{b}_t = \frac{\phi}{1+n} (b^*)^2 + \frac{\phi}{1+n} (b^*)^2 \cdot 2\hat{b}_{t-1} + \frac{1+\overline{r}}{1+n} b^* + \frac{1+\overline{r}}{1+n}\hat{b}_{t-1}b^* + \gamma\phi b^* + \gamma\phi b^*\hat{b}_{t-2} + C
+\end{equation*}
+\begin{equation*}
+\cancel{b^*} + b^*\hat{b}_t = \underbrace{\left[\frac{\phi}{1+n} (b^*)^2 + \frac{1+\overline{r}}{1+n} b^* + \gamma\phi b^* + C\right]}_{\text{ecuación de estado estacionario}} + \frac{\phi}{1+n} (b^*)^2 \cdot 2\hat{b}_{t-1} + \frac{1+\overline{r}}{1+n}\hat{b}_{t-1}b^* + \gamma\phi b^*\hat{b}_{t-2}
+\end{equation*}
+
+\begin{equation*}
+\cancel{b^*}\hat{b}_t = \cancel{b^*}\left[ \frac{\phi \cdot b^*}{1+n} \cdot 2\hat{b}_{t-1} + \frac{1+\overline{r}}{1+n}\hat{b}_{t-1} + \gamma\phi\hat{b}_{t-2} \right] \quad \cdot \frac{1}{b^*} \;\rightarrow \text{ simplificando por } b^*
+\end{equation*}
+
+La dinámica de la deuda pública expresada en desviaciones respecto al estado estacionario viene dada por:
+\begin{equation}
+\hat{b}_t = \left[ \frac{\phi \cdot 2b^*}{1+n} + \frac{1+\overline{r}}{1+n} \right] \hat{b}_{t-1} + \gamma\phi\hat{b}_{t-2}
+\end{equation}
+Extrayendo el factor común $\frac{b^*}{1+n}$ en el primer coeficiente, la expresión entre corchetes puede reescribirse como:
+\begin{equation*}
+\frac{2\phi b^* + 1 + \overline{r}}{1+n} = \frac{b^*}{1+n}\left(2\phi + \frac{1+\overline{r}}{b^*}\right)
+\end{equation*}
+
+
+\begin{equation*}
+\rightarrow \hat{b}_t = \left[ \frac{b^*}{1+n} \left(2\phi + \frac{1+\overline{r}}{b^*}\right) \right] \hat{b}_{t-1} + \gamma\phi\hat{b}_{t-2}
+\end{equation*}
+\begin{equation}
+\hat{b}_t = \beta_1 \cdot \hat{b}_{t-1} + \beta_2 \cdot \hat{b}_{t-2}
+\end{equation}
+
+% --- PÁGINA 2: image_50efe5.jpg ---
+\noindent
+\textbf{$\beta_1 \rightarrow$ Coeficiente de inercia y riesgo:} el componente $2\phi$, que en el modelo lineal de S\&W era cero, nos dice que la elasticidad de la deuda respecto a sí misma es el doble de fuerte por el término cuadrático. La deuda tiene un efecto doblemente fuerte porque aumenta el stock de deuda y la tasa.
+
+\vspace{0.2cm}
+\noindent
+\textbf{$\beta_2 \rightarrow \gamma\phi$ Componente recesivo:} captura el impacto rezagado de la tasa de interés. Si $\gamma\phi > 1$ el sistema explota como ya vimos.
+
+\subsection*{Solución General}
+La evolución temporal de la deuda no sigue una trayectoria geométrica simple sino que está determinada por las raíces ($\lambda_1$ y $\lambda_2$) del polinomio característico:
+\begin{equation*}
+\lambda^2 - \beta_1\lambda - \beta_2 = 0
+\end{equation*}
+\begin{equation}
+\rightarrow \lambda_1, \lambda_2 = \frac{\beta_1 \pm \sqrt{\beta_1^2 - 4 \cdot \beta_2}}{2} \quad \longrightarrow \quad \boxed{b_t = C_1(\lambda_1)^t + C_2(\lambda_2)^t} \quad \begin{minipage}{4.2cm}
+\footnotesize y $C_1, C_2$ dependen de las condiciones iniciales de la deuda $b_0$ y $b_{-1}$.
+\end{minipage}
+\end{equation}
+
+\begin{enumerate}
+    \item \textbf{$\lambda_1$ Dinámica rápida:} dominada por el componente financiero $\beta_1$, que hace que la trayectoria de la deuda explote o ajuste vía tasa de interés y prima de riesgo. Como dijimos, tiene ``fuerza doble'' por la endogeneidad de la tasa.
+
+    \item \textbf{$\lambda_2$ Dinámica persistente:} determinada por el componente real $\gamma\phi = \beta_2$. Si la sensibilidad de la recesión ($\gamma$) es alta, esto mete una persistencia estructural de la deuda.\footnote{En el caso argentino, una prima de riesgo soberano históricamente alta sugiere un $\phi$ elevado, lo que combinado con una estructura productiva sensible a la tasa ($\gamma$) generaría, según este mecanismo, problemas de persistencia particularmente marcados.} Además, este genera que aunque se logre estabilizar la parte financiera, el ``eco'' de la recesión pasada (la herencia no visible) sigue complicando el déficit empujándolo hacia arriba por varios períodos y dificultando la convergencia.
+\end{enumerate}
+
+Esto implica que como la deuda de hoy depende de la deuda de ayer, y esta a su vez de la de anteayer, y así sucesivamente; por lo tanto, aunque el gobierno tome un giro drástico (cambio de gobierno) y busque bajar la deuda bajando el déficit en el primer período de gobierno, al segundo período ($t$) habrá bajado $b_{t-1}$ pero el daño causado por la deuda del gobierno anterior sigue operando hoy golpeando la actividad, por ende bajando la recaudación y dificultando la reducción de la deuda en $t$. El ``fantasma'' de la mala praxis dura tiempo.
+\newpage
+
+% --- APÉNDICE D: image_516ffc.jpg ---
+\section*{Apéndice Matemático D}
+
+\begin{equation}
+\left(\frac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - \frac{4\cdot\phi}{1+n}(\overline{d}+\gamma\overline{r})\cdot z \ge 0 \quad
+\end{equation}
+\footnotesize $\bullet$ Llamamos $k = \dfrac{n-\overline{r}}{1+n}$ la condición clásica de S\&W que es $>0$ si $n>r$. \\
+$\bullet$ Llamamos $\Lambda = \frac{4\phi\left(\overline{d}+\gamma\overline{r}\right)}{1+n}$ factor de carga de deuda y déficit.
+
+
+
+\begin{align*}
+(k - z\gamma\phi)^2 - \Lambda \cdot z &\ge 0 \\
+k^2 - 2k \cdot z\gamma\phi + (z\gamma\phi)^2 - \Lambda \cdot z &\ge 0 \\
+(z\gamma\phi)^2 - (2k\gamma\phi + \Lambda)\cdot z + k^2 &\ge 0
+\end{align*}
+
+Buscando las raíces $\rightarrow z_{1,2}$:
+\begin{equation*}
+z_{1,2} = \frac{(2k\gamma\phi + \Lambda) \pm \sqrt{(2k\gamma\phi + \Lambda)^2 - 4 \cdot (\gamma\phi)^2 \cdot k^2}}{2 \cdot (\gamma\phi)^2}
+\end{equation*}
+
+\begin{equation*}
+\rightarrow z_{1,2} = \frac{(2k\gamma\phi + \Lambda) \pm \sqrt{\boxed{(2k\gamma\phi + \Lambda)^2 - (2\gamma\phi \cdot k)^2}}}{2 \cdot (\gamma\phi)^2} \quad \longrightarrow \quad \begin{minipage}{4.8cm}
+\color{red}\footnotesize siempre positivo dado que $\Lambda > 0$ y $k > 0$ (hipótesis $n > \overline{r}$) $\Rightarrow$ existen 2 raíces reales positivas
+\end{minipage}
+\end{equation*}
+
+Dado que existen dos raíces reales positivas hay un $z_{\min}$ y un $z_{\max}$ a partir de los cuales o entre los cuales deja de haber solución para $b^*$ (el discriminante de la ecuación de Baskara de las soluciones $b^*_{\min}$ y $b^*_{\max}$ se vuelve negativo); es decir, la parábola de la deuda pasa completamente por encima de la línea de $45^\circ$. Dado que partimos de un $z=0$, monetización total del déficit, a medida que aumentamos la esterilización nos acercamos a la primera raíz. Por ende nos importa $z_1$, el límite mínimo de esterilización desde donde deja de existir el equilibrio $b^*$.
+
+\begin{equation*}
+z_1 = \frac{(2k\gamma\phi + \Lambda) - \sqrt{(2k\gamma\phi + \Lambda)^2 - (2\gamma\phi k)^2}}{2(\gamma\phi)^2} \rightarrow \frac{(2k\gamma\phi + \Lambda) - \sqrt{\cancel{(2k\gamma\phi)^2} + 2\cdot 2k\gamma\phi\Lambda + \Lambda^2 - \cancel{(2\gamma\phi k)^2}}}{2(\gamma\phi)^2}
+\end{equation*}
+
+\begin{equation*}
+z_1 = \frac{(2k\gamma\phi + \Lambda) - \sqrt{4k\gamma\phi\Lambda + \Lambda^2}}{2(\gamma\phi)^2} = \frac{(2k\gamma\phi + \Lambda) - \sqrt{(4k\gamma\phi + \Lambda)\Lambda}}{2(\gamma\phi)^2}
+\end{equation*}
+
+\begin{equation}
+z_1 = \frac{(2k\gamma\phi + \Lambda) - (4k\gamma\phi + \Lambda)^{1/2} \cdot \Lambda^{1/2}}{2(\gamma\phi)^2} \quad \longrightarrow \quad \text{límite de esterilización sostenible } z_{\max}
+\end{equation}
+
+El modelo demuestra que existe un nivel crítico de esterilización $z_{\max}$ en el cual si el gobierno intenta esterilizar una fracción del déficit mayor a $z_{\max}$ (intentando bajar la inflación presente) se viola la condición de existencia del equilibrio intertemporal. Allí la dinámica de la deuda se vuelve explosiva para cualquier nivel inicial de deuda, haciendo colapsar el programa.
+
+\newpage
+% --- APÉNDICE E: image_51705e.jpg ---
+\section*{Apéndice Matemático E}
+\subsection*{Modelo separando Tesoro del Banco Central}
+
+Si el Tesoro y el BC funcionan como entidades separadas, entonces es la autoridad monetaria la que emite circulante para cubrir los déficit del Tesoro vía adelantos transitorios, y es quien luego ``esteriliza'' una fracción $z$ de dicho circulante vía colocación de deuda del Central (letras). Pero dado que este no recauda impuestos, sus pasivos (circulante + letras) deben cubrirse con aportes del fisco. Por ello hablamos de déficit cuasifiscal \parencite{anandvanwijnbergen1989,stella1997}.
+
+Definiendo las variables per cápita:
+\begin{equation*}
+b_t^T = \frac{B_t^T}{N_t} \quad ; \quad \ell_t = \frac{L_t}{N_t} \quad ; \quad a_t = \frac{\text{AT}_t}{N_t} \quad ; \quad m_t = \frac{M_t}{N_t P_t} \ \ \text{\tiny (per cápita y real)}
+\end{equation*}
+
+Las fuentes de financiamiento del tesoro son los impuestos, endógenos a la actividad $T(Y_t)$, la deuda en bonos del tesoro $B^T$ y el financiamiento monetario del central vía adelantos transitorios $\text{AT}$. Por lo tanto el déficit del tesoro $\text{DF}_t$ está dado por:
+\begin{equation*}
+G_t - T_t + r_t B_{t-1}^T = (B_t^T - B_{t-1}^T) + (\text{AT}_t - \text{AT}_{t-1})
+\end{equation*}
+
+La restricción del Tesoro per cápita $\rightarrow$:
+\begin{equation*}
+\underbrace{g_t - \tau(y_t)}_{d_t} + \frac{r_t}{1+n} b_{t-1}^T = \left(\frac{b_t^T - b_{t-1}^T}{1+n}\right) + \left(a_t - \frac{a_{t-1}}{1+n}\right)
+\end{equation*}
+
+A su vez el BC tiene como activo los $\text{AT}$ que dio al tesoro y como pasivos la Base Monetaria $M_t$ y las letras que pagan el interés de mercado $r_t$ $\rightarrow$ por condición de arbitraje $r = r^L = r^T = r^k$ etc. como ya vimos.
+\begin{equation*}
+\underbrace{(\text{AT}_t - \text{AT}_{t-1})}_{\text{\color{blue}\begin{tabular}{c} Financiamiento al \\ Tesoro \end{tabular}}} + \underbrace{r_t L_{t-1}}_{\text{\color{blue}\begin{tabular}{c} Intereses \\ Letras \end{tabular}}} = \underbrace{\frac{M_t - M_{t-1}}{P_t}}_{\text{\color{blue}señoreaje}} + \underbrace{(L_t - L_{t-1})}_{\text{\color{blue}\begin{tabular}{c} esterilización \\ con deuda \end{tabular}}}
+\end{equation*}
+
+Per cápita $\rightarrow$:
+\begin{equation*}
+\left(a_t - \frac{a_{t-1}}{1+n}\right) + \frac{r_t \cdot \ell_{t-1}}{1+n} = \underbrace{\left(m_t - \frac{m_{t-1}}{1+n}\right)}_{\text{\color{purple}señoreaje}} + \underbrace{\left(\ell_t - \frac{\ell_{t-1}}{1+n}\right)}_{\text{\color{purple}esterilización}}
+\end{equation*}
+
+\subsubsection*{Comportamiento de la tasa de interés}
+Como dijimos en el modelo simplificado la tasa tiene un componente autónomo (libre de riesgo o tasa internacional) + un componente de riesgo asociado creciente con el stock general de deuda. Como el mercado conoce que la deuda del Central se garantiza con fondos del fisco, el stock de deuda abarca $b^T$ y $\ell$:
+\begin{equation}
+r_t = \overline{r} + \phi \left(b_{t-1}^T + \ell_{t-1}\right)
+\end{equation}
+
+\subsubsection*{Déficit}
+A su vez la recaudación está ligada a la actividad y esta al tipo de interés $T_t = T(Y_t) = \tau(r_t)$:
+\begin{equation*}
+d_t = \overline{d} + \gamma \cdot r_t \quad \rightarrow \quad d_t = \overline{d} + \gamma \cdot \overline{r} + \gamma \phi \left(b_{t-1}^T + \ell_{t-1}\right)
+\end{equation*}
+
+\subsubsection*{Escenarios}
+\textbf{Escenario A ($z = 1$):} el central se compromete a una meta estricta de agregados monetarios $m_t = m_{t-1} = m$, por ende debe esterilizar con letras la emisión generada por adelantos al tesoro + cubrir el pago de sus propios intereses.
+\begin{equation*}
+\ell_t = \left(\frac{1+r_t}{1+n}\right)\ell_{t-1} + \left(a_t - \frac{a_{t-1}}{1+n}\right) \quad \longrightarrow \quad \left(a_t - \frac{a_{t-1}}{1+n}\right) = d_t
+\end{equation*}
+\begin{equation*}
+\rightarrow \ell_t = \frac{\left(1 + \overline{r} + \phi(b_{t-1}^T + \ell_{t-1})\right)\ell_{t-1}}{1+n} + \overline{d} + \gamma\overline{r} + \gamma\phi\left(b_{t-1}^T + \ell_{t-1}\right)
+\end{equation*}
+
+
+\begin{equation*}
+\ell_t = \frac{1+\overline{r}}{1+n}\ell_{t-1} + \frac{\phi}{1+n}b_{t-1}^T \ell_{t-1} + \frac{\phi \ell_{t-1}^2}{1+n} + \overline{d} + \gamma\overline{r} + \gamma\phi\left(b_{t-1}^T + \ell_{t-1}\right)
+\end{equation*}
+$\rightarrow$ esta ecuación de movimiento sigue la lógica cuadrática que se vio en el modelo simplificado.
+
+\vspace{0.4cm}
+\textbf{Escenario B ($0 < z < 1$):} la lógica es la misma solo que las letras del central ``esterilizan'' solo parcialmente el déficit primario.
+\begin{equation*}
+\ell_t = \frac{1+\overline{r}}{1+n}\ell_{t-1} + \frac{\phi}{1+n}b_{t-1}^T \ell_{t-1} + \frac{\phi \ell_{t-1}^2}{1+n} + z\left[\overline{d} + \gamma\overline{r} + \gamma\phi\left(b_{t-1}^T + \ell_{t-1}\right)\right]
+\end{equation*}
+
+Matemáticamente la deuda del central sigue exactamente la misma ley de movimiento explosiva del modelo consolidado. El término $\dfrac{\phi}{1+n}\ell_{t-1}^2$ muestra que las letras del central (LELIQs en Argentina) generan una bola de nieve propia; con su crecimiento crece el riesgo asociado de toda la economía por lo que sube la tasa que pagan las propias letras.
+
+\subsection*{Diferencia clave}
+Mientras en el modelo consolidado toda la deuda es homogénea, en el desagregado aparece un \textbf{término cruzado}, que representa la interacción entre tesoro y BC.
+\begin{equation*}
+\text{Término cruzado} = \frac{\phi}{1+n} \cdot b_{t-1}^T \cdot \ell_{t-1}
+\end{equation*}
+Esto implica y refuerza la lógica de que el central no es independiente si hay déficit fiscal. Aunque el BC tenga pocas letras ($\ell_{t-1}$ baja), si el tesoro tiene mucha deuda la tasa va a ser igualmente alta, lo cual acelera sus problemas aunque tenga pocos pasivos. La deuda del tesoro ``contamina'' el balance del BC a través de la prima de riesgo $\phi$.
+
+\vspace{0.3cm}
+Podemos pensar al modelo simple como una variante de este. La deuda total $= (b_t + \ell_t)$, entonces en el modelo simple alguno de los componentes es igual a cero.
+
+\clearpage
+\printbibliography
+
+\end{document}

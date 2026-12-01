@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=3cm, right=3cm}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\title{\textbf{Modelo Sargent \& Wallace Ampliado: \\ Dinámica de Deuda, Estanflación Endógena y la Trampa de la Esterilización}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+El objetivo de este manuscrito es analizar el comportamiento de una economía emergente y evaluar el impacto y la capacidad de daño ante la descoordinación entre la política monetaria y fiscal. Apoyándonos en el modelo clásico de Sargent \& Wallace (1981), demostramos que una política monetaria restrictiva ante un déficit fiscal crónico no solo genera mayor inflación presente por la anticipación de la emisión futura, sino que detona un mecanismo recesivo endógeno. La acumulación de deuda incrementa la tasa de interés, desplaza el crédito, deprime la actividad económica y deteriora la recaudación impositiva, agravando el déficit inicial. Finalmente, se modela la ``trampa de la esterilización'', demostrando que los intentos del Banco Central por absorber la expansión monetaria con deuda propia aceleran la crisis de insostenibilidad de la deuda.
+\end{abstract}
+
+\section{Introducción y Supuestos del Modelo}
+Partimos del modelo tradicional de Sargent \& Wallace en el cual conviven dos tipos de agentes (Pobres y Ricos) que crecen a una tasa constante $n$. 
+\begin{align}
+    N_{1,t} &= (1+n)N_{1,t-1} \quad \text{(Pobres)} \\
+    N_{2,t} &= (1+n)N_{2,t-1} \quad \text{(Ricos)} \\
+    N_t &= N_{1,t} + N_{2,t} \quad \text{(Población total)}
+\end{align}
+Las posibilidades de ahorro están segmentadas. Los agentes pobres solo pueden ahorrar en saldos reales (dinero), el cual rinde inversamente a la inflación. Los agentes ricos, por contar con dotaciones mayores, tienen acceso al ahorro en capital (que paga una tasa real $r^K$) y en bonos del gobierno (que pagan una tasa $r$). Por condición de no arbitraje, la tasa de retorno de los bonos y el capital deben igualarse:
+\begin{equation}
+    E_t[(1+r)_{t+1}] = E_t[(1+r^K)_{t+1}]
+\end{equation}
+
+Dado que los ricos pueden ahorrar en bonos o en capital, el ahorro privado debe agotarse en estos dos instrumentos. Si el gobierno requiere colocar más bonos, debe necesariamente desplazar al capital ($K \downarrow$), lo que eleva el rendimiento del capital $r^K$ y, por arbitraje, la tasa de interés de los bonos $r$.
+
+\section{El Problema de las Firmas y la Actividad Real}
+Consideramos una economía con producción que utiliza capital y trabajo. Las firmas maximizan beneficios invirtiendo hasta que la productividad marginal del capital iguale a su costo marginal ($PmgK_t = r_t^K$). La función de acumulación de capital está dada por:
+\begin{equation}
+    K_{t+1} = (1-\delta)K_t + I_t(r_t)
+\end{equation}
+Por simplicidad, asumimos que el efecto de la tasa de interés sobre la actividad es inmediato (en el apéndice se generaliza el resultado utilizando los rezagos correspondientes):
+\begin{equation}
+    Y_t = \psi(r_t) \quad \text{con} \quad \frac{\partial \psi}{\partial r} < 0
+\end{equation}
+Una suba en la tasa de interés reduce la inversión, disminuyendo el nivel de capital y deprimiendo el producto.
+
+\section{Sector Gobierno y Dinámica del Déficit}
+El gobierno financia sus gastos con impuestos, emisión de deuda e impuesto inflacionario (señoreaje). La recaudación impositiva depende de la actividad económica, la cual está inversamente relacionada con la tasa de interés:
+\begin{equation}
+    T_t = T(Y_t) \implies T_t = \tau(r_t) \quad \text{con} \quad \frac{d\tau}{dr} < 0
+\end{equation}
+Definiendo las relaciones per cápita, el déficit per cápita $d_t$ se vuelve endógeno a la tasa de interés. Dado que $r_t$ contiene un componente autónomo ($\bar{r}$) y una prima de riesgo endógena asociada al stock de deuda per cápita de la economía ($\phi b_{t-1}$):
+\begin{equation}
+    r_t = \bar{r} + \phi b_{t-1}
+\end{equation}
+\begin{equation}
+    d_t = \bar{d} + \gamma r_t = \bar{d} + \gamma(\bar{r} + \phi b_{t-1})
+\end{equation}
+Sustituyendo estas dinámicas en la restricción presupuestaria del gobierno consolidado (asumiendo política monetaria restrictiva donde el déficit se cubre con deuda), arribamos a la ecuación de movimiento de la deuda per cápita:
+\begin{equation} \label{eq:deuda_cuadratica}
+    b_t = \frac{\phi}{1+n}b_{t-1}^2 + \left( \frac{1+\bar{r}}{1+n} + \gamma\phi \right)b_{t-1} + (\bar{d} + \gamma\bar{r})
+\end{equation}
+A diferencia del modelo original de Sargent \& Wallace, donde la deuda crece linealmente, en nuestro modelo extendido lo hace siguiendo una función cuadrática. La restricción monetaria con déficit fiscal es doblemente contraproducente: no solo genera inflación futura, sino que acelera la llegada al límite de deuda debido al derrumbe de la actividad y la contracción de la recaudación.
+
+\section{Estabilidad y Puntos Críticos}
+Para que exista un nivel de deuda sostenible, las raíces de la ecuación de estado estacionario $b^*$ deben ser reales. Definiendo la función característica a partir de \eqref{eq:deuda_cuadratica}, obtenemos los equilibrios $b_{min}^*$ (estable) y $b_{max}^*$ (inestable, punto de no retorno).
+
+Si la economía presenta una alta sensibilidad al riesgo de mercado ($\phi$ alto) y una alta fragilidad real ($\gamma$ alto), la parábola de acumulación de deuda se desplaza hacia arriba. La condición de existencia de solución (donde el discriminante sea positivo) nos indica el espacio fiscal disponible de la economía.
+
+\section{La Trampa de la Esterilización}
+Asumamos que el gobierno financia su déficit inicial con emisión, pero la autoridad monetaria decide esterilizar una fracción $z$ de esa expansión mediante la emisión de letras o deuda remunerada. 
+\begin{equation}
+    b_t = \frac{\phi}{1+n} b_{t-1}^2 + \left( \frac{1+\bar{r}}{1+n} + z\gamma\phi \right)b_{t-1} + z(\bar{d} + \gamma\bar{r})
+\end{equation}
+Vemos claramente que $\frac{\partial b_{max}^*}{\partial z} < 0$. A medida que el Banco Central decide esterilizar mayor parte del déficit con deuda, más bajo será el techo $b_{max}^*$. El gobierno se auto-infringe una crisis al acotar su límite de maniobra, transformando un problema de flujos en un problema explosivo de stocks.
+
+\subsection{Condición Crítica de Esterilización}
+Para encontrar el límite máximo de esterilización admisible ($z_{max}$) antes de que el sistema se vuelva explosivo e inestable para cualquier nivel de deuda, partimos de la condición de discriminante nulo:
+\begin{equation}
+    (K + z\gamma\phi)^2 - \Omega z \geq 0
+\end{equation}
+Donde $K = \frac{n-\bar{r}}{1+n}$ y $\Omega = 4 \frac{\phi}{1+n}(\bar{d}+\gamma\bar{r})$. Resolviendo para la raíz crítica, obtenemos el límite máximo:
+\begin{equation}
+    z_{max} = \frac{(2K\gamma\phi + \Omega) - \sqrt{4K\gamma\phi\Omega + \Omega^2}}{2(\gamma\phi)^2}
+\end{equation}
+Intentar esterilizar una fracción superior a $z_{max}$ (buscando bajar la inflación presente artificialmente) viola la condición de existencia del equilibrio intertemporal, haciendo colapsar el programa macroeconómico.
+
+\newpage
+\appendix
+
+\section{Log-linealización y Dinámica de Transición (Apéndices C y D)}
+Dado que la ecuación de movimiento con rezagos reales es una ecuación en diferencias no lineal de segundo orden, para analizar la dinámica de transición y la velocidad de convergencia, log-linealizamos el sistema alrededor del estado estacionario $b^*$. 
+
+Definiendo $\hat{b}_t = \ln b_t - \ln b^* \simeq \frac{b_t - b^*}{b^*}$, la ecuación log-linealizada resultante es:
+\begin{equation}
+    \hat{b}_t = \left[ \frac{b^*}{1+n} \left( 2\phi + \frac{1+\bar{r}}{b^*} \right) \right] \hat{b}_{t-1} + \left[ \gamma \phi \right] \hat{b}_{t-2}
+\end{equation}
+Reescribiendo los coeficientes como $\beta_1$ y $\beta_2$:
+\begin{equation}
+    \hat{b}_t = \beta_1 \hat{b}_{t-1} + \beta_2 \hat{b}_{t-2}
+\end{equation}
+La evolución temporal está determinada por las raíces características $\lambda_1$ y $\lambda_2$ del polinomio $P(\lambda) = \lambda^2 - \beta_1 \lambda - \beta_2 = 0$. 
+
+El coeficiente $\beta_2 = \gamma\phi$ captura el componente recesivo persistente estructural de la economía. La condición de estabilidad estructural demanda estrictamente que:
+\begin{equation}
+    \gamma\phi < 1
+\end{equation}
+Si la sensibilidad productiva y el componente de riesgo país son altos (es decir, $\gamma\phi > 1$), el sistema explota. La deuda pasada (el ``eco'' recesivo) continúa generando déficits mayores hacia adelante, dificultando la estabilización incluso frente a shocks ortodoxos de contención del gasto.
+
+\section{Desagregación del Tesoro y Banco Central (Apéndice E)}
+Si analizamos al Tesoro y al Banco Central como entidades separadas con hojas de balance distintas, la dinámica se enriquece. El Banco Central emite pasivos remunerados (LELIQs/Letras, representados per cápita por $l_t$) para absorber la base monetaria generada por el financiamiento de adelantos transitorios al Tesoro. 
+
+La tasa de interés total refleja el riesgo consolidado del Estado. Dado que el mercado percibe que el balance del BCRA se respalda en última instancia con solvencia fiscal, la prima de riesgo depende de la deuda total per cápita ($b^T_{t-1} + l_{t-1}$). La ley de movimiento estricta para la deuda del Banco Central toma la forma:
+\begin{equation} \label{eq:leliqs}
+    l_t = \left[ \frac{1+\bar{r}}{1+n} \right] l_{t-1} + \frac{\phi}{1+n} b^T_{t-1} l_{t-1} + \frac{\phi}{1+n} l_{t-1}^2 + z \left[ \bar{d} + \gamma\bar{r} + \gamma\phi(b^T_{t-1} + l_{t-1}) \right]
+\end{equation}
+
+El análisis de la ecuación \eqref{eq:leliqs} evidencia dos grandes corolarios para las economías emergentes:
+1. Las letras del Central generan una ``bola de nieve'' propia, expresada por el término cuadrático $\frac{\phi}{1+n} l_{t-1}^2$.
+2. Emerge un \textbf{término cruzado} explícito: $\frac{\phi}{1+n} b^T_{t-1} l_{t-1}$. 
+
+Este término cruzado es vital: demuestra analíticamente que la deuda del Tesoro \textbf{contamina} directamente la hoja de balance del Banco Central. Incluso si la entidad monetaria mantiene pocos pasivos remunerados, una deuda abultada del Tesoro presiona la tasa de riesgo general al alza, encareciendo y volviendo explosivo el cuasifiscal del propio Central. Se refuta la noción de independencia del Banco Central bajo escenarios de dominancia fiscal.
+
+\end{document}

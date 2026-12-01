@@ -1,0 +1,33 @@
+# --- LaTeX: productos intermedios de compilación ---
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+*.nav
+*.snm
+
+# --- Python / Jupyter ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Bibliografía de terceros (PDFs con copyright; no hacen falta para replicar) ---
+teorico/bibliografia a citar/*.pdf
+
+# --- Entorno local ---
+.env
+.venv/
+venv/
+.claude/settings.local.json
+
+# --- Basura de sistema / OneDrive ---
+Thumbs.db
+desktop.ini
+~$*

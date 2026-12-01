@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{amsfonts}
+\usepackage{xcolor}
+\usepackage{cancel}
+\theoremstyle{plain}
+\newtheorem{proposicion}{Proposición}
+\newtheorem{corolario}{Corolario}
+\renewcommand{\proofname}{Demostración}
+\usepackage[style=authoryear,backend=biber,maxcitenames=2,uniquename=false,uniquelist=false]{biblatex}
+\addbibresource{../referencias.bib}
+
+\title{\textbf{Extensión al Modelo Sargent \& Wallace Ampliado:\\ Microfundamentos de la Tasa Endógena, Trayectoria de Precios\\ y Bienestar bajo Esterilización}\\[0.3cm]
+\large Apéndices F, G y H --- continuación de \texttt{manuscrito\_v2 (citas).tex}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+Este documento desarrolla tres extensiones matemáticas al capítulo principal (\texttt{manuscrito\_v2 (citas).tex}): (F) una derivación cerrada de la tasa de interés endógena $r_t$ como función del stock de deuda, a partir de piezas que el capítulo principal ya deriva por separado pero nunca conecta; (G) una fórmula cerrada para la inflación de estado estacionario bajo cada nivel de esterilización $z$, cuantificando el resultado central de Sargent y Wallace; y (H) el planteo formal del problema de bienestar que subyace a la elección de $z$, incluyendo un resultado que sí se puede probar sin ambigüedad y otro que depende de calibración. Cada apéndice indica explícitamente en qué ecuación del capítulo principal se apoya, de modo que este documento pueda leerse como una continuación directa de aquel.
+\end{abstract}
+
+\tableofcontents
+
+\section*{Nota de alcance}
+Este documento es deliberadamente \emph{aditivo}: no reemplaza ni modifica ninguna ecuación de \texttt{manuscrito\_v2 (citas).tex}. La forma lineal $r_t=\overline{r}+\phi\, b_{t-1}$ que usa el capítulo principal para toda la derivación de la cuadrática de deuda, los umbrales $b^*_{\min}, b^*_{\max}$ y la Trampa de la Esterilización sigue siendo, en todo momento, la especificación de trabajo. Lo que sigue es un conjunto de resultados complementarios, pensados para que decidas --- junto con tu director --- si conviene incorporarlos al cuerpo del capítulo, dejarlos como apéndice separado, o usarlos como semilla de un capítulo posterior.
+
+\newpage
+\section{Apéndice F --- Derivación cerrada de la tasa endógena $r(B_{t-1})$}
+\label{sec:apendiceF}
+
+\subsection{Motivación}
+
+El capítulo principal postula, en la sección ``Comportamiento de la tasa de interés'', que
+\begin{equation}
+r_t = \overline{r} + \phi\, b_{t-1}, \qquad \phi > 0,
+\label{eq:F-linear}
+\end{equation}
+justificando la relación en palabras: si el gobierno emite más deuda, desplaza capital privado, lo que eleva $r^k_t$ y por arbitraje $r_t$. Esta forma funcional lineal es, en sí misma, una elección razonable y con precedente en la literatura (la prima de riesgo soberano creciente con la deuda es un dispositivo estándar en modelos de economías emergentes, véase \textcite{schmittgroheuribe2003}). Pero el propio capítulo principal ya contiene, en dos secciones distintas, las piezas necesarias para \emph{derivar} esa relación en lugar de postularla:
+
+\begin{itemize}
+    \item En ``Problema de las Firmas'', la condición de primer orden del problema de la firma (Cobb-Douglas) da la demanda óptima de capital:
+    \begin{equation}
+    K_t^* = \frac{\alpha}{1-\alpha}\cdot\frac{L_t\, w_t}{r_t}.
+    \label{eq:F-Kstar}
+    \end{equation}
+    \item En la Introducción, la condición de vaciamiento del mercado de ahorro de los ricos establece que el ahorro total de los jóvenes ricos se reparte entre capital y bonos del gobierno:
+    \begin{equation}
+    N_y^R\, S_y^R = K_t + B_{t-1}.
+    \label{eq:F-clearing}
+    \end{equation}
+\end{itemize}
+
+Nótese que en \eqref{eq:F-clearing} usamos $B_{t-1}$ (no $B_t$) para ser consistentes con la convención de timing que el propio capítulo principal adopta en \eqref{eq:F-linear}: la tasa de este período depende del stock de deuda \emph{ya colocado} el período anterior, que es el que efectivamente compite con el capital por el ahorro de los ricos en el momento en que las firmas deciden cuánto invertir.
+
+\subsection{Derivación}
+
+Como las firmas invierten exactamente $K_t = K_t^*$ (el mercado de capital vacía en el óptimo de la firma), podemos igualar \eqref{eq:F-Kstar} con el capital residual que deja \eqref{eq:F-clearing} una vez colocada la deuda:
+\begin{equation}
+K_t^* = N_y^R\, S_y^R - B_{t-1}.
+\end{equation}
+Sustituyendo \eqref{eq:F-Kstar} y despejando $r_t$:
+\begin{equation}
+\frac{\alpha}{1-\alpha}\cdot\frac{L_t\, w_t}{r_t} = N_y^R\, S_y^R - B_{t-1} \quad\Longrightarrow\quad \boxed{r_t = \frac{\Theta_t}{N_y^R S_y^R - B_{t-1}}}, \qquad \Theta_t := \frac{\alpha}{1-\alpha}\, L_t\, w_t.
+\label{eq:F-rB}
+\end{equation}
+
+La ecuación \eqref{eq:F-rB} es el resultado central de este apéndice. Es una función \textbf{hiperbólica, creciente y convexa} de $B_{t-1}$, con una asíntota vertical exactamente en
+\begin{equation}
+B_{t-1} = N_y^R\, S_y^R.
+\label{eq:F-asymptote}
+\end{equation}
+
+\subsection{La asíntota es el mismo límite que el capítulo principal ya identifica por otra vía}
+
+El capítulo principal, en la subsección ``Aquí vemos dos aspectos o razones'', distingue dos mecanismos por los cuales la deuda encuentra un techo:
+\begin{enumerate}
+    \item[\textbf{Razón 1}] (planteada por S\&W): el ahorro total de los ricos, $N_y^R S_y^R$, es la cantidad demandada máxima posible de bonos --- si la deuda pretende crecer más rápido que ese ahorro, se llega a un límite.
+    \item[\textbf{Razón 2}]: si la deuda se acerca a ese límite, la tasa de interés sube tanto que la actividad se derrumba, la recaudación cae y el déficit se agranda, acelerando la crisis por la vía de la recesión.
+\end{enumerate}
+
+En el cuerpo principal estas dos razones conviven como dos argumentos narrativos separados. La ecuación \eqref{eq:F-rB} muestra que, en realidad, \textbf{son la misma cosa vista desde dos ángulos}: la Razón 1 (el límite de ahorro) es exactamente la asíntota vertical \eqref{eq:F-asymptote} de la función que gobierna la Razón 2 (la tasa de interés). No hace falta invocar dos mecanismos distintos: alcanzar el límite de ahorro de los ricos \emph{es} lo que hace que la tasa se dispare a infinito.
+
+\subsection{De la forma cerrada a la forma lineal del cuerpo principal}
+
+Para conectar \eqref{eq:F-rB} con la notación per cápita que usa el resto del capítulo, dividimos numerador y denominador por $N_t$. Usando la relación ya establecida en el capítulo principal, $B_{t-1}/N_t = b_{t-1}/(1+n)$, y definiendo
+\begin{equation}
+\theta_t := \frac{\Theta_t}{N_t}, \qquad s_t := \frac{N_y^R S_y^R}{N_t},
+\end{equation}
+obtenemos la versión per cápita de \eqref{eq:F-rB}:
+\begin{equation}
+r_t = \frac{\theta_t}{s_t - \dfrac{b_{t-1}}{1+n}}.
+\label{eq:F-rB-percapita}
+\end{equation}
+
+Ahora bien, el capítulo principal no trabaja con esta función completa: trabaja con la aproximación lineal \eqref{eq:F-linear}. Podemos hacer esa aproximación explícita. Sea $\bar b$ un nivel de deuda de referencia (por ejemplo, el estado estacionario $b^*$ de la economía, o el nivel de deuda observado al inicio de la muestra si esto se usara empíricamente). Expandiendo \eqref{eq:F-rB-percapita} por Taylor de primer orden alrededor de $\bar b$:
+\begin{equation}
+r(b_{t-1}) \;\approx\; r(\bar b) + r'(\bar b)\,(b_{t-1}-\bar b).
+\end{equation}
+Derivando \eqref{eq:F-rB-percapita} respecto de $b_{t-1}$:
+\begin{equation}
+r'(b_{t-1}) = \frac{\theta_t/(1+n)}{\left(s_t-\dfrac{b_{t-1}}{1+n}\right)^2},
+\end{equation}
+y evaluando en $\bar b$, usando que $\left(s_t-\bar b/(1+n)\right) = \theta_t/r(\bar b)$ por \eqref{eq:F-rB-percapita}:
+\begin{equation}
+r'(\bar b) = \frac{\theta_t/(1+n)}{\left(\theta_t/r(\bar b)\right)^2} = \frac{r(\bar b)^2}{(1+n)\,\theta_t}.
+\end{equation}
+
+Sustituyendo de vuelta, la aproximación lineal queda:
+\begin{equation}
+r(b_{t-1}) \;\approx\; \underbrace{r(\bar b)\left[1-\frac{\bar b\, r(\bar b)}{(1+n)\theta_t}\right]}_{=\;\overline{r}} \;+\; \underbrace{\frac{r(\bar b)^2}{(1+n)\theta_t}}_{=\;\phi}\cdot b_{t-1}.
+\label{eq:F-linearized}
+\end{equation}
+
+\begin{proposicion}[La forma lineal es una aproximación de primer orden]
+La especificación $r_t=\overline r+\phi\,b_{t-1}$ usada en el cuerpo principal es la aproximación de Taylor de primer orden, alrededor de un nivel de deuda de referencia $\bar b$, de la función estructural \eqref{eq:F-rB-percapita}. Los parámetros reducidos se relacionan con los parámetros estructurales mediante
+\[
+\phi = \frac{r(\bar b)^2}{(1+n)\theta_t}, \qquad \overline{r} = r(\bar b)\left[1-\frac{\bar b\,\phi}{r(\bar b)}\right].
+\]
+\end{proposicion}
+
+Esto le da contenido económico a $\overline r$ y $\phi$: no son parámetros libres postulados por conveniencia matemática, sino que están determinados por (i) la tasa libre de riesgo estructural evaluada en el punto de referencia, (ii) el tamaño de la economía relativo al ahorro de los ricos, y (iii) qué tan cerca esté $\bar b$ de la asíntota \eqref{eq:F-asymptote}. En particular, $\phi$ es mayor --- la prima de riesgo es más sensible a la deuda --- cuanto más cerca esté $\bar b$ del límite de ahorro de los ricos, lo cual es intuitivamente correcto: cerca del límite, la hipérbola es más empinada.
+
+\subsection{Advertencia sobre el alcance de este resultado}
+
+Esta derivación trata $\theta_t$ (y por lo tanto $\Theta_t = \frac{\alpha}{1-\alpha}L_t w_t$) como dado en cada período: es un ejercicio de estática comparada, no una solución de equilibrio general dinámico completo en la que $L_t$ y $w_t$ también reaccionen a $B_{t-1}$ dentro del mismo período a través del mercado de trabajo. Esta es exactamente la misma simplificación que el capítulo principal ya hace en todos lados (tratar $\overline{r}$ y $\overline{d}$ como exógenos, por ejemplo). Ir más allá --- resolver el equilibrio general completo con $L_t, w_t$ endógenos respondiendo a la deuda dentro del mismo período --- excede el alcance de este apéndice y requeriría, probablemente, resolver la cuadrática de deuda del capítulo principal con esta forma no lineal en lugar de la lineal, un proyecto de reformulación mucho más amplio que no se propone aquí.
+
+\newpage
+\section{Apéndice G --- Trayectoria de precios de estado estacionario bajo esterilización}
+\label{sec:apendiceG}
+
+\subsection{Motivación}
+
+El capítulo principal deriva, en la sección ``Problema de los agentes'', la fórmula de valor presente que determina el nivel de precios:
+\begin{equation}
+P_t = \frac{2}{\gamma_1}\sum_{j=0}^{\infty} \frac{M_{t+j}}{N_{t+j}}\left(\frac{\gamma_2}{\gamma_1}\right)^{j}.
+\label{eq:G-pricelevel}
+\end{equation}
+Y, en la sección de esterilización, establece que bajo un régimen de esterilización parcial $z$, la parte no esterilizada del déficit se financia con emisión:
+\begin{equation}
+\frac{M_t-M_{t-1}}{N_t P_t} = (1-z)\, d_t.
+\label{eq:G-seigniorage}
+\end{equation}
+Estas dos piezas nunca se combinan en el cuerpo principal: la conclusión de que ``más esterilización genera más inflación'' se argumenta narrativamente, pero no se cuantifica. Este apéndice cierra esa brecha, comparando \textbf{estados estacionarios} bajo distintos niveles de $z$ --- el mismo tipo de ejercicio que el capítulo principal ya hace para comparar $b^*_{\min}$ y $b^*_{\max}$, aplicado ahora al nivel de precios.
+
+\subsection{Por qué comparar estados estacionarios y no la transición completa}
+
+Resolver la trayectoria de transición completa de $P_t$ tras un cambio de régimen en $z$ requeriría encontrar el punto fijo de expectativas racionales para toda la secuencia futura $\{M_{t+j}\}_{j=0}^\infty$ en \eqref{eq:G-pricelevel} --- es precisamente la parte más difícil de este tipo de modelos, y no tiene, en general, solución cerrada. En cambio, comparar estados estacionarios (una economía que ya converge a $b^*_{\min}(z)$ y se mantiene ahí) sí admite una solución cerrada, como se muestra a continuación, y es suficiente para responder la pregunta de interés: cuánta inflación de largo plazo es consistente con cada nivel de esterilización.
+
+\subsection{Derivación}
+
+Sea $\pi^*(z)$ la tasa de inflación constante de un estado estacionario en el que la deuda per cápita permanece en $b^*_{\min}(z)$ bajo la política $z$. Definimos $x := 1+\pi^*(z)$.
+
+\textbf{Paso 1: demanda de dinero en estado estacionario.} La ecuación de demanda de dinero per cápita del capítulo principal,
+\[
+\frac{M_t}{P_t N_t} = \frac{\gamma_1}{2}-\frac{\gamma_2}{2}\cdot\frac{P_{t+1}}{P_t},
+\]
+evaluada en estado estacionario ($P_{t+1}/P_t = x$ para todo $t$) da los saldos reales per cápita constantes:
+\begin{equation}
+m^* = \frac{\gamma_1}{2}-\frac{\gamma_2}{2}\,x.
+\label{eq:G-money-demand}
+\end{equation}
+
+\textbf{Paso 2: señoreaje en estado estacionario.} Con $m_t=M_t/(N_tP_t)$ constante en $m^*$ y crecimiento poblacional $n$ e inflación $\pi^*$ constantes, el señoreaje per cápita \eqref{eq:G-seigniorage} se puede reescribir en términos de $m^*$:
+\begin{equation}
+\frac{M_t-M_{t-1}}{N_tP_t} = m^*\left[1-\frac{1}{(1+n)\,x}\right].
+\label{eq:G-seign-ss}
+\end{equation}
+(La derivación de \eqref{eq:G-seign-ss} es análoga a la que el capítulo principal ya hace para la restricción presupuestaria del gobierno: $M_{t-1}/(N_tP_t) = [M_{t-1}/(N_{t-1}P_{t-1})]\cdot[N_{t-1}P_{t-1}/(N_tP_t)] = m^*/[(1+n)\,x]$.)
+
+\textbf{Paso 3: igualar con el lado fiscal.} El déficit de estado estacionario bajo la política $z$, usando la deuda de estado estacionario estable $b^*_{\min}(z)$ ya derivada en el cuerpo principal, es
+\begin{equation}
+d^*(z) = \overline{d}+\gamma\left(\overline{r}+\phi\, b^*_{\min}(z)\right).
+\label{eq:G-dstar}
+\end{equation}
+Igualando \eqref{eq:G-seign-ss} con $(1-z)\,d^*(z)$ y sustituyendo \eqref{eq:G-money-demand}:
+\begin{equation}
+\left[\frac{\gamma_1}{2}-\frac{\gamma_2}{2}x\right]\left[1-\frac{1}{(1+n)x}\right] = (1-z)\,d^*(z).
+\end{equation}
+
+Multiplicando por $x$ y reordenando en potencias de $x$, se obtiene una ecuación cuadrática cerrada:
+
+\begin{proposicion}[Inflación de estado estacionario bajo esterilización]
+La tasa de inflación de estado estacionario $\pi^*(z)$ consistente con una política de esterilización $z$ satisface $x=1+\pi^*(z)$, donde $x$ resuelve
+\begin{equation}
+\boxed{\frac{\gamma_2}{2}\,x^2 \;-\; \left[\frac{\gamma_1}{2}+\frac{\gamma_2}{2(1+n)}-(1-z)\,d^*(z)\right] x \;+\; \frac{\gamma_1}{2(1+n)} \;=\; 0,}
+\label{eq:G-quadratic}
+\end{equation}
+con $d^*(z)$ dado por \eqref{eq:G-dstar}. Explícitamente, definiendo
+\[
+\mathcal{B}(z) := \frac{\gamma_1}{2}+\frac{\gamma_2}{2(1+n)}-(1-z)\,d^*(z),
+\]
+la solución es
+\begin{equation}
+x = 1+\pi^*(z) = \frac{\mathcal{B}(z) \pm \sqrt{\mathcal{B}(z)^2 - 4\cdot\dfrac{\gamma_2}{2}\cdot\dfrac{\gamma_1}{2(1+n)}}}{\gamma_2}.
+\label{eq:G-solution}
+\end{equation}
+\end{proposicion}
+
+De las dos raíces de \eqref{eq:G-solution}, se elige la que sea consistente con inflación moderada y positiva ($x>1$, es decir $\pi^*>0$, y la raíz que varíe continuamente desde un valor bajo en $z=0$) --- exactamente el mismo criterio de selección de rama que el capítulo principal ya usa para elegir $b^*_{\min}$ por sobre $b^*_{\max}$ entre las dos raíces de la cuadrática de deuda.
+
+\subsection{Interpretación}
+
+La ecuación \eqref{eq:G-solution} es la cuantificación que responde a la pregunta ``¿cuánta inflación adicional compra cada punto de esterilización?''. Para evaluarla numéricamente hace falta calibrar $\gamma_1,\gamma_2,n,\overline{d},\gamma,\overline{r},\phi$ --- que es precisamente el objetivo de la extensión empírica de este trabajo (ver el plan de trabajo empírico que acompaña a este documento). Una vez calibrados esos parámetros, \eqref{eq:G-solution} y $b^*_{\min}(z)$ (ya derivada en el cuerpo principal) permiten graficar $\pi^*(z)$ para $z\in[0,z_{\max})$ y mostrar la pendiente de ese trade-off explícitamente, en lugar de solo describirlo cualitativamente.
+
+\newpage
+\section{Apéndice H --- El problema de bienestar: ¿existe un $z^*$ óptimo interior?}
+\label{sec:apendiceH}
+
+\subsection{Motivación}
+
+El cuerpo principal cierra la sección de esterilización con una discusión narrativa de dos opciones extremas (``Opción A: $z\to 0$'' vs.\ ``Opción B: $z\to 1$''), concluyendo en prosa que la Opción B es peor porque el costo marginal de la deuda es creciente y explosivo mientras que el costo marginal de la inflación es lineal. Este apéndice formaliza esa discusión como un problema de minimización, para verificar si esa conclusión narrativa se sostiene como un resultado matemático, y bajo qué condiciones.
+
+\subsection{Planteo}
+
+Consideramos un gobierno que elige $z\in[0,z_{\max})$ para minimizar una función de pérdida cuadrática que pondera el costo de la inflación de estado estacionario (Apéndice G) contra el costo de la fragilidad de deuda, aproximada por el exceso de tasa de interés que el nivel de deuda de estado estacionario genera, $\phi\cdot b^*_{\min}(z)$:
+\begin{equation}
+\min_{z\in[0,z_{\max})} \; \mathcal{L}(z) = \frac{\lambda}{2}\big[\pi^*(z)\big]^2 + \frac{1-\lambda}{2}\big[\phi\cdot b^*_{\min}(z)\big]^2, \qquad \lambda\in(0,1).
+\label{eq:H-loss}
+\end{equation}
+El parámetro $\lambda$ representa el peso relativo que el gobierno (o la sociedad) le asigna al costo de la inflación frente al costo de la fragilidad fiscal-financiera.
+
+\subsection{Resultado 1 (se puede probar sin ambigüedad): $b^*_{\min}(z)$ es siempre creciente en $z$}
+
+\begin{proposicion}[Monotonía de ambos equilibrios en $z$]
+Sea $b^*(z)$ cualquiera de las dos raíces de la ecuación de estado estacionario $A(b^*)^2+(B(z)-1)b^*+C(z)=0$ del cuerpo principal. Entonces
+\[
+\frac{db^*_{\min}}{dz} > 0 \qquad\text{y}\qquad \frac{db^*_{\max}}{dz} < 0.
+\]
+\end{proposicion}
+
+\begin{proof}
+Diferenciando implícitamente la ecuación de estado estacionario respecto de $z$:
+\begin{equation}
+\left[2Ab^*+B(z)-1\right]\frac{db^*}{dz} + B'(z)\,b^* + C'(z) = 0
+\;\Longrightarrow\;
+\frac{db^*}{dz} = \frac{-\big[B'(z)\,b^*+C'(z)\big]}{2Ab^*+B(z)-1}.
+\label{eq:H-implicit}
+\end{equation}
+Como $B'(z)=\gamma\phi>0$ y $C'(z)=\overline{d}+\gamma\overline{r}>0$ (los signos de estos parámetros están dados por supuesto en el cuerpo principal), el numerador de \eqref{eq:H-implicit} es siempre negativo.
+
+El denominador de \eqref{eq:H-implicit} es $f'(b^*)-1$, donde $f'(b^*)=2Ab^*+B(z)$ es exactamente la derivada de la función de movimiento evaluada en el equilibrio --- la misma cantidad que el cuerpo principal usa para caracterizar la condición de estabilidad ($f'(b^*)<1$ en el equilibrio estable). Por construcción:
+\[
+f'(b^*_{\min}) < 1 \;\Rightarrow\; 2Ab^*_{\min}+B(z)-1 < 0, \qquad\qquad f'(b^*_{\max}) > 1 \;\Rightarrow\; 2Ab^*_{\max}+B(z)-1 > 0.
+\]
+Por lo tanto, en $b^*_{\min}$ el cociente en \eqref{eq:H-implicit} es (negativo)/(negativo) $>0$, y en $b^*_{\max}$ es (negativo)/(positivo) $<0$. \qedhere
+\end{proof}
+
+\begin{corolario}
+El resultado para $b^*_{\max}$ es exactamente la Proposición de la Trampa de la Esterilización ya establecida en el cuerpo principal ($\partial b^*_{\max}/\partial z<0$); esta demostración la reproduce como caso particular de un argumento más general, y de paso establece --- sin ambigüedad, para cualquier valor admisible de los parámetros --- que el equilibrio \emph{estable} también empeora con la esterilización: el costo del lado de la fragilidad de deuda en \eqref{eq:H-loss} es estrictamente creciente en $z$ en todo el dominio.
+\end{corolario}
+
+\subsection{Resultado 2 (no se puede probar en general): el signo de $d\pi^*/dz$}
+
+El otro término de la pérdida, $\pi^*(z)$, no admite una conclusión igual de limpia. De la ecuación \eqref{eq:G-quadratic}, el lado derecho que empuja la inflación depende de $(1-z)\,d^*(z)$: dos efectos que van en direcciones opuestas al subir $z$ ---
+\begin{itemize}
+    \item $(1-z)$ cae: se financia una fracción \emph{menor} del déficit con emisión monetaria, lo que \emph{reduce} la inflación, a igualdad de todo lo demás;
+    \item $d^*(z)$ sube (porque $b^*_{\min}(z)$ sube, por el Resultado 1): la base de déficit sobre la que se aplica esa fracción menor es más grande, lo que \emph{aumenta} la inflación.
+\end{itemize}
+Cuál de los dos efectos domina depende de los valores numéricos de $\gamma,\phi,\overline{d},\overline{r},n$ --- no hay un signo que se sostenga para cualquier combinación de parámetros sin calibrar. Por esta razón, el resultado que este apéndice puede ofrecer con rigor es \textbf{condicional}, no un teorema general:
+
+\begin{itemize}
+    \item[\textbf{(a)}] Si $d\pi^*/dz \geq 0$ en todo el rango factible $z\in[0,z_{\max})$ --- el escenario que la discusión narrativa del cuerpo principal ya sugiere, ``la Opción B es peor'' en ambos márgenes simultáneamente --- entonces \emph{ambos} términos de \eqref{eq:H-loss} son crecientes en $z$, y la solución óptima es de esquina: $z^*=0$. No hay trade-off interior: la monetización pura domina en este modelo estilizado.
+    \item[\textbf{(b)}] Si $d\pi^*/dz<0$ en alguna región --- es decir, si ahí la esterilización efectivamente compra menos inflación de estado estacionario --- puede existir un óptimo interior $z^*$, caracterizado por la condición de primer orden
+    \begin{equation}
+    \lambda\,\pi^*(z^*)\,\frac{d\pi^*}{dz}(z^*) \;=\; (1-\lambda)\,\phi^2\, b^*_{\min}(z^*)\,\frac{db^*_{\min}}{dz}(z^*).
+    \label{eq:H-foc}
+    \end{equation}
+\end{itemize}
+
+\subsection{Por qué no se fuerza un resultado único}
+
+Sería posible, en principio, intentar firmar $d\pi^*/dz$ manipulando algebraicamente \eqref{eq:G-solution} bajo supuestos adicionales sobre los parámetros. Deliberadamente no se hace acá: forzar una conclusión general sin verificarla en todo el rango de parámetros relevante es exactamente el tipo de error que se corrigió en la revisión de este capítulo (la afirmación sobre raíces complejas en el Apéndice B del cuerpo principal, que no se sostenía con su propia álgebra). El resultado (a)/(b) de este apéndice es, en cambio, honesto sobre lo que el modelo puede y no puede decir sin datos: una vez calibrados los parámetros con la extensión empírica (ver el plan de trabajo que acompaña a este documento), la ecuación \eqref{eq:G-solution} es directamente evaluable numéricamente y permite determinar en cuál de los dos casos, (a) o (b), se encuentra la economía argentina en el período de estudio.
+
+\newpage
+\printbibliography
+
+\end{document}

@@ -1,0 +1,46 @@
+document.addEventListener('DOMContentLoaded', function () {
+    const menuWrappers = document.querySelectorAll('.bcra-menu-wrapper');
+    const submenuIconSVG = '<svg class="bcra-submenu-indicator" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>';
+    const menuLabels = window.bcraCustomMenuLabels || {};
+    const openLabel = menuLabels.openLabel || 'Abrir menú';
+    const closeLabel = menuLabels.closeLabel || 'Cerrar menú';
+
+    menuWrappers.forEach(function (wrapper) {
+        const toggleButton = wrapper.querySelector('.bcra-mobile-menu-toggle');
+        const menuItemsWithChildren = wrapper.querySelectorAll('li.menu-item-has-children > a');
+
+        menuItemsWithChildren.forEach(function (anchor) {
+            if (!anchor.querySelector('.bcra-submenu-indicator')) {
+                anchor.insertAdjacentHTML('beforeend', submenuIconSVG);
+            }
+        });
+
+        if (toggleButton && !toggleButton.dataset.listenerAttached) {
+            toggleButton.addEventListener('click', function () {
+                const willOpen = !wrapper.classList.contains('mobile-menu-open');
+
+                if (!willOpen) {
+                    wrapper.querySelectorAll('li.dropdown-open').forEach(function (li) {
+                        li.classList.remove('dropdown-open');
+                    });
+                }
+
+                wrapper.classList.toggle('mobile-menu-open', willOpen);
+                toggleButton.setAttribute('aria-expanded', willOpen);
+                toggleButton.setAttribute('aria-label', willOpen ? closeLabel : openLabel);
+            });
+
+            toggleButton.dataset.listenerAttached = 'true';
+        }
+
+        menuItemsWithChildren.forEach(function (anchor) {
+            anchor.addEventListener('click', function (e) {
+                if (window.innerWidth <= 920) {
+                    e.preventDefault();
+                    const parentLi = anchor.parentNode;
+                    parentLi.classList.toggle('dropdown-open');
+                }
+            });
+        });
+    });
+});

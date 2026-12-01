@@ -1,0 +1,32 @@
+﻿variable,construida_a_partir_de,transformacion,descripcion,hipotesis_asociada
+ell_t_bcra,lebac_nobac_otras_letras_ars + leliq_notaliq + pases_posicion_neta,suma con NaN->0 (instrumento inexistente = stock cero),Pasivos remunerados del BCRA (ell_t del Apéndice E),"H1,H3,H5"
+ipc_oficial,inflacion_mensual,"encadenado mes a mes, rebasado a dic-2016=100",Índice de precios oficial sin corregir (hereda el cuestionamiento 2007-2015),"H7,H8"
+ipc_empalmado,inflacion_mensual + ipc_mendoza,"encadenado, sustituyendo la variación % oficial por la de Mendoza en 2007-2015",Índice de precios alternativo para el tramo cuestionado,"H7,H8"
+cer_rebasado,cer,"re-escalado a dic-2016=100 (mismo CER, otra base)",Deflactor alternativo (referencia legal/contractual),"H7,H8"
+poblacion_interpolada,poblacion_trimestral,interpolación lineal (method='time') a la frecuencia del panel,N_t para transformación per cápita,control
+regimen,fecha,categórica por cortes de fecha (ver §Paso 6 del script),Sub-muestras de régimen cambiario/monetario,H4
+delta_ell_bcra_ars,ell_t_bcra.diff(),diferencia período a período (solo en panel_mensual/panel_trimestral),Numerador de z_t; el denominador (Necesidad de Financiamiento Total) sigue pendiente,H3
+reservas_internacionales_usd_percapita,reservas_internacionales_usd / poblacion_interpolada,"per cápita, sin deflactar (ya está en USD)",control,"H1,H8"
+fbkf_trimestral_real_deflactor_indec,fbkf_trimestral / poblacion_interpolada / (fbkf_deflactor/100),real per cápita con el deflactor propio de Cuentas Nacionales,Inversión real (referencia INDEC),H2
+deuda_tesoro_ars,deuda_tesoro_bruta_usd (ffill) * tipo_cambio_mayorista_referencia (ffill),"USD a ARS, mark-to-market con el TC de cada día (no el TC del informe trimestral de origen)","Deuda bruta total del Tesoro en pesos nominales, base para b^T_t (Apéndice E)",H5
+adelantos_transitorios_bcra_tesoro_real_ipc_oficial,adelantos_transitorios_bcra_tesoro / poblacion_interpolada / (ipc_oficial/100),real per cápita,"adelantos_transitorios_bcra_tesoro, versión real per cápita (deflactor: ipc_oficial)",H5
+adelantos_transitorios_bcra_tesoro_real_ipc_empalmado,adelantos_transitorios_bcra_tesoro / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"adelantos_transitorios_bcra_tesoro, versión real per cápita (deflactor: ipc_empalmado)",H5
+adelantos_transitorios_bcra_tesoro_real_cer,adelantos_transitorios_bcra_tesoro / poblacion_interpolada / (cer_rebasado/100),real per cápita,"adelantos_transitorios_bcra_tesoro, versión real per cápita (deflactor: cer_rebasado)",H5
+base_monetaria_real_ipc_oficial,base_monetaria / poblacion_interpolada / (ipc_oficial/100),real per cápita,"base_monetaria, versión real per cápita (deflactor: ipc_oficial)","H1,H7"
+base_monetaria_real_ipc_empalmado,base_monetaria / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"base_monetaria, versión real per cápita (deflactor: ipc_empalmado)","H1,H7"
+base_monetaria_real_cer,base_monetaria / poblacion_interpolada / (cer_rebasado/100),real per cápita,"base_monetaria, versión real per cápita (deflactor: cer_rebasado)","H1,H7"
+ell_t_bcra_real_ipc_oficial,ell_t_bcra / poblacion_interpolada / (ipc_oficial/100),real per cápita,"ell_t_bcra, versión real per cápita (deflactor: ipc_oficial)","H1,H3,H5"
+ell_t_bcra_real_ipc_empalmado,ell_t_bcra / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"ell_t_bcra, versión real per cápita (deflactor: ipc_empalmado)","H1,H3,H5"
+ell_t_bcra_real_cer,ell_t_bcra / poblacion_interpolada / (cer_rebasado/100),real per cápita,"ell_t_bcra, versión real per cápita (deflactor: cer_rebasado)","H1,H3,H5"
+prestamos_sector_privado_real_ipc_oficial,prestamos_sector_privado / poblacion_interpolada / (ipc_oficial/100),real per cápita,"prestamos_sector_privado, versión real per cápita (deflactor: ipc_oficial)",H2
+prestamos_sector_privado_real_ipc_empalmado,prestamos_sector_privado / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"prestamos_sector_privado, versión real per cápita (deflactor: ipc_empalmado)",H2
+prestamos_sector_privado_real_cer,prestamos_sector_privado / poblacion_interpolada / (cer_rebasado/100),real per cápita,"prestamos_sector_privado, versión real per cápita (deflactor: cer_rebasado)",H2
+fbkf_trimestral_real_ipc_oficial,fbkf_trimestral / poblacion_interpolada / (ipc_oficial/100),real per cápita,"fbkf_trimestral, versión real per cápita (deflactor: ipc_oficial)",H2
+fbkf_trimestral_real_ipc_empalmado,fbkf_trimestral / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"fbkf_trimestral, versión real per cápita (deflactor: ipc_empalmado)",H2
+fbkf_trimestral_real_cer,fbkf_trimestral / poblacion_interpolada / (cer_rebasado/100),real per cápita,"fbkf_trimestral, versión real per cápita (deflactor: cer_rebasado)",H2
+resultado_primario_spnf_real_ipc_oficial,resultado_primario_spnf / poblacion_interpolada / (ipc_oficial/100),real per cápita,"resultado_primario_spnf, versión real per cápita (deflactor: ipc_oficial)","H1,H2,H8"
+resultado_primario_spnf_real_ipc_empalmado,resultado_primario_spnf / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"resultado_primario_spnf, versión real per cápita (deflactor: ipc_empalmado)","H1,H2,H8"
+resultado_primario_spnf_real_cer,resultado_primario_spnf / poblacion_interpolada / (cer_rebasado/100),real per cápita,"resultado_primario_spnf, versión real per cápita (deflactor: cer_rebasado)","H1,H2,H8"
+deuda_tesoro_ars_real_ipc_oficial,deuda_tesoro_ars / poblacion_interpolada / (ipc_oficial/100),real per cápita,"deuda_tesoro_ars, versión real per cápita (deflactor: ipc_oficial)",H5
+deuda_tesoro_ars_real_ipc_empalmado,deuda_tesoro_ars / poblacion_interpolada / (ipc_empalmado/100),real per cápita,"deuda_tesoro_ars, versión real per cápita (deflactor: ipc_empalmado)",H5
+deuda_tesoro_ars_real_cer,deuda_tesoro_ars / poblacion_interpolada / (cer_rebasado/100),real per cápita,"deuda_tesoro_ars, versión real per cápita (deflactor: cer_rebasado)",H5

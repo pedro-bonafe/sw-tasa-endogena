@@ -1,0 +1,22 @@
+﻿variable,descripcion,fuente,rol_en_modelo,hipotesis_asociada,n_observaciones,primera_fecha_obtenida,ultima_fecha_obtenida
+riesgo_pais_embi,ambito.com: riesgopais/historico-general,ambito.com (no oficial),spread soberano (control/instrumento externo),H1,6859,2000-01-03,2026-08-03
+dolar_ccl,ambito.com: dolarrava/cl/historico-general,ambito.com (no oficial),"brecha cambiaria, pata CCL","H2,H4",2383,2017-01-03,2026-08-03
+dolar_mep,ambito.com: dolarrava/mep/historico-general,ambito.com (no oficial),"brecha cambiaria, pata MEP","H2,H4",1615,2020-03-20,2026-08-03
+dolar_informal,ambito.com: dolar/informal/historico-general,ambito.com (no oficial),"brecha cambiaria, pata blue (control adicional)","H2,H4",6016,2002-01-11,2026-08-03
+fbkf_trimestral,Formación bruta de capital fijo (INDEC),datos.gob.ar,"inversión, variable dependiente",H2,76,2006-01-01,2024-10-01
+fbkf_deflactor,Índice de precios implícitos de la FBKF (INDEC),datos.gob.ar,deflactor de la inversión,H2,87,2004-01-01,2025-07-01
+ipc_mendoza,"IPC Provincia de Mendoza, base 2010=100 (DEIE)",datos.gob.ar,IPC alternativo para el tramo 2007-2015,"H7,H8",697,1968-01-01,2026-01-01
+poblacion_anual,"Población de Argentina, anual (INDEC/Mecon)",datos.gob.ar,"N_t, para transformación per cápita",control,22,2004-01-01,2025-01-01
+poblacion_trimestral,"Población de Argentina, trimestral interpolada (INDEC/Mecon)",datos.gob.ar,"N_t, para transformación per cápita",control,89,2004-01-01,2026-01-01
+ipmp_general,IPMP general (índice dic-01=100),BCRA (Excel),términos de intercambio (control global),H1,9009,2001-12-01,2026-07-31
+ipmp_agropecuario,IPMP agropecuario,BCRA (Excel),términos de intercambio (control global),H1,9009,2001-12-01,2026-07-31
+ipmp_metales,IPMP metales,BCRA (Excel),términos de intercambio (control global),H1,9009,2001-12-01,2026-07-31
+ipmp_petroleo,IPMP petróleo,BCRA (Excel),términos de intercambio (control global),H1,9009,2001-12-01,2026-07-31
+fed_funds_rate,Effective Federal Funds Rate (diaria),FRED,factor global exógeno (control/instrumento H1),H1,11173,1996-01-01,2026-08-03
+vix,CBOE Volatility Index (diaria),FRED,factor global exógeno (control/instrumento H1),H1,7727,1996-01-02,2026-08-03
+emae_original,"EMAE, índice original base 2004=100 (INDEC)",datos.gob.ar,actividad económica (proxy mensual de PIB),H2,269,2004-01-01,2026-05-01
+emae_desestacionalizado,"EMAE desestacionalizado, base 2004=100 (INDEC)",datos.gob.ar,"actividad económica (proxy mensual de PIB, sin estacionalidad)",H2,269,2004-01-01,2026-05-01
+pib_nominal_trimestral,"PIB a precios corrientes, base 2004 (INDEC) -- CONGELADO desde 2024-Q4",datos.gob.ar,denominador del ratio crédito privado/PIB,H2,76,2006-01-01,2024-10-01
+resultado_primario_spnf,"Resultado primario del Sector Público Nacional No Financiero -- 2007-2015: Ejecución Base Caja mensual, ONP/Secretaría de Hacienda (empalmado, mismo perímetro SPNF) (falta: 2007-09 -- archivo roto en el servidor de origen); 2016-2026: IMIG/Hacienda (datos.gob.ar)",datos.gob.ar,déficit/superávit primario para el SVAR de H8,"H1,H2,H8",233,2007-01-01,2026-06-01
+deuda_tesoro_bruta_usd,"Deuda bruta total del Tesoro/Sector Público Nacional, en millones de USD -- 1992-2009 anual (informe dic-2009, anexo A.11.2); 2010 solo mar-2010 (informe mar-2010, A.11.1); HUECO jun-2010 a sep-2012 (solo disponible en base Access .mdb bono-por-bono o PDF, no en Excel con total, ver docstring del script); 2013-2026 trimestral (un informe de diciembre por año, ventana de 5 trimestres c/u, hoja A.2.1). Concepto 'deuda bruta total sin ajustar', tal como lo define cada informe -- el perímetro exacto no es 100% idéntico entre vintages (pre-2016: Sector Público Nacional; 2016+: Administración Central).","Secretaría de Finanzas (informes trimestrales de deuda pública, USD)","stock de deuda del Tesoro (b^T_t del Apéndice E, término cruzado)",H5,75,1992-12-31,2026-03-31
+itcrm,Índice de Tipo de Cambio Real Multilateral (base 17-12-15=100),BCRA (Excel),"tipo de cambio real (control H2, crowding-out)",H2,10860,1997-01-01,2026-09-25

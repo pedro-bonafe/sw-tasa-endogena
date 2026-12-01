@@ -1,0 +1,35 @@
+link: https://gemini.google.com/share/04fc1af6bee3
+
+### 1. OBJETIVO DEL PROYECTO
+
+Desarrollar un paper macroeconómico teórico que expande el modelo de "Aritmética Desagradable" de Sargent & Wallace (1981) para economías emergentes (ej. Argentina). El objetivo es demostrar matemáticamente cómo la política monetaria contractiva (endeudamiento y esterilización) frente a la dominancia fiscal genera una dinámica no lineal explosiva, estanflación endógena y el colapso del espacio fiscal ("Trampa de la Esterilización").
+
+### 2. REQUISITOS CLAVE
+
+* **Fundamento Microeconómico:** Modelo OLG (ricos ahorran en bonos/capital, pobres en dinero) con condición de no arbitraje entre capital y bonos del gobierno.
+* **Tasa de Interés Endógena:** Incorporación de una prima de riesgo creciente con la deuda per cápita: $r_t = \bar{r} + \phi b_{t-1}$.
+* **Canal Real (Estanflación):** La suba de tasas deprime la inversión/producto, reduciendo la recaudación e incrementando el déficit endógenamente: $d_t = \bar{d} + \gamma r_{t-1}$.
+* **Esterilización ($z$):** Fracción del déficit ($0 \leq z \leq 1$) que el Banco Central financia/absorbe con pasivos remunerados (LELIQs) en lugar de señoreaje.
+* **Rigor Matemático:** Transición del modelo de primer orden lineal (S&W clásico) a ecuaciones en diferencias de segundo orden no lineales (cuadráticas).
+
+### 3. DECISIONES TOMADAS
+
+* **Ley de Movimiento de la Deuda:** Se modeló como un sistema cuadrático: $b_t = \frac{\phi}{1+n}b_{t-1}^2 + B(z)b_{t-1} + C(z)$ (modelo simple) y $b_t = \frac{\phi}{1+n}b_{t-1}^2 + \frac{1+\bar{r}}{1+n}b_{t-1} + \gamma\phi b_{t-2} + C$ (modelo con rezago *time-to-build*).
+* **Trampa de la Esterilización:** Se demostró mediante el discriminante ($\Delta$) que subir $z$ baja el techo máximo de deuda ($b_{max}^*$). Se derivó el umbral operativo máximo sostenible coyuntural: $z^* < \frac{b_t(K - A b_t)}{W + b_t \gamma \phi}$.
+* **Análisis de Estabilidad (Apéndice D):** Se descartó la expansión recursiva en sumatorias por intratabilidad. Se optó por **Log-linealización** alrededor de $b^*$, hallando las raíces características $\lambda_1, \lambda_2$. Se descubrió la condición de estabilidad estructural ("Riesgo de Resonancia"): $\gamma\phi < 1$.
+* **Desagregación Institucional (Apéndice E):** Se separaron los balances del Tesoro ($b^T$) y el BCRA ($l_t$) en términos per cápita. Se probó que el déficit cuasifiscal es endógeno y explosivo debido al término de "contagio cruzado" ($\frac{\phi}{1+n}b^T_{t-1} l_{t-1}$).
+* **Estrategia Empírica:** Para resolver la endogeneidad señalada por el director, se definieron tres opciones metodológicas viables: SVAR (Vectores Autoregresivos Estructurales con Cholesky), GMM/IV (usando rezagos como instrumentos), o Calibración Numérica Computacional.
+
+### 4. ESTADO ACTUAL
+
+* El núcleo teórico, las demostraciones matemáticas y la interpretación económica están **100% completados y validados**.
+* Los Apéndices Matemáticos (A al E) están estructurados, con las correcciones algebraicas aplicadas (ej. corrección del factor $4$ en el discriminante $\Delta$ y la inclusión de $l_{t-1}$ en el Apéndice E).
+* Las **Conclusiones Generales** fueron redactadas integrando la dinámica explosiva, el canal real y la trampa de esterilización.
+* Pendiente la decisión metodológica final respecto a la validación empírica/cuantitativa solicitada por la dirección de tesis.
+
+### 5. PRÓXIMOS PASOS
+
+* **Respuesta al Director:** Enviar propuesta formal seleccionando la estrategia empírica (recomendar Calibración Numérica o SVAR) para sortear el problema de "todo depende de todo".
+* **Ejecución Empírica:** Construir el modelo en código (Python/R) para la calibración, o correr las regresiones correspondientes según lo acordado.
+* **Redacción Inicial:** Escribir la Introducción y el Abstract (alineados con los hallazgos matemáticos definitivos).
+* **Edición Final:** Pasar en limpio el manuscrito, aplicar correcciones ortográficas detectadas (ej. "acelera", "esterilizar", "cuadrática") y compilar el documento final (preferentemente en LaTeX).

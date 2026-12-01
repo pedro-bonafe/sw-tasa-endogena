@@ -1,0 +1,1091 @@
+%===============================================================
+% Endogenous Interest Rates and the Sterilization Trap:
+% An Extension of Unpleasant Monetarist Arithmetic
+% for Emerging Economies
+%
+% Tesis Doctoral — Capítulo [X]
+%===============================================================
+
+\documentclass[12pt, a4paper]{article}
+
+%--- Paquetes principales ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish, es-noindentfirst]{babel}
+\usepackage{lmodern}
+
+%--- Matemática ---
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}   % para \coloneqq, \DeclarePairedDelimiter, etc.
+
+%--- Diseño de página ---
+\usepackage[
+  top=2.5cm, bottom=2.5cm,
+  left=3cm,  right=3cm
+]{geometry}
+
+%--- Tipografía y espaciado ---
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+
+%--- Bibliografía ---
+\usepackage[authoryear, round]{natbib}
+
+%--- Figuras y tablas ---
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+
+%--- Hipervínculos ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black
+]{hyperref}
+
+%--- Entornos de teoremas ---
+\theoremstyle{definition}
+\newtheorem{proposition}{Proposición}
+\newtheorem{lemma}{Lema}
+\newtheorem{corollary}{Corolario}
+\newtheorem{definition}{Definición}
+\theoremstyle{remark}
+\newtheorem{remark}{Observación}
+
+%--- Comandos personalizados ---
+\newcommand{\rbar}{\bar{r}}
+\newcommand{\dbar}{\bar{d}}
+\newcommand{\bstar}{b^{*}}
+\newcommand{\lf}{\left}
+\newcommand{\ri}{\right}
+
+%===============================================================
+\begin{document}
+%===============================================================
+
+%--- Portada ---
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\LARGE\bfseries Tasas de Interés Endógenas y la Trampa\\[4pt]
+  de la Esterilización:\\[6pt]
+  Una Extensión de la Aritmética Monetarista\\[4pt]
+  Desagradable para Economías Emergentes\par}
+  \vspace{1.5cm}
+  {\large [Nombre del Autor]\par}
+  \vspace{0.5cm}
+  {\normalsize [Institución]\par}
+  \vspace{0.5cm}
+  {\normalsize [Programa de Doctorado en Economía]\par}
+  \vfill
+  {\normalsize Mayo de 2026\par}
+  \vspace{1cm}
+  \hrule
+  \vspace{0.4cm}
+  \begin{abstract}
+    \noindent Este trabajo presenta una extensión del modelo de \textit{Unpleasant
+    Monetarist Arithmetic} de \citet{SargentWallace1981} diseñada para
+    capturar las dinámicas características de economías emergentes bajo
+    dominancia fiscal. Se incorporan tres modificaciones fundamentales
+    al esqueleto original: \textit{(i)} una prima de riesgo soberana
+    endógena que vincula la tasa de interés real con el stock de deuda
+    pública per cápita; \textit{(ii)} un canal real que hace endógeno
+    el déficit fiscal primario a través del impacto de la tasa de
+    interés sobre la inversión y el producto; y \textit{(iii)} un
+    parámetro de esterilización $z \in [0,1]$ que modela la fracción
+    del déficit absorbida mediante pasivos remunerados del Banco
+    Central (análogos a las LELIQs argentinas) en lugar de señoreaje.
+    La combinación de estos tres elementos transforma la ecuación
+    lineal de primer orden de S\&W en una ecuación en diferencias
+    \textit{cuadrática} de segundo orden, generando dinámicas
+    no~lineales explosivas. Se demuestra formalmente la existencia de
+    una \textbf{Trampa de la Esterilización}: el techo máximo de deuda
+    sostenible es una función decreciente del parámetro $z$, de manera
+    que el mismo instrumento diseñado para contener la inflación
+    deteriora la solvencia fiscal e induce estanflación endógena. Se
+    derivan condiciones de estabilidad mediante log-linealización y se
+    identifica un umbral de \textit{Riesgo de Resonancia} ($\gamma\phi
+    < 1$) que caracteriza la frontera entre dinámicas acotadas y
+    explosivas.
+
+    \vspace{0.5em}
+    \noindent\textbf{Palabras clave:} Aritmética Monetarista
+    Desagradable; dominancia fiscal; tasa de interés endógena; trampa
+    de la esterilización; estanflación; ecuaciones en diferencias no
+    lineales; economías emergentes.
+
+    \vspace{0.5em}
+    \noindent\textbf{JEL:} E31, E52, E62, E63, H62, H63.
+  \end{abstract}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%===============================================================
+\section{Introducción}
+\label{sec:intro}
+%===============================================================
+
+El artículo seminal de \citet{SargentWallace1981}, ``Some Unpleasant
+Monetarist Arithmetic'', estableció un resultado de carácter
+paradójico para la macroeconomía moderna: en un régimen de
+\textit{dominancia fiscal}, la política monetaria contractiva de
+corto plazo puede ser \textit{inflacionaria} en el largo plazo. El
+mecanismo es transparente --- la autoridad fiscal fija trayectorias
+de déficit que el banco central no puede ignorar indefinidamente;
+tarde o temprano, la restricción presupuestaria intertemporal del
+gobierno se cancela mediante expansión monetaria (señoreaje),
+produciendo mayor inflación futura que la que se habría generado
+sin la contracción inicial.
+
+El modelo original de S\&W, no obstante, descansa sobre supuestos
+que limitan su aplicabilidad a las economías emergentes. En primer
+lugar, la tasa de interés real que remunera la deuda pública es
+\textit{exógena} y constante: el gobierno puede endeudarse en
+cualquier cantidad a la misma tasa de mercado. En segundo lugar,
+el déficit fiscal primario es también exógeno e independiente de
+las condiciones financieras. Ambos supuestos son difícilmente
+sostenibles para países como Argentina, Brasil o Turquía, donde
+la prima de riesgo soberano covaría fuertemente con el stock de
+deuda y donde la contracción del crédito asociada a las alzas de
+tasas tiene impactos fiscales directos e inmediatos.
+
+El presente trabajo propone una extensión del marco S\&W que
+incorpora estos dos canales de retroalimentación --- una tasa de
+interés soberana creciente con la deuda y un déficit endógeno al
+costo del financiamiento --- junto con un tercer mecanismo,
+específico de la praxis de política monetaria en economías
+emergentes: la \textit{esterilización parcial} del déficit mediante
+la colocación de pasivos remunerados del banco central. Esta
+estrategia, instrumentada en Argentina a través de las
+Letras de Liquidez (LELIQs) y los Pases Pasivos, fue utilizada
+intensivamente entre 2018 y 2023 para contener la expansión
+de la base monetaria y frenar la inflación.
+
+El resultado central de este capítulo es demostrar que la
+interacción de estos tres mecanismos genera una \textbf{Trampa de
+la Esterilización}: la política que apunta a reducir la inflación
+de corto plazo mediante el incremento de $z$ produce, como
+externalidad, una acumulación más acelerada de pasivos remunerados,
+un mayor costo cuasifiscal, un mayor deterioro del producto y, en
+definitiva, una menor capacidad de repago --- llevando a un
+colapso del espacio fiscal antes de lo que hubiera ocurrido sin
+esterilización. La trampa es formalmente demostrable a través del
+discriminante de la ecuación cuadrática que describe la ley de
+movimiento de la deuda per cápita.
+
+El capítulo se organiza de la siguiente manera. La Sección~\ref{sec:benchmark}
+presenta el modelo canónico de S\&W como caso particular. La
+Sección~\ref{sec:model} introduce las tres modificaciones y establece
+el entorno económico completo. La Sección~\ref{sec:dynamics} deriva
+la ley de movimiento de la deuda y analiza sus propiedades
+dinámicas. La Sección~\ref{sec:trap} establece formalmente la
+Trampa de la Esterilización y el canal de estanflación endógena.
+La Sección~\ref{sec:conclusions} concluye. Los Apéndices~A--E
+contienen las derivaciones completas.
+
+%===============================================================
+\section{El Punto de Partida: Sargent y Wallace (1981)}
+\label{sec:benchmark}
+%===============================================================
+
+Sea $N_t = N_0 (1+n)^t$ la población en el período $t$, con tasa de
+crecimiento demográfico $n > 0$. Denotamos con $b_t \coloneqq B_t/N_t$
+los bonos gubernamentales reales \textit{per cápita} y con $m_t$ el
+señoreaje real per cápita. El déficit fiscal primario real per cápita
+es $d_t$ (gasto corriente menos impuestos, excluidos intereses).
+
+La restricción presupuestaria del gobierno consolidado en términos
+reales per cápita es:
+
+\begin{equation}
+  (1+n)\,b_t = (1 + r)\,b_{t-1} + d_t - m_t,
+  \label{eq:sw_budget}
+\end{equation}
+
+\noindent donde $r$ es la tasa de interés real \textbf{exógena y
+constante}. Bajo la hipótesis de que el gobierno fija $d_t = \dbar$
+(política fiscal dominante), la ecuación~\eqref{eq:sw_budget}
+determina la senda de señoreaje que equilibra la restricción. El
+resultado de S\&W es que, si $r > n$ (la tasa de interés supera la
+tasa de crecimiento, violando la regla de oro), la deuda per cápita
+sigue una trayectoria explosiva si no se genera suficiente señoreaje.
+La ironía es que la contracción monetaria presente implica mayor
+creación de dinero futura.
+
+El modelo de este capítulo anida al de S\&W como caso especial cuando
+$\phi = 0$ (sin prima de riesgo endógena) y $\gamma = 0$ (sin
+retroalimentación real del déficit).
+
+%===============================================================
+\section{El Modelo Extendido}
+\label{sec:model}
+%===============================================================
+
+%---------------------------------------------------------------
+\subsection{Entorno económico: fundamentos OLG}
+\label{sec:olg}
+%---------------------------------------------------------------
+
+El entorno económico descansa sobre un modelo de generaciones
+solapadas (OLG, por sus siglas en inglés). Existen dos tipos de
+agentes: \textit{hogares ricos}, quienes en su período de juventud
+ahorran en bonos del gobierno o en capital físico, y
+\textit{hogares pobres}, cuyos ahorros toman la forma de dinero
+(no tienen acceso a mercados financieros formales).
+
+Cada generación de jóvenes cuenta con una dotación fija de tiempo.
+Los hogares ricos resuelven el siguiente problema de optimización
+intertemporal:
+
+\begin{equation}
+  \max_{\{c_t^y, c_{t+1}^o\}} \; U\lf(c_t^y, c_{t+1}^o\ri)
+  \quad \text{s.a.} \quad
+  c_t^y + s_t = w_t, \quad
+  c_{t+1}^o = s_t \, R_{t+1},
+  \label{eq:olg_problem}
+\end{equation}
+
+\noindent donde $s_t$ es el ahorro, $w_t$ el salario real y $R_{t+1}$
+el rendimiento bruto real del activo elegido. Bajo libre movilidad
+de capital entre bonos del gobierno y capital físico, la condición
+de no arbitraje en equilibrio es:
+
+\begin{equation}
+  1 + r_t = R_{k,t},
+  \label{eq:no_arb}
+\end{equation}
+
+\noindent donde $R_{k,t}$ es el producto marginal del capital. Esta
+condición asegura que, en equilibrio, los hogares ricos son
+indiferentes entre los dos activos.
+
+%---------------------------------------------------------------
+\subsection{Restricción presupuestaria del gobierno}
+\label{sec:budget}
+%---------------------------------------------------------------
+
+El gobierno consolidado --- que incluye al Tesoro y al Banco
+Central --- enfrenta en cada período la siguiente restricción
+presupuestaria en términos reales per cápita:
+
+\begin{equation}
+  (1+n)\,b_t = (1 + r_t)\,b_{t-1} + z\,d_t,
+  \label{eq:budget}
+\end{equation}
+
+\noindent donde:
+\begin{itemize}
+  \item $b_t$ es la deuda pública total real per cápita en el
+        período $t$ (incluye bonos del Tesoro y pasivos remunerados
+        del Banco Central);
+  \item $r_t$ es la tasa de interés real \textbf{endógena} que
+        remunera dichos pasivos;
+  \item $d_t$ es el déficit fiscal primario real per cápita
+        (neto de señoreaje e intereses);
+  \item $z \in [0, 1]$ es el \textbf{parámetro de esterilización}:
+        la fracción del déficit que se financia mediante pasivos
+        remunerados del Banco Central en lugar de señoreaje.
+\end{itemize}
+
+\begin{remark}
+  Cuando $z = 0$, el banco central monetiza el $100\%$ del déficit
+  (caso S\&W puro). Cuando $z = 1$, el déficit se absorbe
+  íntegramente mediante colocación de instrumentos remunerados
+  (LELIQs, pases), y el señoreaje es nulo. El caso intermedio
+  $z \in (0,1)$ representa esterilización parcial.
+\end{remark}
+
+%---------------------------------------------------------------
+\subsection{Tasa de interés endógena: prima de riesgo soberano}
+\label{sec:interest}
+%---------------------------------------------------------------
+
+La primera modificación central al marco S\&W es la endogeneización
+de la tasa de interés real. Se postula que el mercado de bonos
+soberanos incorpora una prima de riesgo creciente con el nivel de
+deuda per cápita:
+
+\begin{equation}
+  \boxed{r_t = \rbar + \phi\, b_{t-1}},
+  \label{eq:endogenous_r}
+\end{equation}
+
+\noindent donde $\rbar > 0$ es la tasa de interés real libre de
+riesgo y $\phi > 0$ es la \textbf{sensibilidad de la prima de riesgo}
+a la deuda. Este supuesto captura la regularidad empírica observada
+en economías emergentes por la cual los spreads soberanos (EMBI)
+aumentan con los ratios de deuda.
+
+La especificación lineal en~\eqref{eq:endogenous_r} es la más simple
+que preserva la endogeneidad sin agregar complejidad innecesaria.
+En el límite $\phi \to 0$ se recupera la tasa exógena de S\&W.
+
+%---------------------------------------------------------------
+\subsection{Canal real: déficit fiscal endógeno}
+\label{sec:real_channel}
+%---------------------------------------------------------------
+
+La segunda modificación introduce el canal real de transmisión:
+la suba de tasas de interés deprime la inversión privada y el
+producto, lo que reduce la recaudación tributaria e incrementa
+el déficit de manera endógena. Se especifica la siguiente relación
+lineal:
+
+\begin{equation}
+  \boxed{d_t = \dbar + \gamma\, r_{t-1}},
+  \label{eq:endogenous_d}
+\end{equation}
+
+\noindent donde $\dbar > 0$ es el déficit primario estructural
+(autónomo de la tasa de interés), y $\gamma > 0$ es la
+\textbf{sensibilidad del déficit} al costo del endeudamiento.
+El rezago temporal en $r_{t-1}$ captura el desfase operativo
+(\textit{time-to-build}) entre la suba de tasas y su impacto
+sobre el producto y la recaudación.
+
+\begin{remark}[Interpretación económica del parámetro $\gamma$]
+  El canal representado en~\eqref{eq:endogenous_d} integra dos
+  subcircuitos: (i) el efecto de crowding-out financiero, que
+  reduce la inversión y el PIB, y (ii) el impacto directo del
+  mayor costo de la deuda sobre el gasto cuasifiscal del banco
+  central. El parámetro $\gamma$ es, en este sentido, una
+  elasticidad fiscal compuesta.
+\end{remark}
+
+El modelo así planteado captura una retroalimentación positiva
+acumulativa: mayor deuda $\Rightarrow$ mayor tasa de interés
+$\Rightarrow$ mayor déficit $\Rightarrow$ mayor deuda. Este ciclo
+de amplificación es la fuente de las dinámicas no lineales que
+se estudian en las secciones siguientes.
+
+%===============================================================
+\section{Dinámica de la Deuda}
+\label{sec:dynamics}
+%===============================================================
+
+%---------------------------------------------------------------
+\subsection{Ley de movimiento cuadrática}
+\label{sec:quadratic}
+%---------------------------------------------------------------
+
+La combinación de la restricción presupuestaria~\eqref{eq:budget},
+la tasa endógena~\eqref{eq:endogenous_r} y el déficit
+endógeno~\eqref{eq:endogenous_d} genera una ley de movimiento
+no lineal para la deuda per cápita. Sustituyendo~\eqref{eq:endogenous_r}
+y~\eqref{eq:endogenous_d} en~\eqref{eq:budget}:
+
+\begin{align}
+  (1+n)\,b_t
+  &= \lf(1 + \rbar + \phi\, b_{t-1}\ri)\,b_{t-1}
+     + z\,\lf(\dbar + \gamma\,r_{t-1}\ri) \notag\\
+  &= (1 + \rbar)\,b_{t-1} + \phi\,b_{t-1}^2
+     + z\,\dbar + z\,\gamma\,\lf(\rbar + \phi\,b_{t-2}\ri).
+  \label{eq:motion_step}
+\end{align}
+
+Para el caso \textbf{contemporáneo} (sin rezago, $d_t = \dbar + \gamma r_t$),
+sustituyendo $r_t = \rbar + \phi b_{t-1}$:
+
+\begin{align}
+  (1+n)\,b_t
+  &= \phi\,b_{t-1}^2
+     + \lf(1 + \rbar + z\,\gamma\,\phi\ri)\,b_{t-1}
+     + z\,\lf(\dbar + \gamma\,\rbar\ri).
+  \label{eq:motion_contemp}
+\end{align}
+
+Dividiendo por $(1+n)$, definimos los coeficientes:
+
+\begin{align}
+  A(z) &\coloneqq \frac{\phi}{1+n}, \label{eq:coef_A} \\
+  B(z) &\coloneqq \frac{1 + \rbar + z\,\gamma\,\phi}{1+n}, \label{eq:coef_B} \\
+  C(z) &\coloneqq \frac{z\,\lf(\dbar + \gamma\,\rbar\ri)}{1+n}. \label{eq:coef_C}
+\end{align}
+
+La \textbf{ley de movimiento de la deuda per cápita} queda:
+
+\begin{equation}
+  \boxed{b_t = A(z)\,b_{t-1}^2 + B(z)\,b_{t-1} + C(z)},
+  \label{eq:law_motion}
+\end{equation}
+
+\noindent que es una \textbf{ecuación en diferencias cuadrática de
+primer orden}. Nótese que, en contraste con el modelo S\&W original
+--- que es lineal en $b_{t-1}$ ---, aquí el término $A(z)\,b_{t-1}^2$
+introduce no linealidad cuadrática, fuente de la riqueza dinámica
+del modelo.
+
+\begin{proposition}[Monoticidad de los coeficientes en $z$]
+\label{prop:monotone}
+Los coeficientes $B(z)$ y $C(z)$ son estrictamente crecientes en
+el parámetro de esterilización $z$:
+\[
+  \frac{\partial B}{\partial z} = \frac{\gamma\phi}{1+n} > 0,
+  \qquad
+  \frac{\partial C}{\partial z} = \frac{\dbar + \gamma\rbar}{1+n} > 0.
+\]
+\end{proposition}
+
+La Proposición~\ref{prop:monotone} tiene una implicación crucial:
+\textit{un mayor grado de esterilización incrementa tanto el
+coeficiente lineal como el término independiente de la ley de
+movimiento}, acelerando la acumulación de deuda en todos los
+niveles. Este es el mecanismo formal de la trampa.
+
+%---------------------------------------------------------------
+\subsection{Modelo extendido: desfase temporal (\textit{time-to-build})}
+\label{sec:time_build}
+%---------------------------------------------------------------
+
+Cuando se respeta el desfase operativo en~\eqref{eq:endogenous_d}
+(con $d_t = \dbar + \gamma\,r_{t-1}$), la sustitución en la
+restricción presupuestaria produce un sistema de \textbf{segundo orden}:
+
+\begin{align}
+  (1+n)\,b_t
+  &= \phi\,b_{t-1}^2
+     + (1+\rbar)\,b_{t-1}
+     + z\,\gamma\,\phi\,b_{t-2}
+     + z\,\lf(\dbar + \gamma\,\rbar\ri).
+  \label{eq:motion_second_order}
+\end{align}
+
+Reescribiendo:
+
+\begin{equation}
+  \boxed{b_t = \frac{\phi}{1+n}\,b_{t-1}^2
+             + \frac{1+\rbar}{1+n}\,b_{t-1}
+             + \frac{z\,\gamma\,\phi}{1+n}\,b_{t-2}
+             + \frac{z\,(\dbar + \gamma\rbar)}{1+n}},
+  \label{eq:law_2nd}
+\end{equation}
+
+\noindent que es una ecuación en diferencias de \textbf{segundo orden
+no lineal}. En el estado estacionario, $b_t = b_{t-1} = b_{t-2} = \bstar$,
+y el análisis de estabilidad requiere la log-linealización de un
+sistema $2 \times 2$ (véase Apéndice~\ref{app:stability}).
+
+%===============================================================
+\section{Estados Estacionarios y la Trampa de la Esterilización}
+\label{sec:trap}
+%===============================================================
+
+%---------------------------------------------------------------
+\subsection{Existencia de estados estacionarios}
+\label{sec:ss}
+%---------------------------------------------------------------
+
+Nos concentramos en el modelo contemporáneo~\eqref{eq:law_motion}.
+En el estado estacionario $b_t = b_{t-1} = \bstar$:
+
+\begin{equation}
+  A(z)\,(\bstar)^2 + \lf[B(z) - 1\ri]\,\bstar + C(z) = 0.
+  \label{eq:ss_equation}
+\end{equation}
+
+Explicitando los coeficientes:
+
+\begin{equation}
+  \frac{\phi}{1+n}\,(\bstar)^2
+  + \frac{\rbar - n + z\,\gamma\,\phi}{1+n}\,\bstar
+  + \frac{z\,(\dbar + \gamma\rbar)}{1+n} = 0.
+  \label{eq:ss_explicit}
+\end{equation}
+
+Multiplicando por $(1+n)$:
+
+\begin{equation}
+  \phi\,(\bstar)^2
+  + \lf(\rbar - n + z\,\gamma\,\phi\ri)\,\bstar
+  + z\,\lf(\dbar + \gamma\rbar\ri) = 0.
+  \label{eq:ss_simplified}
+\end{equation}
+
+Por la fórmula cuadrática, los estados estacionarios son:
+
+\begin{equation}
+  \bstar_{1,2} = \frac{-\lf(\rbar - n + z\gamma\phi\ri)
+                        \pm \sqrt{\Delta(z)}}{2\phi},
+  \label{eq:ss_formula}
+\end{equation}
+
+\noindent donde el \textbf{discriminante} es:
+
+\begin{equation}
+  \boxed{\Delta(z) \coloneqq
+    \lf(\rbar - n + z\,\gamma\,\phi\ri)^2
+    - 4\,\phi\,z\,\lf(\dbar + \gamma\,\rbar\ri)}.
+  \label{eq:discriminant}
+\end{equation}
+
+La existencia de estados estacionarios reales requiere $\Delta(z) \geq 0$.
+Cuando $\Delta(z) > 0$ existen dos estados estacionarios: el menor
+($\bstar_1$, con signo $+$ en el denominador) es el \textbf{equilibrio
+de baja deuda, localmente estable}, mientras que el mayor ($\bstar_2$)
+es el \textbf{umbral de no retorno} --- una vez superado, la dinámica
+es explosiva. Cuando $\Delta(z) = 0$, los dos equilibrios colapsan
+en uno solo:
+
+\begin{equation}
+  b_{\max}^* = -\frac{\rbar - n + z\,\gamma\,\phi}{2\,\phi},
+  \label{eq:bmax}
+\end{equation}
+
+\noindent que representa la \textbf{deuda máxima sostenible}. Si la
+deuda supera $b_{\max}^*$, no existen estados estacionarios y la
+deuda crece sin límite.
+
+%---------------------------------------------------------------
+\subsection{La Trampa de la Esterilización}
+\label{sec:sterilization_trap}
+%---------------------------------------------------------------
+
+\begin{proposition}[La Trampa de la Esterilización]
+\label{prop:trap}
+La deuda máxima sostenible $b_{\max}^*$ es una función
+\textbf{estrictamente decreciente} del parámetro de esterilización $z$:
+
+\begin{equation}
+  \frac{\partial b_{\max}^*}{\partial z}
+  = -\frac{\gamma}{2} < 0.
+  \label{eq:trap_derivative}
+\end{equation}
+
+En consecuencia, una política de mayor esterilización
+\textbf{reduce el espacio fiscal disponible} y acerca el sistema
+al umbral de colapso.
+\end{proposition}
+
+\begin{proof}
+Diferenciando~\eqref{eq:bmax} con respecto a $z$:
+\[
+  \frac{\partial b_{\max}^*}{\partial z}
+  = -\frac{1}{2\phi} \cdot \frac{\partial}{\partial z}
+    \lf(\rbar - n + z\,\gamma\,\phi\ri)
+  = -\frac{\gamma\,\phi}{2\,\phi}
+  = -\frac{\gamma}{2} < 0,
+\]
+dado que $\gamma > 0$. \qed
+\end{proof}
+
+La Proposición~\ref{prop:trap} es el resultado central del capítulo.
+La interpretación es la siguiente: al esterilizar una mayor fracción
+del déficit con pasivos remunerados, el banco central incrementa
+su stock de obligaciones que devengan intereses a la misma tasa
+$r_t$. Dado que $r_t$ es creciente con $b_{t-1}$, el servicio de
+estos pasivos adiciona una carga financiera que retroalimenta el
+déficit cuasifiscal y contrae el techo de deuda sostenible.
+
+El umbral de esterilización a partir del cual la política se vuelve
+contraproducente es el valor $z^*$ que verifica $\Delta(z^*) = 0$
+dado el nivel actual de deuda $b_t$. Expandiendo el discriminante:
+
+\begin{align}
+  \Delta(z^*) = 0
+  \quad \Leftrightarrow \quad
+  z^* &< \frac{b_t\,\lf[(\rbar - n) - \phi\,b_t\ri]}
+             {(\dbar + \gamma\rbar) + \gamma\phi\,b_t},
+  \label{eq:z_threshold}
+\end{align}
+
+\noindent donde el numerador $(\rbar - n) - \phi b_t$ representa la
+diferencia entre la tasa neta de crecimiento y la prima de riesgo
+marginal al nivel actual de deuda. Cuando $\phi b_t > \rbar - n$,
+el umbral $z^*$ se vuelve negativo, indicando que \textit{ningún
+nivel} de esterilización es compatible con la sostenibilidad ---
+la trampa es absoluta.
+
+%---------------------------------------------------------------
+\subsection{Estanflación endógena}
+\label{sec:stagflation}
+%---------------------------------------------------------------
+
+La Trampa de la Esterilización tiene un correlato macroeconómico
+directo en la forma de estanflación endógena. El mecanismo opera
+en tres etapas:
+
+\begin{enumerate}
+  \item \textbf{Contracción monetaria inicial}: El banco central
+        incrementa $z$ (mayor esterilización) para absorber
+        liquidez y reducir la inflación de corto plazo.
+
+  \item \textbf{Suba de tasas y efecto real}: Por~\eqref{eq:endogenous_r},
+        la acumulación de pasivos remunerados incrementa $r_t$.
+        Por~\eqref{eq:endogenous_d}, la suba de tasas deprime la
+        inversión, contrae el producto (efecto \textit{crowding-out})
+        y reduce la recaudación, elevando el déficit primario $d_t$.
+
+  \item \textbf{Monetización tardía}: La restricción intertemporal
+        del gobierno eventualmente requiere señoreaje para cancelar
+        la deuda acumulada. La inflación se materializa con mayor
+        intensidad, en el largo plazo, que en el escenario sin
+        esterilización.
+\end{enumerate}
+
+Este ciclo reproduce la lógica original de S\&W pero la amplifica
+con la retroalimentación endógena: la política de esterilización
+\textit{acelera} la dinámica explosiva en lugar de detenerla,
+generando simultáneamente recesión (por crowding-out) e inflación
+futura (por monetización tardía). El resultado es estanflación.
+
+%===============================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+%===============================================================
+
+Este capítulo ha demostrado que la extensión del marco de
+\citet{SargentWallace1981} con tasas de interés endógenas,
+déficit fiscal reactivo al costo del financiamiento y un parámetro
+de esterilización produce cambios cualitativos profundos en la
+dinámica de la deuda pública. Los resultados principales son:
+
+\begin{enumerate}
+  \item \textbf{No linealidad cuadrática}: La ley de movimiento
+        de la deuda per cápita deja de ser lineal para transformarse
+        en una ecuación cuadrática (de primer o segundo orden según
+        el tratamiento temporal del déficit). Esta no linealidad
+        implica la posibilidad de bifurcaciones, umbrales de no
+        retorno y dinámicas explosivas incluso para valores de
+        parámetros aparentemente moderados.
+
+  \item \textbf{La Trampa de la Esterilización}: Se demostró
+        formalmente (Proposición~\ref{prop:trap}) que el techo
+        máximo de deuda sostenible es decreciente en el parámetro
+        de esterilización. El instrumento diseñado para contener
+        la inflación destruye espacio fiscal.
+
+  \item \textbf{Estanflación endógena}: El canal real
+        ($r_t \to d_t$) y la retroalimentación cuasifiscal
+        ($b_t \to r_t$) generan una dinámica en la que contracción
+        productiva e inflación futura emergen simultáneamente ---
+        no como fenómenos de oferta exógenos, sino como consecuencias
+        endógenas de la política de esterilización.
+
+  \item \textbf{Condición de Riesgo de Resonancia}: En el modelo
+        de segundo orden, la condición $\gamma\phi < 1$ delimita
+        la frontera de estabilidad estructural. Cuando
+        $\gamma\phi \geq 1$, la retroalimentación entre la
+        sensibilidad de la prima de riesgo ($\phi$) y la
+        sensibilidad fiscal ($\gamma$) es suficientemente fuerte
+        para producir oscilaciones de amplitud creciente (resonancia),
+        aun en el vecindario del estado estacionario.
+\end{enumerate}
+
+Estos resultados tienen implicaciones directas para el diseño de
+política monetaria en contextos de dominancia fiscal. La coexistencia
+de altas tasas de interés, déficit fiscal persistente y creciente
+stock de pasivos remunerados --- característica de episodios como
+el argentino de 2018--2023 --- constituye precisamente el escenario
+en el que la Trampa de la Esterilización opera con mayor virulencia.
+
+La estrategia de validación empírica de estos resultados, que abarca
+la construcción de vectores autorregresivos estructurales (SVAR) y
+métodos de calibración numérica, es objeto del siguiente capítulo.
+
+%===============================================================
+\appendix
+%===============================================================
+
+\section{Fundamentos OLG y Condición de No Arbitraje}
+\label{app:olg}
+
+Este apéndice desarrolla formalmente el fundamento microeconómico
+del modelo. En cada período $t$, una nueva generación de masa $N_t$
+individuos jóvenes ingresa a la economía. Los individuos viven dos
+períodos: juventud (trabajo y ahorro) y vejez (desahorro y consumo).
+
+\subsection*{Problema del hogar rico}
+
+El hogar representativo rico resuelve:
+\begin{align}
+  \max_{c_t^y, c_{t+1}^o, s_t^b, s_t^k} \;
+  &u(c_t^y) + \beta\,v(c_{t+1}^o) \notag \\
+  \text{s.a.} \quad
+  &c_t^y + s_t^b + s_t^k = w_t \notag \\
+  &c_{t+1}^o = (1 + r_{t+1})\,s_t^b + R_{k,t+1}\,s_t^k,
+  \label{eq:rich_problem}
+\end{align}
+donde $s_t^b$ y $s_t^k$ son los ahorros en bonos y capital,
+respectivamente. La condición de primer orden para la composición
+de cartera es:
+
+\begin{equation}
+  1 + r_{t+1} = R_{k,t+1},
+  \label{eq:noa_derivation}
+\end{equation}
+
+que es la condición de no arbitraje~\eqref{eq:no_arb}. En
+equilibrio, el ahorro agregado de los hogares ricos financia tanto
+la inversión productiva como la deuda pública.
+
+\subsection*{Problema del hogar pobre}
+
+Los hogares pobres mantienen únicamente dinero como reserva de
+valor. Su restricción presupuestaria es:
+\begin{equation}
+  c_t^y + m_t^d = w_t^p,
+  \label{eq:poor_budget}
+\end{equation}
+donde $m_t^d$ es la demanda real de dinero y $w_t^p$ el salario
+del trabajador no calificado. Este supuesto de segmentación
+financiera es consistente con la evidencia sobre la tenencia de
+activos en economías con alta informalidad.
+
+%===============================================================
+\section{Derivación de la Ley de Movimiento}
+\label{app:derivation}
+%===============================================================
+
+Partimos de la restricción presupuestaria consolidada~\eqref{eq:budget}.
+Sustituyendo~\eqref{eq:endogenous_r}:
+
+\begin{align}
+  (1+n)\,b_t
+  &= \lf(1 + \rbar + \phi\,b_{t-1}\ri)\,b_{t-1} + z\,d_t \notag \\
+  &= (1 + \rbar)\,b_{t-1} + \phi\,b_{t-1}^2 + z\,d_t.
+  \label{eq:step1}
+\end{align}
+
+\noindent\textbf{Caso 1: Déficit contemporáneo} ($d_t = \dbar + \gamma r_t$).
+
+Sustituyendo $r_t = \rbar + \phi b_{t-1}$:
+\begin{align}
+  z\,d_t &= z\,\lf(\dbar + \gamma\,(\rbar + \phi\,b_{t-1})\ri)
+           = z\,(\dbar + \gamma\rbar) + z\,\gamma\,\phi\,b_{t-1}.
+  \label{eq:step2_contemp}
+\end{align}
+
+Sumando~\eqref{eq:step2_contemp} a~\eqref{eq:step1}:
+\begin{align}
+  (1+n)\,b_t
+  &= \phi\,b_{t-1}^2
+     + (1 + \rbar + z\,\gamma\,\phi)\,b_{t-1}
+     + z\,(\dbar + \gamma\rbar).
+  \label{eq:step3_contemp}
+\end{align}
+
+Dividiendo por $(1+n)$ se obtiene~\eqref{eq:law_motion}.
+
+\noindent\textbf{Caso 2: Déficit con rezago} ($d_t = \dbar + \gamma r_{t-1}$).
+
+Sustituyendo $r_{t-1} = \rbar + \phi b_{t-2}$:
+\begin{align}
+  z\,d_t &= z\,\lf(\dbar + \gamma\,(\rbar + \phi\,b_{t-2})\ri)
+           = z\,(\dbar + \gamma\rbar) + z\,\gamma\,\phi\,b_{t-2}.
+  \label{eq:step2_lag}
+\end{align}
+
+Sumando a~\eqref{eq:step1}:
+\begin{align}
+  (1+n)\,b_t
+  &= \phi\,b_{t-1}^2
+     + (1 + \rbar)\,b_{t-1}
+     + z\,\gamma\,\phi\,b_{t-2}
+     + z\,(\dbar + \gamma\rbar),
+  \label{eq:step3_lag}
+\end{align}
+
+que dividido por $(1+n)$ produce~\eqref{eq:law_2nd}. \qed
+
+%===============================================================
+\section{Demostración de la Trampa de la Esterilización}
+\label{app:trap_proof}
+%===============================================================
+
+\subsection*{Análisis del discriminante}
+
+Reescribimos el discriminante~\eqref{eq:discriminant} como función
+de $z$:
+
+\begin{align}
+  \Delta(z)
+  &= (\rbar - n)^2
+     + 2\,(\rbar - n)\,z\,\gamma\,\phi
+     + z^2\,(\gamma\,\phi)^2
+     - 4\,\phi\,z\,(\dbar + \gamma\rbar) \notag \\
+  &= (\rbar - n)^2
+     + z\,\lf[2\,(\rbar - n)\,\gamma\,\phi - 4\,\phi\,(\dbar + \gamma\rbar)\ri]
+     + z^2\,(\gamma\,\phi)^2.
+  \label{eq:delta_expanded}
+\end{align}
+
+Esta es una función cuadrática en $z$ con coeficiente dominante
+$(\gamma\phi)^2 > 0$ (abierta hacia arriba). El valor mínimo de
+$\Delta(z)$ se alcanza en:
+
+\begin{equation}
+  z_{\min}^{\Delta} = \frac{4\phi(\dbar + \gamma\rbar)
+                             - 2(\rbar - n)\gamma\phi}
+                           {2\,(\gamma\phi)^2}
+  = \frac{2\,(\dbar + \gamma\rbar)
+           - (\rbar - n)\gamma}
+         {(\gamma\phi)^2 / \phi},
+  \label{eq:z_min_delta}
+\end{equation}
+
+que puede ser positivo o negativo según los parámetros.
+
+\subsection*{Condición de colapso}
+
+El sistema carece de estados estacionarios si y sólo si $\Delta(z) < 0$
+para todo $z$ factible. La condición suficiente para la existencia
+de estados estacionarios es que el valor mínimo del discriminante
+sea no negativo:
+
+\begin{equation}
+  \Delta(z_{\min}^{\Delta}) \geq 0.
+  \label{eq:existence_condition}
+\end{equation}
+
+Una vez que $z$ supera el umbral $z^*$ tal que $\Delta(z^*) = 0$
+(raíz positiva del polinomio cuadrático en $z$), la trayectoria
+de deuda diverge para cualquier condición inicial $b_0 > 0$.
+
+%===============================================================
+\section{Análisis de Estabilidad: Log-Linealización}
+\label{app:stability}
+%===============================================================
+
+\subsection*{Modelo de primer orden}
+
+Para la ecuación~\eqref{eq:law_motion}, la condición de estabilidad
+local en el entorno de $\bstar_1$ requiere $|f'(\bstar_1)| < 1$, donde:
+
+\begin{equation}
+  f'(b) = 2\,A(z)\,b + B(z) = \frac{2\phi\,b + 1 + \rbar + z\gamma\phi}{1+n}.
+  \label{eq:jacobian_1d}
+\end{equation}
+
+Evaluado en $\bstar_1$:
+
+\begin{equation}
+  \lambda_1 \coloneqq f'(\bstar_1)
+  = \frac{2\phi\,\bstar_1 + 1 + \rbar + z\gamma\phi}{1+n}.
+  \label{eq:eigenvalue_1d}
+\end{equation}
+
+El equilibrio de baja deuda $\bstar_1$ es \textbf{localmente estable}
+si $|\lambda_1| < 1$, lo que se satisface para valores suficientemente
+pequeños de $\phi$ y $z$.
+
+\subsection*{Modelo de segundo orden}
+
+Para el sistema~\eqref{eq:law_2nd}, definimos la desviación
+$x_t \coloneqq b_t - \bstar$ y linealización en torno al estado
+estacionario. Ignorando términos cuadráticos:
+
+\begin{equation}
+  x_t \approx \frac{2\phi\,\bstar + 1 + \rbar}{1+n}\,x_{t-1}
+              + \frac{z\,\gamma\,\phi}{1+n}\,x_{t-2}.
+  \label{eq:linearized_system}
+\end{equation}
+
+Reescribiendo como sistema $2 \times 2$ en forma vectorial:
+
+\begin{equation}
+  \begin{pmatrix} x_t \\ x_{t-1} \end{pmatrix}
+  = \underbrace{\begin{pmatrix}
+      \alpha_1 & \alpha_2 \\
+      1        & 0
+    \end{pmatrix}}_{\mathbf{J}}
+  \begin{pmatrix} x_{t-1} \\ x_{t-2} \end{pmatrix},
+  \label{eq:matrix_system}
+\end{equation}
+
+donde:
+\begin{align}
+  \alpha_1 &\coloneqq \frac{2\phi\,\bstar + 1 + \rbar}{1+n}, \label{eq:alpha1} \\
+  \alpha_2 &\coloneqq \frac{z\,\gamma\,\phi}{1+n}. \label{eq:alpha2}
+\end{align}
+
+La ecuación característica de la matriz jacobiana $\mathbf{J}$ es:
+
+\begin{equation}
+  \lambda^2 - \alpha_1\,\lambda - \alpha_2 = 0,
+  \label{eq:characteristic}
+\end{equation}
+
+con raíces:
+
+\begin{equation}
+  \lambda_{1,2} = \frac{\alpha_1 \pm \sqrt{\alpha_1^2 + 4\,\alpha_2}}{2}.
+  \label{eq:roots}
+\end{equation}
+
+\begin{proposition}[Condición de Estabilidad y Riesgo de Resonancia]
+\label{prop:stability}
+El estado estacionario $\bstar$ del sistema~\eqref{eq:law_2nd} es
+\textbf{asintóticamente estable} si y sólo si ambas raíces
+$\lambda_{1,2}$ están dentro del círculo unitario. Las condiciones
+de Jury para una ecuación de segundo orden son:
+
+\begin{align}
+  |\alpha_2| &< 1
+  \quad \Leftrightarrow \quad
+  z\,\gamma\,\phi < 1+n, \label{eq:jury1} \\
+  1 - \alpha_1 + \alpha_2 &> 0, \label{eq:jury2} \\
+  1 + \alpha_1 + \alpha_2 &> 0. \label{eq:jury3}
+\end{align}
+
+La condición~\eqref{eq:jury1}, que para $n \approx 0$ se reduce
+a $\gamma\phi < 1$, es la \textbf{Condición de Riesgo de Resonancia}.
+Su violación implica amplificación explosiva de cualquier perturbación,
+independientemente de las condiciones iniciales.
+\end{proposition}
+
+La condición $\gamma\phi < 1$ tiene una interpretación económica
+clara: el producto $\gamma\phi$ mide la intensidad del ciclo de
+retroalimentación completo $b \to r \to d \to b$. Cuando $\gamma\phi \geq 1$,
+una unidad adicional de deuda genera, en el siguiente período, más
+de una unidad de deuda adicional a través del canal de tasas-déficit.
+La dinámica es entonces necesariamente explosiva.
+
+%===============================================================
+\section{Desagregación Institucional: Tesoro y Banco Central}
+\label{app:institutional}
+%===============================================================
+
+Este apéndice separa los balances del Tesoro y del Banco Central
+para caracterizar la dinámica del \textbf{déficit cuasifiscal}
+como fenómeno endógeno e independiente del Tesoro.
+
+\subsection*{Balance del Tesoro}
+
+Definimos $b_t^T$ como los bonos del Tesoro en circulación en
+términos reales per cápita. La restricción presupuestaria del Tesoro es:
+
+\begin{equation}
+  (1+n)\,b_t^T = (1 + r_t)\,b_{t-1}^T + d_t - m_t,
+  \label{eq:treasury_constraint}
+\end{equation}
+
+\noindent donde $m_t$ es el señoreaje transferido al Tesoro.
+
+\subsection*{Balance del Banco Central}
+
+Definimos $l_t$ como los pasivos remunerados del Banco Central
+(LELIQs, pases) en términos reales per cápita. La restricción del
+Banco Central es:
+
+\begin{equation}
+  (1+n)\,l_t = (1 + r_t)\,l_{t-1} + z\,d_t - m_t^{BC},
+  \label{eq:central_bank_constraint}
+\end{equation}
+
+\noindent donde $m_t^{BC}$ representa el señoreaje generado por la
+expansión de la base monetaria. Nótese que la tasa $r_t$ que remunera
+los pasivos del Banco Central es la misma que la del Tesoro, dada la
+condición de no arbitraje~\eqref{eq:no_arb}.
+
+\subsection*{Sistema consolidado y contaminación cruzada}
+
+La deuda total per cápita es $b_t = b_t^T + l_t$. Sumando las
+restricciones~\eqref{eq:treasury_constraint} y~\eqref{eq:central_bank_constraint}
+y sustituyendo la tasa endógena $r_t = \rbar + \phi\,b_{t-1}$, donde
+$b_{t-1} = b_{t-1}^T + l_{t-1}$:
+
+\begin{align}
+  (1+n)\,(b_t^T + l_t)
+  &= \lf(1 + \rbar + \phi\,(b_{t-1}^T + l_{t-1})\ri)
+     \lf(b_{t-1}^T + l_{t-1}\ri) + \text{(flujos netos)}.
+  \label{eq:consolidated_step}
+\end{align}
+
+Al expandir el producto, surge el \textbf{término de contaminación cruzada}:
+
+\begin{equation}
+  \phi\,(b_{t-1}^T + l_{t-1})^2
+  = \phi\,(b_{t-1}^T)^2
+    + 2\phi\,b_{t-1}^T\,l_{t-1}
+    + \phi\,l_{t-1}^2.
+  \label{eq:cross_contamination}
+\end{equation}
+
+El término $2\phi\,b_{t-1}^T\,l_{t-1}$ (en per cápita:
+$\frac{2\phi}{1+n}\,b_{t-1}^T\,l_{t-1}$) representa la
+\textbf{interacción entre la deuda del Tesoro y los pasivos del
+Banco Central}: el riesgo soberano del Tesoro contagia el costo
+de los pasivos remunerados del Banco Central, y viceversa.
+
+\begin{proposition}[Explosividad del Déficit Cuasifiscal]
+\label{prop:quasifiscal}
+Aun cuando el déficit primario del Tesoro ($d_t$) sea constante y la
+deuda del Tesoro ($b_t^T$) esté acotada, el stock de pasivos remunerados
+del Banco Central ($l_t$) puede seguir una trayectoria explosiva si:
+\[
+  \frac{2\phi}{1+n}\,b_{t-1}^T > 1 - \frac{1 + \rbar}{1+n},
+\]
+es decir, si el término de contaminación cruzada supera la tasa neta
+de crecimiento ajustada. En este caso, la deuda cuasifiscal crece
+de manera autónoma respecto del Tesoro, incluso bajo política
+monetaria aparentemente neutral.
+\end{proposition}
+
+Este resultado formaliza la observación empírica de que el déficit
+cuasifiscal puede ser \textit{endógenamente explosivo} sin que
+medidas de presupuesto convencionales lo revelen, dado que los
+pasivos del Banco Central no siempre se contabilizan como deuda
+pública en las estadísticas oficiales.
+
+%===============================================================
+%--- Bibliografía ---
+%===============================================================
+\bibliographystyle{plainnat}
+\begin{thebibliography}{99}
+
+\bibitem[Sargent y Wallace(1981)]{SargentWallace1981}
+  Sargent, T.~J. y Wallace, N. (1981).
+  \textit{Some Unpleasant Monetarist Arithmetic}.
+  Federal Reserve Bank of Minneapolis Quarterly Review,
+  5(3), 1--17.
+
+\bibitem[Cagan(1956)]{Cagan1956}
+  Cagan, P. (1956).
+  The Monetary Dynamics of Hyperinflation.
+  En M.~Friedman (Ed.), \textit{Studies in the Quantity Theory
+  of Money} (pp.~25--117). University of Chicago Press.
+
+\bibitem[Diamond(1965)]{Diamond1965}
+  Diamond, P.~A. (1965).
+  National Debt in a Neoclassical Growth Model.
+  \textit{American Economic Review}, 55(5), 1126--1150.
+
+\bibitem[Calvo(1988)]{Calvo1988}
+  Calvo, G.~A. (1988).
+  Servicing the Public Debt: The Role of Expectations.
+  \textit{American Economic Review}, 78(4), 647--661.
+
+\bibitem[Reinhart y Rogoff(2010)]{ReinhartRogoff2010}
+  Reinhart, C.~M. y Rogoff, K.~S. (2010).
+  Growth in a Time of Debt.
+  \textit{American Economic Review: Papers \& Proceedings},
+  100(2), 573--578.
+
+\bibitem[Uribe y Yue(2006)]{UribeYue2006}
+  Uribe, M. y Yue, V.~Z. (2006).
+  Country Spreads and Emerging Countries: Who Drives Whom?
+  \textit{Journal of International Economics}, 69(1), 6--36.
+
+\bibitem[Leeper(1991)]{Leeper1991}
+  Leeper, E.~M. (1991).
+  Equilibria under `Active' and `Passive' Monetary and Fiscal Policies.
+  \textit{Journal of Monetary Economics}, 27(1), 129--147.
+
+\bibitem[Woodford(1994)]{Woodford1994}
+  Woodford, M. (1994).
+  Monetary Policy and Price Level Determinacy in a Cash-in-Advance Economy.
+  \textit{Economic Theory}, 4(3), 345--380.
+
+\bibitem[Cochrane(2001)]{Cochrane2001}
+  Cochrane, J.~H. (2001).
+  Long-Term Debt and Optimal Policy in the Fiscal Theory of the Price Level.
+  \textit{Econometrica}, 69(1), 69--116.
+
+\end{thebibliography}
+
+\end{document}

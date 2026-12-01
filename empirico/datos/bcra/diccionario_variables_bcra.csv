@@ -1,0 +1,23 @@
+﻿id_variable,variable,rol_en_modelo,hipotesis_asociada,primera_fecha_pedida,n_observaciones,primera_fecha_obtenida,ultima_fecha_obtenida
+1268,adelantos_transitorios_bcra_tesoro,AT_t (adelantos transitorios al Tesoro),H5,2003-01-01,5778,2003-01-02,2026-07-30
+1248,base_monetaria,M_t (base monetaria),"H1,H7",1996-01-01,7526,1996-01-02,2026-07-29
+1249,circulacion_monetaria,componente de M_t,H7,1996-01-01,7526,1996-01-02,2026-07-29
+1258,lebac_nobac_otras_letras_ars,ell_t: Lebac/Nobac en pesos (predecesor pre-2018),"H1,H3,H5",2002-01-01,5976,2002-03-15,2026-07-29
+1260,leliq_notaliq,ell_t: LELIQ/NOTALIQ (2018-2023),"H1,H3,H5",2018-01-01,2078,2018-01-02,2026-07-29
+1261,pases_posicion_neta,ell_t: posición neta de pases (pasivos-activos),"H1,H3,H5",1996-01-01,7526,1996-01-02,2026-07-29
+1262,pases_posicion_pasiva,ell_t: posición de pases pasivos,"H1,H3,H5",1996-01-01,7526,1996-01-02,2026-07-29
+1244,reservas_internacionales_usd,reservas internacionales (control H1/H8),"H1,H8",1996-01-01,7525,1996-01-03,2026-07-29
+162,tasa_pases_pasivos_1d,r_t: tasa de política vía pases pasivos a 1 día (hasta jul-2024),"H1,H2",2004-01-01,4690,2004-05-28,2024-07-19
+164,tasa_pases_activos_1d,r_t: tasa de pases activos a 1 día (hasta jul-2025),"H1,H2",2007-01-01,4287,2007-10-17,2025-07-10
+150,tasa_pases_terceros_1d,r_t: tasa de pases entre terceros a 1 día (serie continua 2008-hoy),"H1,H2",2008-01-01,4518,2008-01-02,2026-07-30
+7,badlar_bancos_privados_tna,r_t proxy: BADLAR bancos privados (TNA),"H1,H2,H4",1999-01-01,6729,1999-01-04,2026-07-30
+44,tamar_bancos_privados_tna,"r_t proxy: TAMAR bancos privados (TNA, benchmark desde oct-2024)","H1,H2,H4",2024-10-01,439,2024-10-01,2026-07-30
+26,prestamos_sector_privado,"crédito privado (proxy de crowding-out, H2)",H2,1996-01-01,7461,1996-04-01,2026-07-29
+5,tipo_cambio_mayorista_referencia,tipo de cambio oficial (control; brecha cambiaria pata oficial),"H2,H4",2002-01-01,5982,2002-03-04,2026-07-31
+4,tipo_cambio_minorista,tipo de cambio minorista,control,2010-01-01,3933,2010-06-01,2026-07-31
+1187,banda_cambiaria_limite_inferior,"régimen de bandas cambiarias, límite inferior (2025+)",H4,2024-01-01,313,2025-04-14,2026-08-03
+1188,banda_cambiaria_limite_superior,"régimen de bandas cambiarias, límite superior (2025+)",H4,2024-01-01,313,2025-04-14,2026-08-03
+27,inflacion_mensual,"inflación mensual (IPC, republicado por BCRA)","H7,H8",1943-01-01,1000,1943-03-31,2026-06-30
+28,inflacion_interanual,inflación interanual (IPC),"H7,H8",1944-01-01,990,1944-01-31,2026-06-30
+29,rem_ipc_mediana_12m,expectativas de inflación a 12 meses (REM),H7,2004-01-01,225,2004-01-31,2026-06-30
+30,cer,Coeficiente de Estabilización de Referencia (deflactor real),control,2002-01-01,8949,2002-02-02,2026-08-03

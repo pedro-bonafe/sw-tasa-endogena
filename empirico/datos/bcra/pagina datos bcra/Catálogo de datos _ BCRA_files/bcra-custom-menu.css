@@ -1,0 +1,533 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;600;700&display=swap');
+
+.bcra-menu-outer-wrapper {
+    background-color: #fff;
+    box-shadow: 0px 2px 18px 0px rgba(0, 0, 0, 0.3);
+}
+
+.bcra-menu-wrapper {
+    display: flex;
+    align-items: center;
+    font-family: 'Roboto', Helvetica, Arial, Lucida, sans-serif;
+    height: 100px;
+    min-height: 100px;
+    justify-content: space-between;
+    max-width: 1200px !important;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 10px 20px;
+    position: relative;
+    flex-wrap: nowrap;
+    gap: 20px;
+}
+
+.bcra-right-wrapper {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.bcra-menu-wrapper .bcra-logo-img {
+    max-height: clamp(50px, 5vw, 70px) !important;
+    width: auto !important;
+    display: block !important;
+    margin-right: 20px !important;
+}
+
+.bcra-menu-wrapper .bcra-logo-link {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin-right: 20px !important;
+    line-height: 1 !important;
+    color: #003772 !important;
+}
+
+.bcra-menu-wrapper .bcra-logo-link .bcra-logo-img {
+    max-height: clamp(50px, 5vw, 70px) !important;
+    width: auto !important;
+    margin-right: 0 !important;
+}
+
+.bcra-menu-wrapper ul.menu {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 1;
+}
+
+.bcra-menu-wrapper ul.menu a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 18px;
+    color: #003772 !important;
+    line-height: 1.3em;
+    transition: color 300ms ease 0ms, font-size 300ms ease 0ms;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.bcra-menu-wrapper ul.menu a:hover {
+    color: #e31775 !important;
+}
+
+.bcra-submenu-indicator {
+    fill: #003772;
+    width: 10px;
+    height: 10px;
+    margin-left: 8px;
+    transition: transform 0.3s ease;
+}
+
+.bcra-menu-wrapper ul.menu a:hover .bcra-submenu-indicator {
+    fill: #e31775;
+}
+
+.bcra-logo-link {
+    display: inline-flex !important;
+    width: auto !important;
+    height: auto !important;
+    align-items: center;
+}
+
+.bcra-logo-link img {
+    display: block;
+    width: auto;
+    height: 60px;
+}
+
+@media (min-width: 921px) and (max-width: 1200px) {
+    .bcra-menu-wrapper {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .bcra-right-wrapper {
+        gap: 8px;
+    }
+
+    .bcra-menu-wrapper ul.menu {
+        gap: 5px;
+    }
+
+    .bcra-menu-wrapper ul.menu a {
+        padding: 3px 6px;
+        font-size: 16px;
+    }
+
+    .bcra-menu-wrapper .bcra-logo-link,
+    .bcra-menu-wrapper .bcra-logo-img {
+        margin-right: 10px !important;
+    }
+}
+
+.bcra-menu-wrapper ul.menu li {
+    position: relative;
+    padding: 0;
+}
+
+.bcra-menu-wrapper ul.menu ul.sub-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    padding: 10px 0;
+    list-style: none;
+    flex-direction: column;
+    gap: 0;
+}
+
+.bcra-menu-wrapper ul.menu ul.sub-menu li {
+    position: static;
+    width: 100%;
+}
+
+.bcra-menu-wrapper ul.menu ul.sub-menu a {
+    padding: 10px 20px;
+    display: block;
+    border-radius: 0;
+    color: #003772 !important;
+}
+
+.bcra-menu-wrapper ul.menu ul.sub-menu a:hover {
+    background-color: #f1f1f1;
+    color: #e31775 !important;
+}
+
+@media (min-width: 921px) {
+    .bcra-menu-wrapper ul.menu li:hover > ul.sub-menu {
+        display: block;
+    }
+
+    .bcra-menu-wrapper ul.menu li:hover > a .bcra-submenu-indicator {
+        transform: rotate(180deg);
+        fill: #e31775;
+    }
+
+    .bcra-mobile-menu-toggle {
+        display: none;
+    }
+
+    .bcra-right-wrapper {
+        display: flex;
+    }
+}
+
+.bcra-menu-wrapper div[id^="bcra-header-app"] {
+    max-width: fit-content;
+}
+
+.bcra-menu-wrapper div[id^="bcra-header-app"] .header-search-bar {
+    display: flex;
+    align-items: center;
+    min-width: 140px;
+    max-width: 200px;
+    width: 100%;
+}
+
+.bcra-menu-wrapper div[id^="bcra-header-app"] .header-search-button {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.bcra-menu-wrapper div[id^="bcra-header-app"] .header-search-icon {
+    display: block !important;
+    line-height: 0 !important;
+    margin: 0 auto !important;
+}
+
+.bcra-language-button {
+    text-decoration: none !important;
+    color: #8D8D8D;
+    background-color: #fff;
+    padding: 8px 12px;
+    border: solid 2px #8D8D8D;
+    width: 65px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-left: 0;
+    align-self: center;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bcra-language-button:hover {
+    color: #003772 !important;
+    border-color: #003772 !important;
+    background-color: rgba(0, 0, 0, .05);
+}
+
+.bcra-language-button .lang-text-full {
+    display: none;
+}
+
+.bcra-language-button .lang-text-short {
+    display: inline;
+}
+
+.bcra-mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    z-index: 1001;
+    box-shadow: none;
+}
+
+.bcra-mobile-menu-toggle:hover,
+.bcra-mobile-menu-toggle:focus,
+.bcra-mobile-menu-toggle:active {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+.bcra-mobile-menu-toggle .bcra-toggle-icon-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: #003772;
+    margin: 4px 0;
+    transition: all 0.3s;
+}
+
+@media (max-width: 920px) {
+    .header-search-button {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        background: #8D8D8D !important;
+    }
+
+    .header-search-input {
+        height: 30px !important;
+        border: 2px solid #8D8D8D !important;
+    }
+
+    .header-search-input::placeholder {
+        color: #8D8D8D !important;
+    }
+
+    .bcra-menu-wrapper ul.menu li {
+        width: 100%;
+    }
+
+    .bcra-menu-wrapper {
+        height: 80px;
+        min-height: 80px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        padding: 10px 15px;
+        gap: 0;
+        align-items: center;
+    }
+
+    .bcra-menu-wrapper .bcra-logo-img {
+        max-height: 70px !important;
+        order: 1;
+        margin-right: 0 !important;
+        max-width: 80%;
+    }
+
+    .bcra-menu-wrapper .bcra-logo-link {
+        margin-right: 0 !important;
+        order: 1;
+        max-width: 80%;
+    }
+
+    .bcra-menu-wrapper div[id^="bcra-header-app"] {
+        display: none;
+    }
+
+    .bcra-mobile-menu-toggle {
+        display: block;
+        order: 2;
+    }
+
+    .bcra-menu-outer-wrapper {
+        position: relative;
+        z-index: 1000;
+        background: #fff;
+    }
+
+    .bcra-menu-wrapper {
+        position: relative;
+        background: #fff;
+        z-index: 2;
+    }
+
+    .bcra-menu-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 80px;
+        background: #fff;
+        z-index: 3;
+        pointer-events: none;
+    }
+
+    .bcra-menu-wrapper .bcra-logo-link,
+    .bcra-menu-wrapper .bcra-logo-img,
+    .bcra-mobile-menu-toggle {
+        position: relative;
+        z-index: 4;
+    }
+
+    .bcra-menu-outer-wrapper .bcra-right-wrapper {
+        border-top: solid 2px #003772;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        background-color: white;
+        overflow: visible;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-60px);
+        will-change: transform, opacity;
+        transition:
+            transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 320ms ease-out,
+            visibility 0s linear 380ms;
+        display: flex;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        flex-wrap: wrap;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 80px;
+    }
+
+    .bcra-menu-outer-wrapper .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+        transition:
+            transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 320ms ease-out,
+            visibility 0s linear 0s;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper-inner {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .bcra-menu-outer-wrapper .bcra-right-wrapper {
+        width: 100%;
+        gap: 0;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper > * {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .bcra-menu-outer-wrapper .bcra-menu-wrapper ul.menu ul.sub-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        background-color: #e9ecef;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition:
+            max-height 280ms ease,
+            opacity 240ms ease,
+            transform 280ms ease;
+        padding: 0 0 0 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bcra-menu-wrapper ul.menu ul.sub-menu a {
+        padding: 8px 10px;
+        background-color: transparent;
+    }
+
+    .bcra-menu-wrapper ul.menu,
+    .bcra-menu-wrapper div[id^="bcra-header-app"] {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #f8f9fa;
+        align-items: flex-start;
+    }
+
+    .bcra-menu-wrapper ul.menu li a {
+        width: 100%;
+        height: 40px;
+        box-sizing: border-box;
+        font-size: 12px;
+        padding-left: 15px;
+        border-bottom: 1px solid #ddd;
+        border-radius: 0;
+    }
+
+    .bcra-menu-wrapper ul.menu ul.sub-menu li:last-child a {
+        border-bottom: none !important;
+    }
+
+    .bcra-menu-wrapper ul.menu .menu-item-has-children > a {
+        font-weight: 700;
+        background-color: rgba(0, 0, 0, .03);
+        width: 100%;
+    }
+
+    .bcra-menu-wrapper ul.menu .menu-item-has-children > a:hover {
+        background-color: rgba(0, 0, 0, .03);
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open ul.menu,
+    .bcra-menu-wrapper.mobile-menu-open div[id^="bcra-header-app"] {
+        display: flex;
+    }
+
+    .bcra-menu-outer-wrapper .bcra-menu-wrapper ul.menu li.menu-item-has-children.dropdown-open > ul.sub-menu {
+        max-height: 600px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+        height: auto !important;
+        padding: 5px 0 5px 20px;
+    }
+
+    .bcra-menu-wrapper ul.menu li.dropdown-open > a .bcra-submenu-indicator {
+        transform: rotate(180deg);
+    }
+
+    .bcra-language-button {
+        background-color: #f8f9fa;
+        border: none;
+        border-bottom: 1px solid #ddd;
+        color: #003772 !important;
+        font-weight: 600;
+        font-size: 12px;
+        padding-left: 15px !important;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        text-align: left;
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: flex-start;
+    }
+
+    .bcra-language-button .lang-text-short {
+        display: none;
+    }
+
+    .bcra-language-button .lang-text-full {
+        display: inline;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open div[id^="bcra-header-app"] {
+        max-width: none;
+        padding: 10px 15px;
+        background-color: #f8f9fa;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open div[id^="bcra-header-app"] .header-search-bar {
+        max-width: none;
+        width: 100%;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper ul.menu {
+        order: 1;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper .bcra-language-button {
+        order: 2;
+    }
+
+    .bcra-menu-wrapper.mobile-menu-open .bcra-right-wrapper div[id^="bcra-header-app"] {
+        order: 3;
+        background-color: #f8f9fa;
+    }
+}
+

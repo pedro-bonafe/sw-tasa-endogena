@@ -1,0 +1,46 @@
+/*
+Theme Name: Divi BCRA
+Theme URI: https://www.bcra.gob.ar
+Description: Tema hijo de Divi sobre el que se realizarán las modificaciones
+Author: Gerencia de Aplicaciones Corporativas - Banco Central de la República Argentina
+Author URI: http://www.bcra.gob.ar
+Template: Divi
+Version: 1.0.0
+Text Domain: divi-bcra
+*/
+
+/* Estilos personalizados para el módulo de Préstamos */
+#prestamos #tabla-rowcolspan-int > thead {
+    display: table !important;
+}
+
+#prestamos #tabla-rowcolspan-int > tbody {
+    display: table !important;
+}
+
+/* Estilos personalizados para el módulo de Depósitos */
+#depositos #tabla-rowcolspan-int > thead {
+    display: table !important;
+}
+
+#depositos #tabla-rowcolspan-int > tbody {
+    display: table !important;
+}
+
+/* Estilos personalizados para el módulo de Historial LELIQ */
+#historial-leliq #tabla-rowcolspan-int > thead {
+    display: table !important;
+}
+
+#historial-leliq #tabla-rowcolspan-int > tbody {
+    display: table !important;
+}
+
+/* Estilos personalizados para el módulo de Historial NOTALIQ */
+#historial-notaliq #tabla-rowcolspan-int > thead {
+    display: table !important;
+}
+
+#historial-notaliq #tabla-rowcolspan-int > tbody {
+    display: table !important;
+}

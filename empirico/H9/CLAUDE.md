@@ -29,8 +29,18 @@ private real credit ends well above both counterfactuals after jul-2024, but the
 - Consolidated treatment at the system level: public debt went 32 % → 26 % of bank assets.
   Most LEFI holdings are booked in generic public-securities accounts.
 
-Pending: deposit split (plazo fijo vs vista), alternative exposure (2023 average), and links
-2–3 (activity, tax revenue).
+**Follow-up (same day, §7–§8):**
+- Deposit loss is in **demand deposits and public-sector deposits**, not peso term deposits.
+  Exposed banks didn't cut their implied deposit rate more than others. The "remunerated
+  plazos fijos left" story is rejected.
+- With earlier, more predetermined exposure (2023 or 2022 average), the credit effect turns
+  **negative** (E_2022: −12 pp, p=0.003, with a mild pre-trend). Among private banks only, the
+  credit effect is null. Deposit loss holds among private banks too.
+- Status: link 1 is null/negative at bank level with a strong first stage. Links 2–3 are
+  deprioritized.
+
+Pending: take the H2 + H9 synthesis to the director; optionally decompose which demand
+deposits left (payroll vs. corporate) against wallet/MMF growth.
 
 ## Treatment timeline (dates verified 2026-11-30 against BCRA releases and press)
 

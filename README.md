@@ -66,7 +66,7 @@ cd ../H9       && jupyter nbconvert --to notebook --execute --inplace estudio_ev
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
 | `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8 | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
 | `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
-| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23) → crédito, deuda pública y depósitos | `H9/resultados/h9_bancos_*.csv`, `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` |
+| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva | `H9/resultados/h9_bancos_*.csv`, `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 

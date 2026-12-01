@@ -138,3 +138,63 @@ significativo.
 2. Corroborar el canal de depósitos: separar plazo fijo y vista, y mirar la tasa pasiva por banco.
 3. Exposición alternativa con promedio 2023 (en vez de nov-23) para atenuar la endogeneidad de la
    rotación Tesoro → LELIQ.
+
+## 2026-12-01 (misma sesión) — Canal de fondeo y exposición alternativa (`estudio_eventos_bancos.ipynb` §7–§8)
+
+Nuevas variables en el panel por banco (`descargar_balances_entidades.py`): depósitos privados en
+pesos a plazo / a la vista, depósitos en moneda extranjera e intereses por plazo fijo en pesos (para
+una tasa pasiva implícita). Escala verificada: plazo fijo privado en pesos = 13.2 billones en
+nov-23; TNA implícita mediana ~106–175 % en 2023 y ~50 % a fines de 2024. Tablas:
+`resultados/h9_bancos_fondeo.csv` y `resultados/h9_bancos_exposicion_alternativa.csv`.
+
+**1. ¿Qué depósitos perdieron los bancos expuestos?** (DiD por tramo, por desvío de exposición nov-23,
+ponderado por activo, pp del activo de nov-23)
+
+| | dic-23..jun-24 | jul-24..jun-25 | jul-25..ago-26 |
+|---|---|---|---|
+| Plazo fijo en pesos | −0.4 | −1.6 (0.30) | −1.4 (0.48) |
+| Vista en pesos | +0.6 | −3.0 (0.17) | **−4.5** (0.019) |
+| Moneda extranjera | −0.5 | −0.8 | −2.9 (0.27) |
+| Sector público y financiero | −1.1 | −0.7 | **−2.6** (0.044) |
+| Tasa pasiva implícita vs. mediana (pp de TNA) | +0.5 | +1.4 (0.40) | +2.7 (0.081) |
+
+**La hipótesis de "se fueron los plazos fijos remunerados" se descarta.** Los bancos expuestos no
+perdieron plazo fijo en pesos ni bajaron su tasa pasiva más que el resto (si algo, la subieron). La
+caída de depósitos está en **vista**, **sector público** y algo de moneda extranjera.
+
+**2. Exposición alternativa (promedio ene-nov 2023 y promedio 2022), ponderado por activo:**
+
+| Exposición | Dependiente | dic-23..jun-24 | jul-24..jun-25 | jul-25..ago-26 |
+|---|---|---|---|---|
+| nov-23 | crédito privado (pp) | −0.2 | −1.8 (0.29) | −1.7 (0.57) |
+| 2023 | crédito privado (pp) | +1.4 | −2.6 (0.13) | −6.0 (0.10) |
+| 2022 | crédito privado (pp) | +3.0 (0.027) | −3.4 (0.07) | **−11.8** (0.003) |
+| 2022 | log crédito real | +4.0 | −8.3 (0.10) | **−17.1** (0.004) |
+| nov-23 / 2023 / 2022 | deuda pública total (pp) | | −7.5 / −13.2 / −14.4 | −9.9 / −17.1 / −17.4 (todas p<0.02) |
+| nov-23 / 2023 / 2022 | depósitos (pp) | | −6.3 / −10.5 / −14.9 | −11.7 / −16.9 / −24.2 (todas p<0.03) |
+
+Solo bancos privados: crédito nulo con nov-23 (+0.6) y 2023 (+0.8); −11.7 (p=0.087) con 2022. Los
+depósitos caen también entre privados (−13 a −28 pp desde jul-25).
+
+**Lectura:**
+
+- Con ninguna definición de exposición aparece *crowding in*. Con exposiciones más predeterminadas
+  (2022), el signo del crédito es **negativo**: los bancos históricamente cargados de deuda del BCRA
+  prestaron relativamente menos después del desarme.
+- El patrón robusto es **la pérdida de depósitos (vista y sector público)**, también entre privados.
+  Por qué se fueron esos depósitos (ajuste fiscal, migración a billeteras o FCI) queda abierto.
+- La exposición de 2022 tiene un pre-trend leve en el primer tramo (+3.0 pp, p=0.027). Tomar la
+  versión de 2022 como robustez, no como especificación principal.
+
+**Estado de H9 (eslabón 1):** resultado nulo o negativo a nivel banco, con primera etapa fuerte. El
+*crowding in* agregado de 2024–26 no se explica por los balances liberados por el desarme. Esto va al
+director tal cual.
+
+**Próximos pasos:**
+
+1. Llevar al director la síntesis H2 + H9: canal de tasa sobre la inversión (H2) sí; canal de
+   cantidad sobre el crédito, a nivel banco, no.
+2. Si se quiere seguir con H9: descomponer los depósitos a la vista que se fueron (cuenta sueldo vs.
+   cuentas corrientes de empresas) y cruzar con la expansión de las billeteras/FCI money market.
+3. Eslabones 2–3 (crédito → actividad → recaudación) pierden prioridad: sin eslabón 1 identificado a
+   nivel banco, solo quedan como descripción agregada.

@@ -45,6 +45,18 @@ De baldet (cuentas identificadas el 2026-12-01 mirando nov-2023, ago-2024 y ago-
                             separa emisor)
     titulos_publicos_me     cuentas 125xxx/126xxx "TÍTULOS PÚBLICOS ..."
 
+Depósitos (pasivo, saldo haber - debe; cuentas imputables 31xxxx que no terminan en "00",
+agregadas el 2026-12-01 para separar el canal de fondeo):
+
+    dep_plazo_pesos_priv   3117xx con "PLAZO", "INV." o "UVA" en la descripción (plazo fijo
+                           transferible/intransferible, inversiones a plazo, UVA, CER)
+    dep_vista_pesos_priv   resto de 3117xx (cuentas corrientes, caja de ahorros, cuenta sueldo,
+                           cuentas especiales)
+    dep_me_priv            3157xx (sector privado, moneda extranjera)
+    dep_plazo_pesos_total  311[1-7]xx a plazo (todos los sectores; denominador de la tasa implícita)
+    int_plazo_pesos_acum   521064 + 521065: intereses pagados por plazo fijo y otras imposiciones
+                           en pesos, ACUMULADOS en el ejercicio (año calendario)
+
 Chequeo de escala (nov-2023): leliq + notaliq de todas las entidades = 6,71 billones vs.
 `leliq_notaliq` del panel (API BCRA) = 6,83 billones.
 
@@ -185,6 +197,21 @@ def variables_mes(baldet: pd.DataFrame, balres: pd.DataFrame) -> pd.DataFrame:
     filas.append(titulos[es_bcra & en_pesos].groupby("entidad")["saldo"].sum().rename("otros_bcra_pesos"))
     filas.append(titulos[es_publico & en_pesos].groupby("entidad")["saldo"].sum().rename("titulos_publicos_pesos"))
     filas.append(titulos[es_publico & ~en_pesos].groupby("entidad")["saldo"].sum().rename("titulos_publicos_me"))
+
+    # Depósitos (pasivo: saldo haber - debe). Cuentas imputables (las que no terminan en "00").
+    dep = baldet[baldet["cuenta"].str.match(r"^31[15]\d{3}$") & ~baldet["cuenta"].str.endswith("00")]
+    dep = dep.assign(v=-dep["saldo"])
+    a_plazo = dep["descripcion"].str.contains("PLAZO|INV\\.|INVERS|UVA", regex=True)
+    priv_pesos = dep["cuenta"].str.startswith("3117")
+    filas.append(dep[priv_pesos & a_plazo].groupby("entidad")["v"].sum().rename("dep_plazo_pesos_priv"))
+    filas.append(dep[priv_pesos & ~a_plazo].groupby("entidad")["v"].sum().rename("dep_vista_pesos_priv"))
+    filas.append(dep[dep["cuenta"].str.startswith("3157")].groupby("entidad")["v"].sum().rename("dep_me_priv"))
+    filas.append(dep[dep["cuenta"].str.match(r"^311[1-7]") & a_plazo].groupby("entidad")["v"].sum()
+                 .rename("dep_plazo_pesos_total"))
+    # Intereses por plazo fijo en pesos (cuenta de resultados: ACUMULADO en el ejercicio, que para
+    # los bancos es el año calendario; el flujo mensual es la diferencia contra el mes anterior).
+    filas.append(baldet[baldet["cuenta"].isin(["521064", "521065"])].groupby("entidad")["saldo"].sum()
+                 .rename("int_plazo_pesos_acum"))
 
     res = balres[~balres[0].str.startswith("AA")]
     ultima = res.columns[-1]

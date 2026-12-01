@@ -1,0 +1,29 @@
+\begin{table}[h]
+\centering\small
+\caption{La deuda remunerada y la tasa de interés ($\phi$)}\label{tab:h1}
+\footnotesize
+\begin{threeparttable}
+\begin{tabular}{p{4.7cm}p{1.7cm}p{3.1cm}p{4.3cm}}
+\toprule
+Especificación & Dependiente & Muestra & Coeficiente del stock \\
+\midrule
+Stock en nivel, diaria & BADLAR & Agrupada & 0,059$^{***}$ \\
+ & & 2002--2019 & n.s. ($p=0{,}38$) \\
+ & & 2019--2026 & n.s. ($p=0{,}26$) \\ \addlinespace
+Stock en diferencias, diaria & BADLAR & Agrupada & $-$0,023$^{*}$ \\
+ & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}29$ / $0{,}24$) \\ \addlinespace
+Stock en nivel, mensual & BADLAR & Agrupada & 1,20$^{***}$ \\
+ & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}31$ / $0{,}12$) \\ \addlinespace
+Sin el EMBI como control & BADLAR & 2019--2026 & 0,19$^{**}$ \\
+\quad + brecha cambiaria (CCL) rezagada & BADLAR & 2019--2026 & n.s. ($p=0{,}40$) \\ \addlinespace
+Con brecha del dólar informal & EMBI & 2019--2026 & positivo, $p=0{,}026$--$0{,}039$ (NW) \\
+Proyección local, stock en nivel & EMBI & 2019--2026 & crece de 8 ($h=1$) a 154 ($h=20$) \\
+Proyección local, stock en diferencias & EMBI & 2019--2026 & n.s. en $h=1,\dots,20$ \\ \addlinespace
+Todas las especificaciones & Pases 1 día & todas & n.s. ($p\geq0{,}054$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Coeficientes estandarizados de la ecuación~\eqref{eq:lp_phi} en $h=1$ salvo indicación; panel diario salvo la fila mensual. Controles: un rezago de la dependiente, tasa de fondos federales, términos de intercambio y, según la fila, EMBI y brecha cambiaria. En 2019--2026 la correlación entre el stock de deuda y la brecha cambiaria es 0,79. n.s.: no significativo al 10\%. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

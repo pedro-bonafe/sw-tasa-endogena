@@ -92,6 +92,7 @@ El texto y las tablas del documento están en `empirico/documento/contenido.py`.
 | Figura (`proyecto_final_macro3/figuras/`) | La genera |
 |---|---|
 | `fig1_motivacion.{pdf,png}` | `python proyecto_final_macro3/codigo/fig1_motivacion.py` |
+| `tablas/*.tex` (tablas del paper) | `python proyecto_final_macro3/codigo/tablas_paper.py` (lee los CSV de `empirico/H*/resultados/`) |
 | `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
 | `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
 | `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png` | `empirico/H9/estudio_eventos_bancos.ipynb` |

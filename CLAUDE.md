@@ -45,8 +45,14 @@ Differences from `teorico/` that matter when editing:
   local to this folder), not biblatex+biber with `../referencias.bib`. Compile with
   `pdflatex paper → bibtex paper → pdflatex paper → pdflatex paper` from this folder;
   `teorico/manuscritos/compilacion.py` does not apply.
-- Unfinished text is marked with the `\pendiente{...}` macro (renders in red). Sections 5–6
-  are still skeletons; the abstract's results are explicitly preliminary.
+- Unfinished text is marked with the `\pendiente{...}` macro (renders in red). As of
+  2026-12-01 the paper is complete (no `\pendiente` left): body pages 1–10 (assignment limit
+  7–10 pages, at most 3 main figures/tables in the body: Fig. 1, Tables 1–2; everything else
+  in the appendix). Main answer: price channel yes (real rate → investment), quantity channel
+  no (bank-level DiD), φ not identified.
+- Tables are generated, not typed: `python codigo/tablas_paper.py` reads
+  `../empirico/H*/resultados/*.csv` and writes `tablas/*.tex` (`\input` in the paper). The H1
+  table is transcribed from `../empirico/H1/hallazgos.md` inside that script.
 - Figures are generated, not hand-made: `codigo/fig1_motivacion.py` reads
   `../empirico/datos/paneles/panel_mensual.csv` and writes `figuras/fig1_motivacion.{pdf,png}`
   (the `.tex` includes the PDF). Re-run it from any directory after the panel is rebuilt:

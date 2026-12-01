@@ -1,0 +1,24 @@
+\begin{table}[h]
+\centering\small
+\caption{El desarme en la serie agregada: series de tiempo interrumpidas}\label{tab:its}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+\midrule
+Nivel, dic-23 & $-$14,2$^{**}$ & $-$25,0$^{**}$ & $-$17,8 & $-$13,7$^{**}$ \\
+Pendiente, dic-23 & $-$0,6 & 2,6 & 1,6 & 3,2$^{**}$ \\
+Nivel, jul-24 & 39,8$^{***}$ & 35,8$^{***}$ & 30,4$^{**}$ & 5,8 \\
+Pendiente, jul-24 & 4,4$^{**}$ & 1,4 & 1,8 & $-$2,4$^{*}$ \\
+\midrule
+Inflación mensual &  & \checkmark & \checkmark & \checkmark \\
+Log del EMAE &  &  & \checkmark & \checkmark \\
+Rezago de la dependiente &  &  &  & \checkmark \\
+Durbin-Watson & 1,28 & 1,25 & 1,27 & 2,67 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Ecuación~\eqref{eq:its}. Dependiente: $100\times\log$ del crédito privado real (IPC empalmado), mensual, enero de 2022 a mayo de 2026 ($n=53$). Los saltos de nivel están en puntos logarítmicos; las pendientes, en puntos por mes. Todas las columnas incluyen una tendencia lineal. Errores de Newey-West (6 rezagos). $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

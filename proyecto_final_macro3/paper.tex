@@ -1,9 +1,12 @@
 % ==================================================================
 % Proyecto final — Macroeconomía III (UCEMA MAE, primavera 2026)
 % "¿Desplazó la deuda remunerada del BCRA al crédito privado?"
-% Compilar: pdflatex → bibtex → pdflatex → pdflatex
-% Estado: BORRADOR. Secciones 1–4 redactadas; 5 y 6 en esqueleto.
-% Los textos en rojo (\pendiente{...}) marcan lo que falta completar.
+% Compilar desde esta carpeta: pdflatex → bibtex → pdflatex → pdflatex
+% Las tablas se generan con  python codigo/tablas_paper.py  (lee empirico/H*/resultados/*.csv)
+% y la Figura 1 con  python codigo/fig1_motivacion.py; las demás figuras las escriben los
+% notebooks de empirico/H2 y empirico/H9.
+% Consigna: cuerpo de 7 a 10 páginas (sin referencias ni apéndice), hasta 3 figuras o tablas
+% principales en el cuerpo; el resto en el apéndice.
 % ==================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -32,15 +35,15 @@
 
 \title{¿Desplazó la deuda remunerada del Banco Central al crédito privado?\\
 \large Evidencia de su acumulación y de su desarme en Argentina, 2006--2026%
-\thanks{Usé IA en este trabajo como asistente de investigación y editor: Claude y Claude Code (Anthropic) para escribir y depurar el código de descarga, limpieza y estimación en Python, buscar y verificar referencias bibliográficas, y revisar la redacción y la estructura del texto. \pendiente{confirmar y agregar cualquier otra herramienta usada, p.\,ej. Gemini para la transcripción del modelo a \LaTeX.} La pregunta, las decisiones metodológicas y la interpretación de los resultados son mías, y soy responsable de todo el contenido.}}
+\thanks{Usé IA en este trabajo como asistente de investigación y editor: Claude y Claude Code (Anthropic) para escribir y depurar el código de descarga, limpieza y estimación en Python, buscar y verificar referencias bibliográficas, y revisar la redacción y la estructura del texto; y Gemini (Google) para transcribir el modelo teórico a \LaTeX. La pregunta, las decisiones metodológicas y la interpretación de los resultados son mías, y soy responsable de todo el contenido.}}
 \author{Pedro Bonafé\\ \small Maestría en Economía, Universidad del CEMA}
-\date{Diciembre de 2026 --- versión preliminar}
+\date{Diciembre de 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-\noindent Entre 2021 y 2023, el stock de pasivos remunerados del Banco Central de la República Argentina (LELIQ y pases) llegó a superar al stock total de crédito bancario al sector privado; en julio de 2024 se redujo a prácticamente cero. Uso este ciclo de acumulación y desarme para preguntar si esa deuda desplazó al crédito privado y, si lo hizo, por qué canal: por la tasa de interés, como predice un modelo de tipo Sargent--Wallace con prima de riesgo endógena, o por el espacio que ocupa en el balance de los bancos. Con proyecciones locales sobre un panel de datos argentinos para 1996--2026, no encuentro evidencia robusta de que la deuda remunerada eleve la tasa de interés, ni de que reduzca la inversión durante la acumulación. En cambio, tras el desarme, el crédito privado real casi se duplicó aun con tasas reales positivas. Los resultados preliminares son compatibles con un desplazamiento por cantidades más que por precios. \pendiente{actualizar con los resultados finales de H2 y del estudio de eventos.}
+\noindent Entre 2021 y 2023, el stock de pasivos remunerados del Banco Central de la República Argentina (LELIQ y pases) llegó a superar al crédito bancario al sector privado; a mediados de 2024 se redujo a cero. Uso este ciclo de acumulación y desarme para preguntar si esa deuda desplazó al crédito privado y por qué canal: por la tasa de interés, como predice un modelo de tipo Sargent--Wallace con prima de riesgo endógena, o por el espacio que ocupa en el balance de los bancos. Encuentro tres resultados. Primero, no hay evidencia robusta de que el stock de deuda remunerada eleve la tasa de interés: deuda y tasa responden juntas a la presión cambiaria. Segundo, la tasa real \emph{ex ante} sí deprime la inversión: un desvío estándar más (8 puntos porcentuales) reduce la formación bruta de capital fijo real en 4,6\% de su media, un resultado robusto a confusores, deflactores y horizontes. Tercero, con balances mensuales de 61 bancos, los más expuestos a LELIQ y pases en noviembre de 2023 liberaron balance con el desarme pero no prestaron más que el resto: la recuperación del crédito fue común a todo el sistema. El desplazamiento operó por precio, no por cantidad.
 
 \medskip
 \noindent\textbf{Palabras clave:} deuda cuasifiscal, crowding out, represión financiera, proyecciones locales, Argentina.\quad \textbf{JEL:} E52, E62, E44, H63.
@@ -49,7 +52,7 @@
 % ------------------------------------------------------------------
 \section{Introducción}\label{sec:intro}
 
-El crédito al sector privado en Argentina es escaso y caro. Una explicación frecuente es que, durante buena parte de las últimas dos décadas, los bancos no se dedicaron a prestarle al sector privado sino al sector público: en lugar de intermediar entre ahorristas y empresas, colocaban los depósitos en instrumentos del Banco Central (LEBAC, luego LELIQ y pases pasivos) que pagaban una tasa con riesgo prácticamente nulo. La Figura~\ref{fig:motivacion} muestra la magnitud del fenómeno. El stock de pasivos remunerados del Banco Central de la República Argentina (BCRA), medido como porcentaje del crédito bancario al sector privado, osciló entre 25\% y 75\% durante 2004--2019, superó el 100\% en 2021 y llegó a cerca de 140\% en 2023. En diciembre de 2023 el BCRA dejó de licitar LELIQ y, en julio de 2024, eliminó los pases pasivos y trasladó esa liquidez a letras del Tesoro (LEFI); el indicador cayó a cero en pocos meses \citep{bcra2024nota}. En el mismo período, el crédito privado real per cápita, que a fines de 2023 era apenas un tercio de su máximo de 2018, se recuperó con fuerza.
+El crédito al sector privado en Argentina es escaso y caro. Una explicación frecuente es que, durante buena parte de las últimas dos décadas, los bancos no le prestaron al sector privado sino al sector público: en lugar de intermediar entre ahorristas y empresas, colocaban los depósitos en instrumentos del Banco Central (LEBAC, luego LELIQ y pases pasivos) que pagaban una tasa sin riesgo. La Figura~\ref{fig:motivacion} muestra la magnitud del fenómeno. El stock de pasivos remunerados del Banco Central de la República Argentina (BCRA), medido como porcentaje del crédito bancario al sector privado, osciló entre 25\% y 75\% durante 2004--2019, superó el 100\% en 2021 y llegó a cerca de 140\% en 2023. En diciembre de 2023 el BCRA dejó de licitar LELIQ y, en julio de 2024, eliminó los pases pasivos y trasladó esa liquidez a letras del Tesoro (LEFI); el indicador cayó a cero en pocos meses \citep{bcra2024nota}. En el mismo período, el crédito privado real per cápita, que a fines de 2023 era apenas un tercio de su máximo de 2018, se recuperó con fuerza.
 
 \begin{figure}[t]
   \centering
@@ -61,101 +64,116 @@ El crédito al sector privado en Argentina es escaso y caro. Una explicación fr
   \end{minipage}
 \end{figure}
 
-Este trabajo pregunta si la deuda remunerada del BCRA desplazó al crédito privado y, si lo hizo, por qué canal. La distinción entre canales importa. En la versión estándar del argumento de \citet{sargentwallace1981}, una política monetaria restrictiva sin respaldo fiscal no evita la inflación sino que la posterga: el déficit que no se monetiza hoy se financia con deuda, y esa deuda deberá monetizarse más adelante. El modelo que motiva este trabajo, una extensión de Sargent y Wallace que desarrollo en mi tesis, agrega dos ecuaciones: la tasa de interés aumenta con el stock de deuda (por una prima de riesgo endógena) y el déficit aumenta con la tasa (porque una tasa alta deprime la inversión, la actividad y la recaudación). En esa versión, el desplazamiento opera por \emph{precio}: la deuda encarece el crédito. Pero hay un segundo canal posible, de \emph{cantidad}: cuando la tasa está administrada, la deuda puede desplazar crédito simplemente porque ocupa el activo de los bancos, aunque la tasa no se mueva.
+Este trabajo pregunta si la deuda remunerada del BCRA desplazó al crédito privado y, si lo hizo, por qué canal. La distinción entre canales importa. En la versión estándar del argumento de \citet{sargentwallace1981}, una política monetaria restrictiva sin respaldo fiscal no evita la inflación sino que la posterga. El modelo que motiva este trabajo, una extensión de Sargent y Wallace que desarrollo en mi tesis, agrega dos ecuaciones: la tasa de interés aumenta con el stock de deuda, por una prima de riesgo, y el déficit aumenta con la tasa, porque una tasa alta deprime la inversión, la actividad y la recaudación. En esa versión el desplazamiento opera por \emph{precio}: la deuda encarece el crédito. Pero hay un segundo canal posible, de \emph{cantidad}: cuando la tasa está administrada, la deuda puede desplazar crédito porque ocupa el activo de los bancos, aunque la tasa no se mueva.
 
-Mi hipótesis previa era la del modelo: más deuda remunerada debería asociarse con una tasa más alta y, a través de ella, con menos inversión. Para evaluarla, construí un panel diario, mensual y trimestral con más de 35 series del BCRA, el INDEC, la Secretaría de Hacienda, la Reserva Federal y fuentes de mercado para 1996--2026, y estimo por separado los dos eslabones del mecanismo con proyecciones locales \citep{jorda2005}, distinguiendo regímenes cambiarios y controlando por la brecha cambiaria. Luego uso el desarme de 2024 como un experimento inverso: si la deuda desplazaba crédito, retirarla debería liberarlo.
+Para separar los canales construí un panel diario, mensual y trimestral con más de 35 series para 1996--2026 y un panel mensual de balances de 81 entidades financieras para 2021--2026. Estimo por separado los dos eslabones del mecanismo de precio con proyecciones locales \citep{jorda2005}, distinguiendo regímenes cambiarios y controlando por la brecha cambiaria. Luego uso el desarme de 2024 como un experimento inverso con un diseño de exposición por banco en la línea de \citet{khwajamian2008}: si la deuda desplazaba crédito ocupando balances, los bancos que más LELIQ y pases tenían deberían haber expandido más su crédito al perderlos.
 
-La respuesta preliminar es que el canal de precio no aparece en los datos. No encuentro evidencia robusta de que la deuda remunerada eleve la tasa de interés: el efecto que aparece en la muestra completa desaparece al estimar dentro de cada régimen o al definir el shock como una variación del stock, y se explica en buena medida porque deuda y tasa responden juntas a la presión cambiaria. Tampoco encuentro que la deuda reduzca la inversión durante la acumulación: ambas series crecen juntas. En cambio, tras el desarme, el crédito real casi se duplicó con tasas reales positivas, lo que es compatible con un canal de cantidades. Este último resultado es todavía descriptivo: coincide con una fuerte desinflación, que por sí sola aumenta la demanda de crédito.
+Encuentro tres resultados. El primero es negativo: no hay evidencia robusta de que la deuda remunerada eleve la tasa de interés. El efecto que aparece en la muestra completa desaparece al estimar dentro de cada régimen o al definir el shock como una variación del stock, y se explica porque deuda y tasa responden juntas a la presión cambiaria. El segundo es positivo: la tasa real \emph{ex ante} deprime la inversión. Un desvío estándar más de tasa real reduce la formación bruta de capital fijo (FBKF) real entre 4,6\% y 6,5\% de su media, según la muestra, y el efecto persiste varios trimestres. El signo ``equivocado'' que daba el stock de deuda en una primera versión era un problema de medición: desaparece al deflactar la inversión con su propio deflactor. El tercero responde la pregunta del título: el desarme liberó el balance de los bancos más expuestos, pero esos bancos no prestaron más que el resto; perdieron depósitos. La recuperación del crédito de 2024--2026 fue común a todo el sistema, más compatible con la desinflación y la remonetización que con la liberación de balances.
 
-Este trabajo se relaciona con tres literaturas. Primero, con la de dominancia fiscal y aritmética monetarista \citep{sargentwallace1981,loyo1999} y con la de deuda cuasifiscal de los bancos centrales \citep{anandvanwijnbergen1989,stella1997}. Segundo, con la evidencia sobre desplazamiento del crédito privado por deuda pública en manos de los bancos: \citet{emranfarazi2009} estiman que, en países en desarrollo, cada dólar adicional de endeudamiento del gobierno con el sistema bancario reduce el crédito privado en alrededor de 1,4 dólares; \citet{hauner2009} contrasta la visión de la deuda pública como activo seguro con la de ``bancos perezosos''; \citet{bouis2019} documenta una relación negativa entre tenencias bancarias de títulos públicos y crecimiento del crédito en economías emergentes; y \citet{beckerivashina2018} muestran, con datos de firmas, que la compra de deuda soberana por los bancos desplazó préstamos a empresas en la crisis europea. Tercero, con el debate argentino sobre los pasivos remunerados del BCRA \citep{guzmanetal2023,bcra2025ief}. Mi contribución es modesta: aplicar esta pregunta a la deuda del banco central, no a la del Tesoro, y usar el episodio de desarme para distinguir el canal de precio del de cantidad.
+Este trabajo se relaciona con tres literaturas. Primero, con la de dominancia fiscal y aritmética monetarista \citep{sargentwallace1981,loyo1999} y con la de deuda cuasifiscal de los bancos centrales \citep{anandvanwijnbergen1989,stella1997}. Segundo, con la evidencia sobre desplazamiento del crédito privado por deuda pública en manos de los bancos: \citet{emranfarazi2009} estiman que, en países en desarrollo, cada dólar adicional de endeudamiento del gobierno con el sistema bancario reduce el crédito privado en alrededor de 1,4 dólares; \citet{hauner2009} contrasta la visión de la deuda pública como activo seguro con la de ``bancos perezosos''; \citet{bouis2019} documenta una relación negativa entre tenencias bancarias de títulos públicos y crecimiento del crédito en economías emergentes; y \citet{beckerivashina2018} muestran, con datos de firmas, que la compra de deuda soberana por los bancos desplazó préstamos a empresas en la crisis europea. Tercero, con el debate argentino sobre los pasivos remunerados del BCRA \citep{guzmanetal2023,bcra2025ief}. Mi contribución es aplicar esta pregunta a la deuda del banco central y usar un episodio de desarme, con datos por banco, para separar el canal de precio del de cantidad. A diferencia de la evidencia de corte transversal, el resultado argentino no muestra desplazamiento por cantidad.
 
-El resto del trabajo se organiza así. La Sección~\ref{sec:marco} resume el marco conceptual y las hipótesis. La Sección~\ref{sec:datos} describe los datos. La Sección~\ref{sec:metodo} presenta la estrategia empírica. La Sección~\ref{sec:resultados} reporta los resultados preliminares y la Sección~\ref{sec:conclusion} concluye.
+La Sección~\ref{sec:marco} resume el marco conceptual, la~\ref{sec:datos} describe los datos, la~\ref{sec:metodo} presenta la estrategia empírica, la~\ref{sec:resultados} reporta los resultados y la~\ref{sec:conclusion} concluye. El Apéndice reúne los datos, las tablas y figuras complementarias y los ejercicios de robustez.
 
 % ------------------------------------------------------------------
 \section{Marco conceptual e hipótesis}\label{sec:marco}
 
-El punto de partida es la restricción presupuestaria consolidada del sector público en el modelo de generaciones superpuestas de \citet{sargentwallace1981}: el déficit primario se financia con emisión monetaria o con deuda que paga interés. La extensión que motiva este trabajo agrega dos relaciones de comportamiento. Primero, la tasa que paga la deuda aumenta con el stock de deuda per cápita por una prima de riesgo:
+El punto de partida es la restricción presupuestaria consolidada del sector público en el modelo de generaciones superpuestas de \citet{sargentwallace1981}: el déficit primario se financia con emisión monetaria o con deuda que paga interés. La extensión que motiva este trabajo agrega dos relaciones de comportamiento. Primero, la tasa que paga la deuda aumenta con el stock de deuda per cápita por una prima de riesgo \citep[en la tradición de][]{schmittgroheuribe2003}:
 \begin{equation}\label{eq:phi}
 r_t = \bar r + \phi\, b_{t-1}, \qquad \phi > 0 .
 \end{equation}
-Segundo, el déficit primario aumenta con la tasa, porque una tasa más alta encarece el crédito, deprime la inversión y la actividad y reduce la recaudación:
+Segundo, el déficit primario aumenta con la tasa, porque una tasa más alta encarece el capital, deprime la inversión y la actividad y reduce la recaudación:
 \begin{equation}\label{eq:gamma}
 d_t = \bar d + \gamma\, r_t, \qquad \gamma > 0 .
 \end{equation}
-Combinadas con la restricción presupuestaria, \eqref{eq:phi} y \eqref{eq:gamma} generan una dinámica cuadrática de la deuda con un techo de deuda sostenible que disminuye cuanto mayor es la fracción del déficit que se esteriliza con deuda en lugar de emisión. El desarrollo formal excede el alcance de este trabajo empírico; lo relevante aquí son sus dos predicciones testeables: $\phi>0$ y $\gamma>0$. Como el BCRA es una entidad separada del Tesoro, la deuda relevante en Argentina es en buena medida cuasifiscal \citep{anandvanwijnbergen1989,stella1997}: los pasivos remunerados con los que el BCRA esteriliza la emisión que financia al Tesoro.
+Combinadas con la restricción presupuestaria, \eqref{eq:phi} y \eqref{eq:gamma} generan una ley de movimiento cuadrática de la deuda, $b_t=\frac{\phi}{1+n}b_{t-1}^2+\big(\frac{1+\bar r}{1+n}+\gamma\phi\big)b_{t-1}+\bar d+\gamma\bar r$, con un techo de deuda sostenible que disminuye cuanto mayor es la fracción del déficit que se esteriliza con deuda en lugar de emisión. El desarrollo formal excede este trabajo; lo relevante aquí son sus predicciones testeables: $\phi>0$, y que la tasa deprima la inversión, primer paso de $\gamma>0$. Como el BCRA es una entidad separada del Tesoro, la deuda relevante en Argentina es en buena medida cuasifiscal \citep{anandvanwijnbergen1989,stella1997}.
 
-Las ecuaciones \eqref{eq:phi} y \eqref{eq:gamma} describen un desplazamiento por precio. El canal alternativo es de cantidad: si los bancos tienen una fracción grande de su activo en instrumentos del banco central sin riesgo y con tasa administrada, prestan menos al sector privado aunque la tasa de mercado no cambie. Los dos canales hacen predicciones distintas para el desarme de 2024: si opera solo el canal de precio, el crédito debería crecer cuando baja la tasa real; si opera el de cantidad, el crédito puede crecer aun cuando la tasa real sube, porque se libera espacio en el balance de los bancos.
+Las ecuaciones \eqref{eq:phi} y \eqref{eq:gamma} describen un desplazamiento por precio. El canal alternativo es de cantidad: si los bancos tienen una fracción grande de su activo en instrumentos del banco central sin riesgo y con tasa administrada, prestan menos al sector privado aunque la tasa no cambie. Los dos canales hacen predicciones distintas para el desarme. Si opera el de cantidad, los bancos con más deuda remunerada en su activo deberían expandir más su crédito al perderla. Si opera solo el de precio, la exposición de cada banco no debería importar: el crédito respondería a la tasa real, que es común a todos.
 
 % ------------------------------------------------------------------
 \section{Datos}\label{sec:datos}
 
-Construí un panel de series macroeconómicas y financieras de Argentina que cubre enero de 1996 a septiembre de 2026, en frecuencias diaria, mensual y trimestral. Todas las series se descargan con código en Python (disponible en el repositorio de replicación, \pendiente{link a GitHub}); la Tabla~\ref{tab:fuentes} del Apéndice detalla cada variable, su fuente y su cobertura.
+Construí un panel de series macroeconómicas y financieras de Argentina que cubre enero de 1996 a septiembre de 2026, en frecuencias diaria, mensual y trimestral, y un panel mensual de balances por banco para enero de 2021 a agosto de 2026. Todo se descarga con código en Python, disponible en el repositorio de replicación; la Tabla~\ref{tab:fuentes} del Apéndice detalla cada variable, su fuente y su cobertura.
 
-\paragraph{Fuentes y descarga.} Las series monetarias y financieras provienen de la API de Estadísticas Monetarias del BCRA (versión 4.0, \url{https://api.bcra.gob.ar/estadisticas/v4.0/monetarias}), que se descarga en tramos anuales porque limita el número de filas por pedido. De allí obtengo los componentes de la deuda remunerada (LEBAC/NOBAC, LELIQ/NOTALIQ y posición de pases), las tasas de interés (BADLAR de bancos privados, pases pasivos a un día, TAMAR), los préstamos al sector privado, la base monetaria, el tipo de cambio oficial, la inflación y las expectativas de inflación a 12 meses del Relevamiento de Expectativas de Mercado (REM). El índice de tipo de cambio real multilateral y el índice de precios de materias primas (términos de intercambio) se descargan de los archivos Excel que publica el BCRA. La formación bruta de capital fijo (FBKF) y su deflactor, el estimador mensual de actividad económica (EMAE), la población y el IPC de la Provincia de Mendoza provienen de la API de series de tiempo del Estado nacional (\url{https://apis.datos.gob.ar/series}). El resultado primario del Sector Público Nacional no Financiero proviene de la Secretaría de Hacienda: los informes mensuales de ejecución base caja de la Oficina Nacional de Presupuesto para 2007--2015 y la serie publicada en datos.gob.ar desde 2016. La tasa de fondos federales y el VIX provienen de FRED (Banco de la Reserva Federal de St.~Louis). El riesgo país (EMBI Argentina) y las cotizaciones del dólar informal y del contado con liquidación se obtienen de las series históricas de \emph{Ámbito Financiero}, que no son oficiales.
+\paragraph{Series agregadas.} Las series monetarias y financieras provienen de la API de Estadísticas Monetarias del BCRA: los componentes de la deuda remunerada (LEBAC/NOBAC, LELIQ/NOTALIQ y pases), las tasas de interés (BADLAR de bancos privados y pases pasivos), los préstamos al sector privado, la inflación y las expectativas de inflación a 12 meses del Relevamiento de Expectativas de Mercado (REM). La FBKF y su deflactor implícito, el EMAE y la población provienen del INDEC; el tipo de cambio real multilateral y los precios de materias primas, de archivos del BCRA; la tasa de fondos federales y el VIX, de FRED; y el riesgo país (EMBI) y el dólar informal, de las series históricas de \emph{Ámbito Financiero}. Todas las series pasan 255 chequeos automáticos de consistencia (cobertura, saltos, signos y coherencia entre frecuencias).
 
-\paragraph{Variables construidas.} La variable central es la deuda remunerada del BCRA, $\ell_t$, que defino como la suma de LEBAC/NOBAC, LELIQ/NOTALIQ y la posición neta de pases; cuando un instrumento no existe, su stock es cero. Para expresar los stocks en términos reales per cápita, como en el modelo, los deflacto y los divido por la población interpolada linealmente a frecuencia diaria y mensual. Como el IPC oficial de 2007--2015 está cuestionado, construyo un IPC empalmado que reemplaza, para esos años, la variación mensual oficial por la del IPC de Mendoza; en 45 de los 108 meses de esa ventana el IPC de Mendoza no tiene dato y uso la variación oficial. Repito los resultados con el IPC oficial y con el coeficiente CER como deflactores alternativos. La brecha cambiaria es el cociente entre el dólar informal y el tipo de cambio oficial mayorista, menos uno. La tasa real \emph{ex ante} es $(1+i^{\text{BADLAR}}_t)/(1+\pi^{e}_t)-1$, donde $i^{\text{BADLAR}}_t$ es la tasa efectiva anual equivalente a la BADLAR y $\pi^{e}_t$ es la mediana del REM para la inflación de los próximos 12 meses.
+\paragraph{Variables construidas.} La deuda remunerada del BCRA, $\ell_t$, es la suma de LEBAC/NOBAC, LELIQ/NOTALIQ y la posición neta de pases, en términos reales per cápita. Como el IPC oficial de 2007--2015 está cuestionado, construyo un IPC empalmado con el IPC de Mendoza para esos años, y repito los resultados con el IPC oficial y el CER. Para la inversión uso como medida principal la FBKF deflactada por su propio deflactor implícito, que mide cantidades; las versiones deflactadas por precios al consumidor mezclan cantidad con el precio relativo de los bienes de capital, que depende del tipo de cambio. La tasa real \emph{ex ante} es $(1+i^{\text{BADLAR}}_t)/(1+\pi^{e}_t)-1$, con $i^{\text{BADLAR}}_t$ la tasa efectiva anual de la BADLAR y $\pi^{e}_t$ la mediana del REM para los próximos 12 meses. La brecha cambiaria es el cociente entre el dólar informal y el tipo de cambio oficial, menos uno.
 
-\paragraph{Regímenes.} Clasifico cada observación en seis regímenes cambiarios y monetarios: convertibilidad (hasta diciembre de 2001), posdefault (2002--2011), primer cepo (noviembre de 2011 a diciembre de 2015), flotación (diciembre de 2015 a septiembre de 2019), segundo cepo (septiembre de 2019 a abril de 2025) y bandas (desde abril de 2025). Excluyo la convertibilidad de las estimaciones, porque los pasivos remunerados del BCRA no existían como instrumento de política.
+\paragraph{Balances por banco.} El BCRA publica cada mes, en datos abiertos, el balance de saldos de cada entidad por cuenta del plan de cuentas. De allí obtengo, para cada banco y mes, las tenencias de LELIQ y NOTALIQ, los pases activos con el BCRA, las LEFI y demás títulos públicos en pesos, los préstamos al sector privado por línea y los depósitos por tipo. La suma de los bancos reproduce los agregados: en noviembre de 2023 da 6,7 billones de pesos en LELIQ y NOTALIQ, contra 6,8 billones en la serie del BCRA.
 
-\paragraph{Limitaciones de los datos.} Tres limitaciones condicionan el análisis. La serie trimestral de FBKF del INDEC dejó de actualizarse en el cuarto trimestre de 2024, lo que limita el análisis de inversión a 2006--2024 ($n=75$ trimestres). El EMBI y las cotizaciones paralelas provienen de una fuente periodística. Y la población entre observaciones trimestrales es interpolada, lo que se traslada a todas las variables per cápita. Todas las series pasan 255 chequeos automáticos de consistencia (cobertura, saltos, signos y coherencia entre frecuencias) incluidos en el código.
+\paragraph{Regímenes y limitaciones.} Clasifico cada observación en seis regímenes: convertibilidad (hasta 2001), posdefault (2002--2011), primer cepo (noviembre de 2011 a 2015), flotación (diciembre de 2015 a agosto de 2019), segundo cepo (septiembre de 2019 a marzo de 2025) y bandas (desde abril de 2025). Excluyo la convertibilidad, cuando los pasivos remunerados del BCRA no existían como instrumento de política. Tres limitaciones condicionan el análisis: la FBKF trimestral dejó de publicarse en el cuarto trimestre de 2024, el REM no tiene datos entre septiembre de 2012 y mayo de 2016 (no hay tasa real \emph{ex ante} en ese tramo), y el EMBI y el dólar informal provienen de una fuente periodística.
 
 % ------------------------------------------------------------------
 \section{Estrategia empírica}\label{sec:metodo}
 
-Estimo por separado los dos eslabones del mecanismo, y luego analizo el desarme. En los dos primeros casos uso proyecciones locales \citep{jorda2005}, que estiman la respuesta de una variable en cada horizonte $h$ con una regresión distinta, sin imponer la estructura dinámica de un VAR.
+Estimo por separado los dos eslabones del mecanismo de precio y luego analizo el desarme. Para los eslabones uso proyecciones locales \citep{jorda2005}, que estiman la respuesta en cada horizonte $h$ con una regresión distinta, sin imponer la dinámica de un VAR.
 
 \paragraph{Eslabón 1: deuda y tasa ($\phi$).} Con el panel diario estimo
 \begin{equation}\label{eq:lp_phi}
 r_{t+h} = \alpha_h + \beta^{\phi}_h\, s_{t-1} + \rho_h\, r_{t-1} + \Gamma_h' X_t + \varepsilon_{t+h}, \qquad h = 1,\dots,20,
 \end{equation}
-donde $r_t$ es, alternativamente, la BADLAR, la tasa de pases pasivos o el EMBI. El shock $s_{t-1}$ es la deuda remunerada real per cápita rezagada, en nivel o en primera diferencia. La definición en diferencias es la estándar en proyecciones locales: con un regresor tan persistente como un stock, la versión en niveles tiende a confundir tendencias compartidas con causalidad. Los controles $X_t$ son la tasa de fondos federales y los términos de intercambio, que capturan factores externos, y la brecha cambiaria rezagada, que mide la presión sobre el mercado de cambios. No controlo por el EMBI cuando la dependiente es una tasa doméstica, ni viceversa: ambas son medidas candidatas de la misma $r_t$ y controlar por una absorbería el canal que se busca medir.
+donde $r_t$ es, alternativamente, la BADLAR, la tasa de pases pasivos o el EMBI, y el shock $s_{t-1}$ es la deuda remunerada real per cápita rezagada, en nivel o en primera diferencia. La definición en diferencias es la estándar: con un regresor tan persistente como un stock, la versión en niveles confunde tendencias compartidas con causalidad. Los controles $X_t$ son la tasa de fondos federales, los términos de intercambio y la brecha cambiaria rezagada. No controlo por el EMBI cuando la dependiente es una tasa doméstica, ni viceversa: ambas son medidas candidatas de la misma $r_t$.
 
-\paragraph{Eslabón 2: deuda e inversión ($\gamma$).} Con el panel trimestral estimo
+\paragraph{Eslabón 2: tasa e inversión.} Con el panel trimestral estimo
 \begin{equation}\label{eq:lp_gamma}
-k_{t+h} = \alpha_h + \beta^{\gamma}_h\, s_{t-1} + \rho_h\, k_{t-1} + \Gamma_h' X_t + \varepsilon_{t+h},
+k_{t+h} = \alpha_h + \beta_h\, s_{t-1} + \rho_h\, k_{t-1} + \Gamma_h' X_{t} + \varepsilon_{t+h}, \qquad h = 0,\dots,8,
 \end{equation}
-donde $k_t$ es la FBKF real per cápita y los controles $X_t$ son el EMAE desestacionalizado y el tipo de cambio real multilateral. El shock es la deuda remunerada real per cápita y, como especificación alternativa, la tasa real \emph{ex ante}. El modelo predice $\beta^{\gamma}_h<0$ con la deuda como shock: más deuda, más tasa, menos inversión. \pendiente{agregar el crédito privado real como variable dependiente alternativa.}
+donde $k_t$ es la FBKF real per cápita y $X_t$ incluye el EMAE desestacionalizado y el tipo de cambio real multilateral. Comparo dos shocks: el \emph{precio}, la tasa real \emph{ex ante}, y la \emph{cantidad}, el stock de deuda remunerada. El modelo predice $\beta_h<0$ con la tasa. Repito la estimación con el crédito privado real como dependiente y, en el loop de horizontes, con el shock en primeras diferencias.
 
-\paragraph{Inferencia y robustez.} En ambos eslabones estandarizo los regresores, incluyo un rezago de la variable dependiente (lo que corrige la mayor parte de la autocorrelación de los residuos) y estimo por separado para cada grupo de regímenes, para que la diferencia de niveles entre regímenes no aparezca como una relación dentro de ellos. Calculo errores estándar robustos a heterocedasticidad y autocorrelación \citep{neweywest1987}, con distintos largos de rezago, y repito las estimaciones con una regresión robusta a valores extremos (estimador de Huber), dado que varios episodios (las elecciones primarias de 2019, la renegociación de deuda de 2020) generan residuos muy grandes.
+\paragraph{Inferencia.} En ambos eslabones estandarizo los regresores, incluyo un rezago de la dependiente y estimo por separado en dos grupos de regímenes (2002/2006--2019 y 2019--2026), para que la diferencia de niveles entre regímenes no aparezca como una relación dentro de ellos. Los errores son robustos a heterocedasticidad y autocorrelación \citep{neweywest1987}, y repito las estimaciones con una regresión robusta a valores extremos (estimador de Huber).
 
-\paragraph{El desarme de 2024.} Para el período posterior uso un estudio de eventos agregado con datos mensuales de enero de 2022 en adelante:
+\paragraph{El desarme en la serie agregada.} Con datos mensuales desde enero de 2022 estimo una serie de tiempo interrumpida:
 \begin{equation}\label{eq:its}
 y_t = \alpha + \lambda\, t + \sum_{j=1}^{2} \left[\theta_j\, \mathbf{1}\{t \ge T_j\} + \kappa_j\, (t - T_j)\, \mathbf{1}\{t \ge T_j\}\right] + \Gamma' X_t + u_t,
 \end{equation}
-donde $y_t$ es el logaritmo del crédito privado real per cápita, $T_1$ es diciembre de 2023 (fin de las licitaciones de LELIQ) y $T_2$ es julio de 2024 (eliminación de los pases pasivos y traspaso a LEFI). Los coeficientes $\theta_j$ y $\kappa_j$ miden cambios de nivel y de pendiente en cada quiebre. Los controles $X_t$ incluyen la inflación mensual y el EMAE, para separar en lo posible el efecto de la desinflación y de la recuperación de la actividad. Este ejercicio es descriptivo: con una sola serie agregada no puedo separar el desarme de otros shocks simultáneos. Distinguir los canales requiere también comparar el crédito con la tasa real, que pasó de negativa a positiva en el mismo período.
+donde $y_t$ es el logaritmo del crédito privado real, $T_1$ es diciembre de 2023 y $T_2$ julio de 2024, y $X_t$ incluye la inflación mensual y el EMAE. Es un ejercicio descriptivo: una sola serie no separa el desarme de la desinflación y la remonetización simultáneas.
+
+\paragraph{El desarme banco por banco.} El diseño identificado compara bancos según su exposición en noviembre de 2023, $E_b$ = (LELIQ + NOTALIQ + pases con el BCRA) / activo:
+\begin{equation}\label{eq:did}
+y_{b,t} = \alpha_b + \delta_t + \sum_{p=1}^{3} \beta_p\, E_b\, \mathbf{1}\{t \in p\} + \sum_{k} \mathbf{1}\{t=k\}\, Z_b'\theta_k + \varepsilon_{b,t},
+\end{equation}
+donde los tramos $p$ son el fin de las LELIQ (diciembre de 2023 a junio de 2024), el período de las LEFI (julio de 2024 a junio de 2025) y el posterior. Los efectos fijos de mes $\delta_t$ absorben todos los shocks comunes (desinflación, devaluación, salida del cepo, elecciones), y $Z_b$ son características de noviembre de 2023 (tamaño, capital, depósitos y crédito sobre activo, banco público) interactuadas con el mes. Los $\beta_p$ miden cuánto cambió $y$ en un banco con un desvío estándar más de exposición, respecto del promedio de enero de 2022 a noviembre de 2023. La muestra son 61 entidades con datos todos los meses y crédito de al menos 5\% del activo; la exposición va de 0\% a 65\%, con media de 22\%. Pondero por activo y agrupo los errores por banco.
 
 % ------------------------------------------------------------------
-\section{Resultados preliminares}\label{sec:resultados}
+\section{Resultados}\label{sec:resultados}
 
-\pendiente{redactar cuando estén cerrados los resultados de H2 y del estudio de eventos. Estructura prevista:}
+\subsection{La deuda remunerada no explica la tasa de interés}
 
-\subsection{La deuda remunerada y la tasa de interés}
-% Resultados actuales (empirico/H1/hallazgos.md, revisión 26-sep-2026):
-% - BADLAR, muestra agrupada en nivel: coef. 0,059 estandarizado, p<0,001.
-% - Por régimen: n.s. (p=0,38, n=3849, 2002-2019; p=0,26, n=1662, 2019-2026).
-% - Shock en Δ: n.s. y con signo negativo (p=0,065 agrupada).
-% - Pases pasivos: n.s. en todas las muestras.
-% - EMBI en cepo II + bandas con brecha (dólar informal): p=0,008 en h=1; Newey-West p=0,02-0,04;
-%   con el shock en Δ, ningún horizonte 1-20 es significativo (p=0,05-0,57).
-% - Correlación deuda-brecha en cepo II = 0,79: respuesta conjunta a la presión cambiaria.
-\pendiente{Tabla 1 con los coeficientes de $\phi$ por variable dependiente y especificación.}
+La Tabla~\ref{tab:h1} del Apéndice resume las especificaciones del eslabón~1. En la muestra completa, con la BADLAR como dependiente, el stock de deuda remunerada tiene un efecto positivo y muy significativo ($p<0{,}001$). Pero ese efecto desaparece al estimar dentro de cada grupo de regímenes ($p=0{,}38$ en 2002--2019 y $p=0{,}26$ en 2019--2026): era la diferencia de nivel entre regímenes, en los que deuda y tasa cambian de nivel juntas. Con el shock en diferencias no hay efecto en ninguna muestra, y el signo es negativo. Con la tasa de pases tampoco hay evidencia.
 
-\subsection{La deuda remunerada y la inversión}
-% Resultados actuales (empirico/H2/hallazgos.md, 27-sep-2026):
-% - Coef. positivo y significativo: agrupada +0,0019 (p<0,001, n=75); 2006-2019 +0,0011 (p=0,0009, n=53);
-%   2019-2024 +0,0030 (p=0,0022, n=22). Resiste 5 confusores × 3 muestras; RLM confirma.
-% - Pendiente: tasa real como shock; Newey-West.
-\pendiente{Resultado con la deuda y con la tasa real como shock.}
+El caso más interesante es el segundo cepo. Allí, al sacar el EMBI de los controles, la deuda parece elevar la BADLAR ($p=0{,}021$), pero el efecto desaparece al agregar la brecha cambiaria rezagada ($p=0{,}40$), con la que el stock de deuda tiene una correlación de 0,79. Cuando sube la presión cambiaria, el BCRA acumula pasivos remunerados para absorber pesos y, al mismo tiempo, convalida tasas más altas: deuda y tasa son respuestas conjuntas a un mismo shock, no causa y efecto. El candidato más firme, el EMBI en el segundo cepo, sobrevive a Newey-West y a la regresión robusta en $h=1$, pero con el shock en diferencias ningún horizonte entre 1 y 20 es significativo. Con tasas domésticas que en buena parte del período fueron administradas, $\phi$ no se puede identificar.
 
-\subsection{El desarme de 2024}
-% Descriptivo actual: deuda/crédito 142% (sep-2023) → 0% (jul-2024); crédito real índice nov-2023=100 → ≈195 (2026);
-% tasa real ex ante (BADLAR vs. REM): negativa en 2022-2023, ≈8-14% en 2025.
-\pendiente{Figura 2: crédito real y tasa real ex ante, 2022--2026, con los quiebres. Coeficientes de la ecuación~\eqref{eq:its}.}
+\subsection{La tasa real deprime la inversión; el stock de deuda no}
+
+La Tabla~\ref{tab:precio} compara los dos shocks del eslabón~2. Con la FBKF deflactada por su propio deflactor (panel superior), la tasa real \emph{ex ante} tiene el signo que predice el modelo en las tres muestras: un desvío estándar más de tasa real, unos 8 puntos porcentuales, reduce la inversión real entre 4,6\% y 6,5\% de su media, con $p<0{,}001$. El stock de deuda, en cambio, no tiene efecto en la muestra agrupada ni antes de 2019, y es positivo en el segundo cepo. El efecto de la tasa es robusto a los cinco confusores que probé (crédito contemporáneo y rezagado, tendencia, EMBI, VIX y tasa de la Fed), a estimar ambos shocks juntos en la misma muestra, a excluir 2020 y a la regresión robusta (Apéndice~\ref{app:robustez}). Y sobrevive al test que no superó el eslabón~1: con el shock en primeras diferencias, el efecto negativo es significativo en 8 de los 9 horizontes antes de 2019, entre 2\% y 9\% de la media durante seis trimestres (Figura~\ref{fig:lp} del Apéndice). En el segundo cepo no se detecta, pero con 14 a 22 trimestres el test tiene poca potencia.
+
+\input{tablas/tab1_precio_cantidad.tex}
+
+El panel inferior explica por qué una primera versión de este trabajo concluía lo contrario. Con la FBKF deflactada por precios al consumidor, el stock de deuda tiene un efecto \emph{positivo} y significativo en todas las muestras: más deuda, más inversión. Esa serie, que correlaciona apenas 0,2 con la FBKF real de Cuentas Nacionales, mide inversión nominal en unidades de consumo y se mueve con el precio relativo de los bienes de capital, que depende del tipo de cambio. El signo ``equivocado'' era un problema de medición. La tasa real, en cambio, es negativa con los cuatro deflactores (Tabla~\ref{tab:deflactores}).
+
+Con el crédito al sector privado como dependiente el patrón depende del régimen (panel B de la Tabla~\ref{tab:deflactores}). Antes de 2019 la tasa real reduce el crédito. En el segundo cepo, en cambio, es el stock de deuda el que lo reduce, y la tasa deja de importar, lo que sugiere un canal de cantidad bajo represión financiera. Pero ese efecto está identificado solo por el desarme: si la muestra se corta en 2023, desaparece. Para saber si es desplazamiento por cantidad o la coincidencia del desarme con otros shocks hace falta comparar bancos.
+
+\subsection{El desarme en la serie agregada}
+
+La serie agregada muestra un giro claro. El crédito privado real cae hasta mediados de 2024 y luego crece con fuerza: en la serie de tiempo interrumpida (Tabla~\ref{tab:its} del Apéndice), el nivel salta 40 puntos logarítmicos en julio de 2024 sin controles y 30 controlando por la inflación y el EMAE ($p=0{,}048$). Contra un contrafactual estimado con datos de 2022 y 2023 (Figura~\ref{fig:eventos} del Apéndice), a mayo de 2026 el crédito está entre 38 y 119 puntos logarítmicos por encima de lo esperado, según si el contrafactual extrapola o no la tendencia previa. Pero la serie no puede atribuir ese giro al desarme. Con el rezago de la dependiente, el cambio se asigna a la pendiente de diciembre de 2023 y no al salto de julio de 2024. Y el giro coincide con la desinflación, que aumenta la demanda de crédito por sí sola.
+
+Además, el desarme no fue una reducción de la deuda pública en los bancos sino primero un cambio de emisor (Figura~\ref{fig:composicion} del Apéndice). Entre noviembre de 2023 y agosto de 2024 la deuda del BCRA pasó de 22\% a 0\% del activo bancario, pero la deuda pública total subió de 32\% a 43\% en marzo de 2024, porque los bancos compraron títulos del Tesoro. Recién desde mediados de 2024 la deuda pública total bajó, hasta 26\% del activo en 2026, mientras el crédito privado subía de 28\% a 45\%.
+
+\subsection{El desarme banco por banco: sin desplazamiento por cantidad}
+
+La Tabla~\ref{tab:did} presenta el diseño por banco. La primera etapa funciona: un banco con un desvío estándar más de exposición perdió 11 puntos de su activo en deuda del BCRA desde julio de 2024 y la reemplazó solo en parte con títulos del Tesoro, de modo que su deuda pública total cayó entre 7,5 y 9,9 puntos. El desarme liberó balance justamente en esos bancos. Pero ese espacio no fue a crédito. Medido en puntos del activo, el efecto sobre el crédito es pequeño y no significativo en los tres tramos; en logaritmos, ningún coeficiente es significativo al 5\%, y los dos que lo son al 10\% (el crédito total y el crédito a empresas entre julio de 2024 y junio de 2025) son negativos. En el tramo de julio de 2024 a junio de 2025, el intervalo de confianza descarta que más de una quinta parte del balance liberado haya ido a préstamos. Lo que cayó fueron los depósitos: 11,7 puntos del activo desde julio de 2025.
+
+\input{tablas/tab2_did_bancos.tex}
+
+Dos ejercicios refuerzan esta lectura (Tabla~\ref{tab:fondeo} del Apéndice). Primero, la caída de depósitos de los bancos expuestos se concentra en depósitos a la vista y del sector público, no en plazos fijos, y esos bancos no bajaron su tasa pasiva más que el resto: no perdieron fondeo por dejar de remunerarlo. Segundo, la exposición de noviembre de 2023 puede reflejar decisiones de cartera de último momento; medida como promedio de 2023 o de 2022, la primera etapa y la caída de depósitos se mantienen, y el efecto sobre el crédito se vuelve negativo ($-$11,8 puntos desde julio de 2025 con la exposición de 2022, $p=0{,}003$). Con ninguna definición aparece desplazamiento por cantidad. La Figura~\ref{fig:bancos} del Apéndice muestra los coeficientes mes a mes: oscilan alrededor de cero antes del tratamiento y siguen allí después.
 
 % ------------------------------------------------------------------
 \section{Conclusión}\label{sec:conclusion}
 
-\pendiente{respuesta preliminar; limitaciones (endogeneidad frente a la presión cambiaria, muestra corta tras el desarme, desinflación simultánea, migración de la deuda hacia el Tesoro mediante LEFI); datos y herramientas necesarios para una respuesta más completa (balances por banco y exposición a LELIQ en noviembre de 2023 en un diseño de diferencias en diferencias; recaudación por impuesto) y líneas de investigación futura.}
+¿Desplazó la deuda remunerada del BCRA al crédito privado? No por el canal de cantidad. Cuando el desarme liberó el balance de los bancos más cargados de LELIQ y pases, esos bancos no prestaron más que los demás; perdieron depósitos. La recuperación del crédito de 2024--2026 fue común a todo el sistema y es más compatible con la desinflación y la remonetización que con la liberación de balances. El canal que sí aparece en los datos es el de precio: la tasa real deprime la inversión, con un efecto robusto y persistente. Lo que los datos no muestran es que el stock de deuda del BCRA determine esa tasa: deuda y tasa se movieron juntas como respuesta de política a la presión cambiaria.
+
+Para el modelo que motiva el trabajo, el resultado ordena el mecanismo. El eslabón entre la tasa y la actividad, que hace endógeno el déficit, tiene apoyo empírico. El eslabón entre la deuda y la tasa no se puede identificar con tasas administradas: en Argentina, $\phi$ funcionó más como una regla de reacción de la política monetaria que como una prima de mercado. Y la deuda relevante es la consolidada: el desarme trasladó buena parte de la deuda del balance del BCRA al del Tesoro antes de reducirla.
+
+Las limitaciones son claras. La muestra posterior al desarme es corta; la FBKF termina en 2024, por lo que no puedo medir la respuesta de la inversión al desarme; el diseño por banco identifica efectos relativos, así que no capta un efecto del desarme que haya elevado el crédito de todos los bancos por igual; y la exposición de cada banco es en parte una elección. Tres extensiones completarían la respuesta: estimar el paso de la actividad a la recaudación, por impuesto, para medir $\gamma$ en unidades de déficit; un modelo de umbral para $\phi$ que use toda la muestra; y datos de crédito por deudor que permitan separar oferta y demanda dentro de cada banco.
 
 % ------------------------------------------------------------------
 \bibliographystyle{apalike}
@@ -182,22 +200,68 @@ Inflación mensual y expectativas REM & BCRA, API Estadísticas Monetarias v4.0 
 Tipo de cambio mayorista & BCRA, API Estadísticas Monetarias v4.0 & 2002--2026, diaria \\
 Tipo de cambio real multilateral & BCRA, archivo Excel (ITCRMSerie.xlsx) & 1997--2026, diaria \\
 Precios de materias primas (IPMP) & BCRA, archivo Excel & 2001--2026, diaria \\
-FBKF y deflactor & INDEC vía apis.datos.gob.ar & 2006--2024, trimestral \\
+FBKF y su deflactor implícito & INDEC vía apis.datos.gob.ar & 2006--2024, trimestral \\
 EMAE & INDEC vía apis.datos.gob.ar & 2004--2026, mensual \\
 IPC Mendoza & DEIE Mendoza vía apis.datos.gob.ar & 1968--2026, mensual \\
 Población & INDEC vía apis.datos.gob.ar & 2004--2026, trimestral \\
-Resultado primario SPNF & Hacienda (ONP base caja; datos.gob.ar) & 2007--2026, mensual \\
 Tasa de fondos federales, VIX & FRED (series DFF y VIXCLS) & 1996--2026, diaria \\
 EMBI Argentina, dólar informal & Ámbito Financiero, series históricas & 2000/2002--2026, diaria \\
+Balances por entidad financiera & BCRA, Información de Entidades Financieras (datos abiertos, .7z mensual) & 2021--2026, mensual \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \emph{Notas:} Fechas de descarga: agosto--septiembre de 2026. Todas las series de stocks en pesos se expresan en términos reales per cápita con tres deflactores alternativos (IPC oficial, IPC empalmado y CER). El código de descarga, limpieza y validación está en el repositorio de replicación.
+\item \emph{Notas:} Fechas de descarga: agosto a diciembre de 2026. Las series de stocks en pesos se expresan en términos reales per cápita con tres deflactores alternativos (IPC oficial, IPC empalmado y CER). Del balance por entidad se usan el balance de saldos por cuenta (LELIQ: cuentas 121056--121058; NOTALIQ: 121060--121062; pases con el BCRA: 141144; LEFI: 121091--121093) y el balance resumido (préstamos y depósitos). El código de descarga, limpieza y validación está en el repositorio de replicación.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
 
+\section{Tablas y figuras complementarias}\label{app:resultados}
+
+\input{tablas/tabA_h1.tex}
+\input{tablas/tabA_its.tex}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figuras/fig_h2_proyecciones_locales.png}
+  \caption{Respuestas por horizonte, shock en primeras diferencias}\label{fig:lp}
+  \begin{minipage}{0.92\textwidth}\footnotesize
+  \emph{Notas:} Ecuación~\eqref{eq:lp_gamma} con el shock en primeras diferencias. Panel (a): FBKF real (deflactor de la FBKF) ante la tasa real \emph{ex ante}. Panel (b): crédito privado real ante el stock de deuda remunerada. Efecto en \% de la media por un desvío estándar del shock; bandas al 95\% con errores de Newey-West; los marcadores indican $p<0{,}05$.
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figuras/fig_h9_estudio_eventos.png}
+  \caption{Crédito privado real contra dos contrafactuales, 2022--2026}\label{fig:eventos}
+  \begin{minipage}{0.92\textwidth}\footnotesize
+  \emph{Notas:} Contrafactuales estimados con datos de enero de 2022 a mayo de 2023, con y sin tendencia lineal, controlando por inflación y EMAE. Junio a noviembre de 2023 es un período placebo. Bandas al 95\%.
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figuras/fig_h9_composicion_activo.png}
+  \caption{Composición del activo del sistema bancario, 2021--2026}\label{fig:composicion}
+  \begin{minipage}{0.92\textwidth}\footnotesize
+  \emph{Notas:} Suma de las entidades del panel por banco, en \% del activo total. Las LEFI se registran mayormente en las cuentas genéricas de títulos públicos.
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figuras/fig_h9_bancos_estudio_eventos.png}
+  \caption{Estudio de eventos por banco: crédito real de los bancos más expuestos}\label{fig:bancos}
+  \begin{minipage}{0.92\textwidth}\footnotesize
+  \emph{Notas:} Coeficientes mensuales de la exposición de noviembre de 2023 sobre $100\times\log$ del crédito real, relativos a noviembre de 2023, con efectos fijos de banco y de mes. Bandas al 95\% con errores agrupados por banco.
+  \end{minipage}
+\end{figure}
+
+\clearpage
 \section{Robustez}\label{app:robustez}
-\pendiente{deflactores alternativos; sub-muestras sin 2020; distintos largos de rezago de Newey-West; regresión robusta.}
+
+El efecto de la tasa real sobre la FBKF deflactada por IPC es negativo y significativo al 5\% en 16 de 18 combinaciones de seis especificaciones (base y cinco confusores) y tres muestras; sobrevive a estimar ambos shocks en la misma muestra (correlación entre ellos: $-0{,}24$), a excluir 2020 y a la regresión de Huber. La Tabla~\ref{tab:deflactores} repite la especificación base con cuatro deflactores y con el crédito como dependiente, y la Tabla~\ref{tab:fondeo} presenta el fondeo de los bancos y la exposición medida antes del tratamiento. En el diseño por banco, el efecto sobre el crédito tampoco es significativo sin ponderar por activo ni al restringir la muestra a bancos privados, y los coeficientes mensuales siguen siendo chicos al medir la exposición sobre depósitos o al excluir los cinco bancos más grandes.
+
+\input{tablas/tabA_deflactores.tex}
+\input{tablas/tabA_fondeo.tex}
 
 \end{document}

@@ -127,7 +127,7 @@ def tabla_did():
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \emph{Notas:} Diferencias en diferencias con tratamiento continuo, ecuación~\eqref{eq:did}. Cada celda es el cambio de la variable, respecto de su promedio de enero de 2022 a noviembre de 2023, para un banco con un desvío estándar más de exposición (17 puntos de su activo en LELIQ, NOTALIQ y pases en noviembre de 2023). 61 entidades, enero de 2022 a agosto de 2026; efectos fijos de banco y de mes; características de noviembre de 2023 (tamaño, capital, depósitos y crédito sobre activo, banco público) interactuadas con el mes. Ponderado por activo. Errores agrupados por banco entre paréntesis. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\item \emph{Notas:} Diferencias en diferencias con tratamiento continuo, ecuación~\eqref{eq:did}: 61 entidades, enero de 2022 a agosto de 2026, ponderadas por activo. Cada celda es el cambio de la variable, respecto de su promedio de enero de 2022 a noviembre de 2023, para un banco con un desvío estándar más de exposición (17 puntos del activo). Errores agrupados por banco entre paréntesis. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -297,6 +297,96 @@ def tabla_fondeo_exposicion():
 """)
 
 
+# ------------------------------------------------------------------ Apéndice: robustez de H2 (FBKF deflactor INDEC)
+def tabla_robustez_h2():
+    f = pd.read_csv(R2 / "h2_fbkf_indec_robustez.csv")
+    specs = [("base", "Especificación base"),
+             ("(a) + crédito privado", "+ crédito privado"),
+             ("(a') + crédito privado rezagado", "+ crédito privado rezagado"),
+             ("(b) + tendencia lineal", "+ tendencia lineal"),
+             ("(c) + EMBI", "+ EMBI"),
+             ("(c') + VIX + Fed funds", "+ VIX y tasa de la Fed"),
+             ("sin 2020", "Sin 2020"),
+             ("deuda + tasa juntas", "Ambos shocks en la misma regresión"),
+             ("RLM (Huber)", "Regresión robusta (Huber)")]
+    filas = []
+    for k, nom in specs:
+        celdas = []
+        for shock in ["r_real_exante", "ell_t_pc"]:
+            x = f[(f["especificacion"] == k) & (f["shock"] == shock)].set_index("muestra")
+            celdas += [cel(x.loc[m, "efecto_%media"], x.loc[m, "p_nw"]) for m in MUESTRAS]
+        filas.append(f"{nom} & " + " & ".join(celdas) + r" \\")
+    guardar("tabA_robustez_h2.tex", r"""\begin{table}[htbp]
+\centering\small
+\caption{Robustez de H2 con la FBKF deflactada por su propio deflactor}\label{tab:robustez_h2}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Tasa real ex ante} & \multicolumn{3}{c}{Stock de deuda} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Agrup. & 2006--19 & 2019--24 & Agrup. & 2006--19 & 2019--24 \\
+\midrule
+""" + "\n".join(filas) + r"""
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Misma especificación que el panel superior de la Tabla~\ref{tab:precio}, agregando en cada fila el control indicado o cambiando la muestra o el estimador. Efecto en \% de la media de la FBKF real por un desvío estándar del shock. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$, Newey-West (4 rezagos), salvo en la regresión de Huber.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+""")
+
+
+# ------------------------------------------------------------------ Apéndice: reasignación entre bancos
+def tabla_reasignacion():
+    did = pd.read_csv(R9 / "h9_bancos_reasignacion_did.csv").set_index("dependiente")
+    reg = pd.read_csv(R9 / "h9_bancos_reasignacion_regresion.csv")
+    reg = reg[reg["nivel"] == "banco"]
+    filas_a = []
+    for dep, nom in [("crédito / depósitos (pp)", "Crédito / depósitos (pp)"),
+                     ("crédito / (depósitos + patrimonio neto) (pp)", "Crédito / (depósitos + patrimonio) (pp)")]:
+        x = did.loc[dep]
+        filas_a.append(f"{nom} & " + " & ".join(cel(x[f"_coef {t}"], x[f"_p {t}"]) for t in TRAMOS) + r" \\")
+        filas_a.append(" & " + " & ".join(rf"\footnotesize({num(x[f'_ee {t}'])})" for t in TRAMOS) + r" \\[2pt]")
+
+    def r(modelo, regresor):
+        x = reg[(reg["modelo"] == modelo) & (reg["regresor"] == regresor)].iloc[0]
+        return cel(x["coef"], x["p"], 2), rf"\footnotesize({num(x['ee_hc1'], 2)})", num(x["r2"], 2)
+    m1 = r("Δ crédito ~ Δ depósitos", "d_depositos")
+    m2d = r("Δ crédito ~ Δ depósitos + exposición", "d_depositos")
+    m2e = r("Δ crédito ~ Δ depósitos + exposición", "Ez")
+    m3 = r("Δ crédito ~ Δ depósitos (sin ponderar)", "d_depositos")
+    filas_b = [rf"$\Delta$ depósitos & {m1[0]} & {m2d[0]} & {m3[0]} \\",
+               rf" & {m1[1]} & {m2d[1]} & {m3[1]} \\[2pt]",
+               rf"Exposición (1 desvío) & & {m2e[0]} & \\",
+               rf" & & {m2e[1]} & \\[2pt]",
+               r"Ponderado por activo & \checkmark & \checkmark & \\",
+               rf"$R^2$ & {m1[2]} & {m2d[2]} & {m3[2]} \\"]
+    guardar("tabA_reasignacion.tex", r"""\begin{table}[htbp]
+\centering\small
+\caption{El desarme banco por banco: ¿el crédito siguió al balance liberado o a los depósitos?}\label{tab:reasignacion}
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+\multicolumn{4}{l}{\emph{Panel A. Cocientes de fondeo, diferencias en diferencias (48 entidades)}} \\
+ & dic-23 a jun-24 & jul-24 a jun-25 & jul-25 a ago-26 \\
+\midrule
+""" + "\n".join(filas_a) + r"""
+\midrule
+\multicolumn{4}{l}{\emph{Panel B. Corte transversal: $\Delta$ crédito, noviembre de 2023 a agosto de 2026 (61 entidades)}} \\
+ & (1) & (2) & (3) \\
+\midrule
+""" + "\n".join(filas_b) + r"""
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Panel A: mismo diseño que la Tabla~\ref{tab:did}, en las 48 entidades con depósitos de al menos 40\% del activo en noviembre de 2023 (98\% del activo de la muestra; se excluyen las financieras de automotrices, que casi no captan depósitos). Errores agrupados por banco. Panel B: regresión entre bancos de la variación del crédito al sector privado sobre la variación de los depósitos, ambas en puntos del activo de noviembre de 2023; errores robustos (HC1). $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+""")
+
+
 if __name__ == "__main__":
     tabla_precio_cantidad()
     tabla_did()
@@ -304,3 +394,5 @@ if __name__ == "__main__":
     tabla_deflactores_credito()
     tabla_its()
     tabla_fondeo_exposicion()
+    tabla_robustez_h2()
+    tabla_reasignacion()

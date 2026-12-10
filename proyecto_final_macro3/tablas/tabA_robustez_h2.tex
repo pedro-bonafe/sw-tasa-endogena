@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Robustez de H2 con la FBKF deflactada por su propio deflactor}\label{tab:robustez_h2}
+\begin{threeparttable}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Tasa real ex ante} & \multicolumn{3}{c}{Stock de deuda} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Agrup. & 2006--19 & 2019--24 & Agrup. & 2006--19 & 2019--24 \\
+\midrule
+Especificación base & $-$4,6$^{***}$ & $-$6,0$^{***}$ & $-$6,5$^{***}$ & $-$0,7 & 0,2 & 5,6$^{**}$ \\
++ crédito privado & $-$5,5$^{***}$ & $-$5,8$^{***}$ & $-$7,4$^{***}$ & $-$0,5 & 5,3$^{***}$ & 9,4$^{***}$ \\
++ crédito privado rezagado & $-$4,7$^{***}$ & $-$5,3$^{***}$ & $-$7,3$^{***}$ & $-$0,1 & 4,6$^{***}$ & 7,1$^{***}$ \\
++ tendencia lineal & $-$5,3$^{***}$ & $-$5,1$^{***}$ & $-$7,2$^{***}$ & 3,3$^{*}$ & 5,4$^{***}$ & 5,7$^{**}$ \\
++ EMBI & $-$5,1$^{***}$ & $-$6,5$^{***}$ & $-$6,6$^{***}$ & 0,1 & $-$1,0 & 6,3$^{***}$ \\
++ VIX y tasa de la Fed & $-$5,0$^{***}$ & $-$6,3$^{***}$ & $-$5,5$^{***}$ & $-$0,4 & 0,3 & 5,0$^{**}$ \\
+Sin 2020 & $-$3,8$^{***}$ & $-$6,0$^{***}$ & $-$4,2$^{***}$ & $-$1,1 & 0,2 & 2,9$^{**}$ \\
+Ambos shocks en la misma regresión & $-$4,9$^{***}$ & $-$6,0$^{***}$ & $-$5,3$^{***}$ & $-$1,9 & $-$0,1 & 2,3 \\
+Regresión robusta (Huber) & $-$4,6$^{***}$ & $-$6,0$^{***}$ & $-$6,9$^{***}$ & $-$0,6 & 0,2 & 5,9$^{**}$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Misma especificación que el panel superior de la Tabla~\ref{tab:precio}, agregando en cada fila el control indicado o cambiando la muestra o el estimador. Efecto en \% de la media de la FBKF real por un desvío estándar del shock. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$, Newey-West (4 rezagos), salvo en la regresión de Huber.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

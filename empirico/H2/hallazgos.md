@@ -229,9 +229,40 @@ sobre el crédito solo lo tiene a través del episodio 2024–2026, que pasa a H
 
 1. Llevar al director: (i) la adopción del deflactor INDEC y (ii) que el canal de cantidad sobre el
    crédito es H9, no H2.
-2. Re-correr las tablas de §3 (confusores) con la FBKF deflactada por INDEC como dependiente
-   principal, si el director lo aprueba.
+2. ~~Re-correr las tablas de §3 (confusores) con la FBKF deflactada por INDEC como dependiente
+   principal~~ — hecho el 2026-12-10, ver la entrada siguiente.
 3. Cubrir el hueco del REM con una medida alternativa de expectativas (sigue pendiente).
+
+## 2026-12-10 — Robustez con la FBKF deflactada por INDEC (`analisis_tasa_real.ipynb` §9)
+
+El paper adopta la FBKF deflactada por su propio deflactor como dependiente principal y afirmaba que el
+efecto de la tasa era robusto a confusores, a la misma muestra, sin 2020 y con RLM, pero esa batería (§3)
+se había corrido con la FBKF deflactada por IPC. §9 la repite con `fbkf_trimestral_real_deflactor_indec`
+y el stock corregido (`ell_t_pc`). Tabla: `resultados/h2_fbkf_indec_robustez.csv` → Tabla 6 del paper
+(`tablas/tabA_robustez_h2.tex`).
+
+| Especificación | Tasa: agrupada | 2006–19 | 2019–24 | Stock: agrupada | 2006–19 | 2019–24 |
+|---|---|---|---|---|---|---|
+| base | −4.6*** | −6.0*** | −6.5*** | −0.7 | +0.2 | +5.6** |
+| + crédito privado | −5.5*** | −5.8*** | −7.4*** | −0.5 | +5.3*** | +9.4*** |
+| + crédito rezagado | −4.7*** | −5.3*** | −7.3*** | −0.1 | +4.6*** | +7.1*** |
+| + tendencia | −5.3*** | −5.1*** | −7.2*** | +3.3* | +5.4*** | +5.7** |
+| + EMBI | −5.1*** | −6.5*** | −6.6*** | +0.1 | −1.0 | +6.3*** |
+| + VIX + Fed | −5.0*** | −6.3*** | −5.5*** | −0.4 | +0.3 | +5.0** |
+| sin 2020 | −3.8*** | −6.0*** | −4.2*** | −1.1 | +0.2 | +2.9** |
+| deuda + tasa juntas | −4.9*** | −6.0*** | −5.3*** | −1.9 | −0.1 | +2.3 |
+| RLM (Huber) | −4.6*** | −6.0*** | −6.9*** | −0.6 | +0.2 | +5.9** |
+
+(efecto en % de la media por 1 desvío; estrellas con Newey-West, 4 rezagos; RLM con sus EE.)
+
+- **Tasa real: negativa y significativa al 1 % en las 27 combinaciones** (p máx. 0.004), entre −3.8 % y
+  −7.4 % de la media. Más robusta que con la FBKF por IPC (16/18 al 5 %): con el deflactor de INDEC ya no se
+  cae con el EMBI antes de 2019.
+- **Stock: nunca negativo y significativo.** Nulo en la base fuera de `cepo_ii+bandas`; se vuelve positivo
+  antes de 2019 al controlar por crédito o tendencia; positivo en `cepo_ii+bandas` salvo con la tasa al lado.
+  Estimado junto a la tasa no es significativo en ninguna muestra.
+- "Misma muestra" coincide con la base para la tasa (toda observación con tasa tiene stock), por eso no
+  figura en la tabla del paper.
 
 ## Gaps conocidos
 

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tabla 6.13. ¿El crédito siguió al fondeo? Cambios entre bancos, nov-23 a ago-26 (pp del activo de nov-23)}
+\label{tab:t6_13_credito_fondeo}
+\begin{tabular}{llrrrrr}
+\toprule
+Modelo & Regresor & Coef. & ee (HC1) & p & R² & n \\
+\midrule
+$\Delta$ crédito ~ $\Delta$ depósitos & $\Delta$ depósitos (pp) & 0,49$^{***}$ & 0,078 & $<$ 0,001 & 0,45 & 61 \\
+$\Delta$ crédito ~ $\Delta$ depósitos + exposición & $\Delta$ depósitos (pp) & 0,49$^{***}$ & 0,093 & $<$ 0,001 & 0,45 & 61 \\
+ & exposición (1 desvío) & $-$0,15 & 2,312 & 0,950 & 0,45 & 61 \\
+$\Delta$ crédito ~ $\Delta$ depósitos (sin ponderar) & $\Delta$ depósitos (pp) & 0,18 & 0,249 & 0,462 & 0,01 & 61 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Errores robustos a heterocedasticidad (HC1). Ponderado por activo de nov-23 salvo indicación.
+\end{table}

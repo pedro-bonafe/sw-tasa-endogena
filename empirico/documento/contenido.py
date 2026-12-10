@@ -389,20 +389,21 @@ identificar $\phi$, y no alcanza.""")
         ["", "", "A", "–", "$-0{,}008$", "0,29"],
         ["", "", "B", "–", "$-0{,}045$", "0,24"],
         ["Stock en nivel, mensual", "BADLAR", "agrupada", "–", "$1{,}20^{***}$", "<0,001"],
-        ["", "", "A / B", "–", "–", "0,31 / 0,12"],
+        ["", "", "A / B", "–", "–", "0,31 / 0,13"],
         ["Sin EMBI como control", "BADLAR", "B", "–", "$0{,}19^{**}$", "0,021"],
-        ["  + brecha CCL rezagada", "BADLAR", "B", "1.428", "cambia de signo", "0,40"],
+        ["  + brecha CCL rezagada", "BADLAR", "B", "1.108", "–", "0,19"],
         ["Con brecha informal (cobertura 2002+)", "EMBI", "B", "1.606", "$+$", "0,026–0,039 (NW)"],
         ["Proyección local, shock en nivel", "EMBI", "B", "–", "8,25 (h=1) a 154 (h=20)", "<0,01 en todo h"],
         ["Proyección local, shock en Δ", "EMBI", "B", "–", "sin patrón", "0,05–0,57"],
-        ["Cualquier especificación", "pases 1 día", "A y B", "–", "–", "≥0,054"],
+        ["Con brecha informal", "pases 1 día", "agrupada", "–", "$0{,}059^{**}$", "0,022 (NW)"],
+        ["", "", "A / B (hasta 2024)", "–", "–", "0,68 / 0,37 (NW)"],
     ]
     D.tabla("Tabla 3. H1: efecto del stock de deuda remunerada sobre la tasa (coeficiente estandarizado)",
             ["Especificación", "Dependiente", "Muestra", "n", "Coef.", "p"], filas_h1, alin="lllrrr",
             sep_filas=(2, 5, 7, 10, 12),
             nota="Panel diario salvo indicación. Controles: un rezago de la dependiente, tasa de la Fed, términos de "
                  "intercambio y (según la fila) EMBI y brecha cambiaria. A = Post-default + Cepo I + Flotación; "
-                 "B = Cepo II + Bandas. Fuente: `H1/analisis_datos_completo.ipynb`, §3–§8 (números de "
+                 "B = Cepo II + Bandas. La serie del CCL no tiene datos en 2025 (de ahí n = 1.108). Fuente: `H1/analisis_datos_completo.ipynb`, §3–§8 (números de "
                  "`H1/hallazgos.md`). $^{***}$ p<0,01; $^{**}$ p<0,05; $^{*}$ p<0,1.")
     D.lectura(r"""Cada fila es una especificación probada en H1, con la dependiente, la muestra y el coeficiente
 estandarizado del stock de deuda remunerada (cuánto sube la tasa por un desvío más de deuda). Las líneas horizontales
@@ -416,7 +417,7 @@ riesgo país como dependiente y finalmente no sobrevive a la proyección local e
 desaparece dentro de cada régimen: era la diferencia de nivel entre regímenes. Con el shock en diferencias no hay
 nada, ni siquiera el signo. En Cepo II + Bandas la deuda parecía mover la BADLAR una vez que se sacaba el EMBI de
 los controles, pero ese efecto desaparece al controlar por la brecha cambiaria: cuando sube la presión cambiaria,
-el BCRA acumula pasivos remunerados **y** convalida tasas más altas a la vez (correlación 0,79 entre deuda y
+el BCRA acumula pasivos remunerados **y** convalida tasas más altas a la vez (correlación 0,80 entre deuda y
 brecha). El candidato más firme, el riesgo país en Cepo II + Bandas, sobrevive a Newey-West y a RLM en $h=1$, pero
 con el shock en diferencias ningún horizonte es significativo: es persistencia compartida, no causalidad.
 """)

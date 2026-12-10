@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tabla 1.1. Variables usadas, fuente y cobertura en el panel mensual}
+\label{tab:t1_1_variables}
+\begin{tabular}{lllllll}
+\toprule
+Variable & Descripción & Fuente & Desde & Hasta & Uso \\
+\midrule
+ell\_t\_bcra & Deuda remunerada del BCRA (LEBAC/NOBAC + LELIQ/NOTALIQ + pases netos), millones de \$ & BCRA API & 01/1996 & 09/2026 & Fig. 1, eslabones 1 y 2 \\
+ell\_t\_bcra\_real\_ipc\_empalmado & ídem, real per cápita (IPC empalmado) & construida & 01/2004 & 09/2026 & eslabones 1 y 2 \\
+prestamos\_sector\_privado & Préstamos al sector privado no financiero en pesos, millones de \$ & BCRA API & 04/1996 & 09/2026 & Fig. 1 \\
+prestamos\_sector\_privado\_real\_ipc\_empalmado & ídem, real per cápita (IPC empalmado) & construida & 01/2004 & 07/2026 & eslabón 2, desarme agregado \\
+badlar\_bancos\_privados\_tna & BADLAR bancos privados, TNA \% & BCRA API & 01/1999 & 07/2026 & eslabones 1 y 2 \\
+tasa\_pases\_pasivos\_1d & Tasa de pases pasivos a 1 día, TNA \% & BCRA API & 05/2004 & 07/2024 & eslabón 1 \\
+riesgo\_pais\_embi & Riesgo país (EMBI Argentina), puntos básicos & Ámbito & 01/2000 & 08/2026 & eslabón 1 \\
+rem\_ipc\_mediana\_12m & Inflación esperada a 12 meses, mediana del REM, \% & BCRA API & 01/2004 & 06/2026 & tasa real ex ante \\
+inflacion\_mensual & Inflación mensual (IPC), \% & BCRA API / INDEC & 01/1996 & 06/2026 & desarme agregado \\
+fbkf\_trimestral\_real\_deflactor\_indec & FBKF real per cápita, deflactor implícito de la FBKF & INDEC & 01/2006 & 10/2024 & eslabón 2 \\
+fbkf\_trimestral\_real\_ipc\_empalmado & FBKF real per cápita, deflactada por IPC empalmado & construida & 01/2006 & 10/2024 & eslabón 2 \\
+emae\_desestacionalizado & EMAE desestacionalizado & INDEC & 01/2004 & 05/2026 & controles \\
+itcrm & Tipo de cambio real multilateral & BCRA Excel & 01/1997 & 09/2026 & controles \\
+fed\_funds\_rate & Tasa de fondos federales, \% & FRED & 01/1996 & 08/2026 & controles \\
+vix & VIX & FRED & 01/1996 & 08/2026 & confusor \\
+ipmp\_general & Índice de precios de materias primas (términos de intercambio) & BCRA Excel & 12/2001 & 07/2026 & controles \\
+dolar\_informal & Dólar informal, \$ por US\$ & Ámbito & 01/2002 & 08/2026 & brecha cambiaria \\
+tipo\_cambio\_mayorista\_referencia & Tipo de cambio mayorista (Com. A 3500) & BCRA API & 03/2002 & 07/2026 & brecha cambiaria \\
+poblacion\_interpolada & Población, interpolada & INDEC & 01/2004 & 09/2026 & per cápita \\
+regimen & Régimen cambiario (categórica) & construida & 01/1996 & 09/2026 & sub-muestras \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize 'construida': calculada en armonizar\_datos.py a partir de las series de origen. La FBKF termina en 2024 porque INDEC dejó de publicar la serie trimestral clásica; el REM tiene un hueco entre septiembre de 2012 y mayo de 2016 (ver 1.4).
+\end{table}

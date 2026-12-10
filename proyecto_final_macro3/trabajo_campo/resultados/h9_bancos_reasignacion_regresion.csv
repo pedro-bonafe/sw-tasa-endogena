@@ -1,0 +1,5 @@
+Modelo,Regresor,Coef.,ee (HC1),p,R²,n
+Δ crédito ~ Δ depósitos,Δ depósitos (pp),"0,49***","0,078","< 0,001","0,45",61
+Δ crédito ~ Δ depósitos + exposición,Δ depósitos (pp),"0,49***","0,093","< 0,001","0,45",61
+Δ crédito ~ Δ depósitos + exposición,exposición (1 desvío),"−0,15","2,312","0,950","0,45",61
+Δ crédito ~ Δ depósitos (sin ponderar),Δ depósitos (pp),"0,18","0,249","0,462","0,01",61

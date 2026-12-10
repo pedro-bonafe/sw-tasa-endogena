@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tabla 3.1. BADLAR sobre deuda remunerada del día anterior: escala y autocorrelación}
+\label{tab:t3_1_espuria}
+\begin{tabular}{lrrrrrr}
+\toprule
+Especificación & Coef. de la deuda & p (MCO) & R² & Durbin-Watson & N° de condición & n \\
+\midrule
+(1) sin transformar & 9,24e+10 & $<$ 0,001 & 0,604 & 0,008 & 1,4e+13 & 5.511 \\
+(2) estandarizada & 12,1609 & $<$ 0,001 & 0,604 & \textbf{0,008} & 1,32 & 5.511 \\
+(3) + rezago de la BADLAR & 0,0588 & $<$ 0,001 & 0,998 & \textbf{2,172} & 2,9 & 5.511 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Panel diario, días hábiles, sin convertibilidad. Controles: tasa de la Fed, precios de materias primas y EMBI. N° de condición de la matriz de regresores (con constante).
+\end{table}

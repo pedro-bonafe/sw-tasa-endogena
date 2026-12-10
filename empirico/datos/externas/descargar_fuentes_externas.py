@@ -23,7 +23,7 @@ por año calendario (mismo criterio defensivo que descargar_series_bcra.py en ..
 FRED: para activar Fed funds rate y VIX hay que:
     1. Registrarse gratis en https://fred.stlouisfed.org/docs/api/api_key.html
     2. Definir la variable de entorno FRED_API_KEY con esa key antes de correr el script
-       (Windows PowerShell:  $env:FRED_API_KEY = "a223f3b66275af1d1f1ca27eeabc287c")
+       (Windows PowerShell:  $env:FRED_API_KEY = "tu_key_de_fred")
 Si la variable no está definida, el script sigue igual con el resto de las fuentes y
 avisa por consola que Fed/VIX quedaron sin descargar.
 

@@ -143,13 +143,14 @@ def tabla_h1():
         r"Stock en diferencias, diaria & BADLAR & Agrupada & $-$0,023$^{*}$ \\",
         r" & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}29$ / $0{,}24$) \\ \addlinespace",
         r"Stock en nivel, mensual & BADLAR & Agrupada & 1,20$^{***}$ \\",
-        r" & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}31$ / $0{,}12$) \\ \addlinespace",
+        r" & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}31$ / $0{,}13$) \\ \addlinespace",
         r"Sin el EMBI como control & BADLAR & 2019--2026 & 0,19$^{**}$ \\",
-        r"\quad + brecha cambiaria (CCL) rezagada & BADLAR & 2019--2026 & n.s. ($p=0{,}40$) \\ \addlinespace",
+        r"\quad + brecha cambiaria (CCL) rezagada & BADLAR & 2019--2026 & n.s. ($p=0{,}19$) \\ \addlinespace",
         r"Con brecha del dólar informal & EMBI & 2019--2026 & positivo, $p=0{,}026$--$0{,}039$ (NW) \\",
         r"Proyección local, stock en nivel & EMBI & 2019--2026 & crece de 8 ($h=1$) a 154 ($h=20$) \\",
         r"Proyección local, stock en diferencias & EMBI & 2019--2026 & n.s. en $h=1,\dots,20$ \\ \addlinespace",
-        r"Todas las especificaciones & Pases 1 día & todas & n.s. ($p\geq0{,}054$) \\",
+        r"Con brecha del dólar informal & Pases 1 día & Agrupada & 0,059$^{**}$ (NW) \\",
+        r" & & 2002--2019 / 2019--2024 & n.s. ($p=0{,}68$ / $0{,}37$, NW) \\",
     ]
     guardar("tabA_h1.tex", r"""\begin{table}[htbp]
 \centering\small
@@ -164,7 +165,7 @@ Especificación & Dependiente & Muestra & Coeficiente del stock \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \emph{Notas:} Coeficientes estandarizados de la ecuación~\eqref{eq:lp_phi} en $h=1$ salvo indicación; panel diario salvo la fila mensual. Controles: un rezago de la dependiente, tasa de fondos federales, términos de intercambio y, según la fila, EMBI y brecha cambiaria. En 2019--2026 la correlación entre el stock de deuda y la brecha cambiaria es 0,79. n.s.: no significativo al 10\%. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\item \emph{Notas:} Coeficientes estandarizados de la ecuación~\eqref{eq:lp_phi} en $h=1$ salvo indicación; panel diario salvo la fila mensual. Controles: un rezago de la dependiente, tasa de fondos federales, términos de intercambio y, según la fila, EMBI y brecha cambiaria. En 2019--2026 la correlación entre el stock de deuda y la brecha cambiaria (CCL) es 0,80; la serie del CCL no tiene datos en 2025, por lo que esa fila usa 1.108 días hábiles. La tasa de pases pasivos termina en julio de 2024; su efecto agrupado refleja la diferencia de nivel entre regímenes. n.s.: no significativo al 10\%. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

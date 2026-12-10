@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tabla 5.1 (Tabla A3 del paper). Series de tiempo interrumpidas}
+\label{tab:t5_1_its}
+\begin{tabular}{lrrrr}
+\toprule
+Regresor & (1) & (2) & (3) & (4) \\
+\midrule
+Nivel, dic-23 & $-$14,2$^{**}$ & $-$25,0$^{**}$ & $-$17,8 & $-$13,7$^{**}$ \\
+  ee (nivel, dic-23) & (7,1) & (11,9) & (13,0) & (7,0) \\
+Pendiente, dic-23 & $-$0,6 & 2,6 & 1,6 & 3,2$^{**}$ \\
+  ee (pendiente, dic-23) & (2,2) & (3,3) & (3,4) & (1,5) \\
+Nivel, jul-24 & \textbf{39,8$^{***}$} & \textbf{35,8$^{***}$} & \textbf{30,4$^{**}$} & \textbf{5,8} \\
+  ee (nivel, jul-24) & (13,6) & (13,3) & (15,4) & (10,8) \\
+Pendiente, jul-24 & 4,4$^{**}$ & 1,4 & 1,8 & $-$2,4$^{*}$ \\
+  ee (pendiente, jul-24) & (2,0) & (3,0) & (3,1) & (1,4) \\
+\midrule
+Inflación mensual &  & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+Log del EMAE &  &  & $\checkmark$ & $\checkmark$ \\
+Rezago de la dependiente &  &  &  & $\checkmark$ \\
+Durbin-Watson & 1,28 & 1,25 & 1,27 & 2,67 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Dependiente: 100 $\times$ log del crédito privado real per cápita, enero de 2022 a mayo de 2026 (n = 53). Saltos en puntos log; pendientes en puntos por mes; todas las columnas con tendencia lineal. Errores de Newey-West (6 rezagos) entre paréntesis.
+\end{table}

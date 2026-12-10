@@ -31,7 +31,7 @@ descargar nada. El orden importa: las tablas del paper (paso 4) leen los CSV que
 | `teorico/` | Manuscritos LaTeX, `referencias.bib`, material de referencia |
 | `empirico/datos/` | Pipeline de datos: descarga (BCRA, fuentes externas) → paneles armonizados → validación |
 | `empirico/H1` … `empirico/H9` | Un notebook (o más) por hipótesis, más `hallazgos.md` (bitácora) y `resultados/` (tablas CSV) |
-| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/` |
+| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/`, `trabajo_campo/` (notebook y HTML de revisión) |
 | `scripts empiricos/` | Reservada: acá van las versiones normalizadas de los scripts cuando termine el análisis empírico |
 
 ## Requisitos
@@ -92,7 +92,7 @@ Tiempos aproximados: H1 30 s, cada H2 15–30 s, H9 agregado 15 s, H9 por banco 
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
 | `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8, robustez con la FBKF deflactada por INDEC (§9) | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
 | `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
-| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva; reasignación entre bancos (cocientes de fondeo, terciles de exposición, crédito sobre depósitos) | `H9/resultados/h9_bancos_*.csv` (incl. `h9_bancos_reasignacion_*.csv`), `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` |
+| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva; reasignación entre bancos (cocientes de fondeo, terciles de exposición, crédito sobre depósitos) | `H9/resultados/h9_bancos_*.csv` (incl. `h9_bancos_reasignacion_*.csv` y las series mensuales por tercil que usa la presentación), `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 
@@ -118,6 +118,7 @@ El texto y las tablas del documento están en `empirico/documento/contenido.py`.
 | Figura (`proyecto_final_macro3/figuras/`) | La genera |
 |---|---|
 | `fig1_motivacion.{pdf,png}` | `python proyecto_final_macro3/codigo/fig1_motivacion.py` |
+| `fig2_did_bancos.{pdf,png}` (alternativa gráfica a la Tabla 2) | `python proyecto_final_macro3/codigo/fig2_did_bancos.py` (lee `empirico/H9/resultados/h9_bancos_did_tramos.csv`) |
 | `tablas/*.tex` (tablas del paper) | `python proyecto_final_macro3/codigo/tablas_paper.py` (lee los CSV de `empirico/H*/resultados/`) |
 | `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
 | `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
@@ -128,6 +129,36 @@ Compilación del paper, desde `proyecto_final_macro3/`:
 ```
 pdflatex paper && bibtex paper && pdflatex paper && pdflatex paper
 ```
+
+Versión con la Figura 2 en el cuerpo en lugar de la Tabla 2 (la tabla pasa al apéndice), en `paper_did_figura.pdf`:
+
+```
+J=paper_did_figura; A='\def\didfigura{}\input{paper}'
+pdflatex -jobname=$J "$A" && bibtex $J && pdflatex -jobname=$J "$A" && pdflatex -jobname=$J "$A"
+```
+
+### Trabajo de campo del paper
+
+`proyecto_final_macro3/trabajo_campo/` rehace todo el paper desde los paneles en un solo notebook, para
+revisarlo paso a paso: datos y fuentes, Figura 1, modelo, eslabón 1 (H1), eslabón 2 (H2), desarme agregado y
+por banco (H9), con el código de cada bloque, cómo leer cada tabla y gráfico, y el análisis de sus resultados.
+Cierra con una conciliación cifra por cifra contra el paper y una comparación celda a celda contra los CSV de
+`empirico/H*/resultados/`. Se regenera (desde cualquier carpeta) con
+
+```
+python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py   # arma y ejecuta el notebook (~2 min)
+python proyecto_final_macro3/trabajo_campo/codigo/armar_html.py           # HTML autocontenido
+```
+
+| Salida (`proyecto_final_macro3/trabajo_campo/`) | Contenido |
+|---|---|
+| `trabajo_campo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_07_cierre.py` y los textos de análisis de `codigo/analisis.py` |
+| `trabajo_campo_macro3.html` | Pestañas: notebook completo (tablas en LaTeX con MathJax), acceso a los datos (paneles descargables, fuentes, diccionario), conciliación con el paper, paper y replicación |
+| `figuras/*.png`, `tablas/*.tex`, `resultados/*.csv` | Cada figura, tabla (booktabs) y resultado del notebook |
+
+Si se reconstruyen los paneles o se edita el paper, revisar los textos de `analisis.py` (citan números) y la
+pestaña de conciliación. El HTML pesa ~3,6 MB: para verlo en el navegador del escritorio, abrirlo directamente
+o servir la carpeta con `python -m http.server`.
 
 ## Paso 4 — Manuscrito de tesis
 

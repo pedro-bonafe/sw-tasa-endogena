@@ -103,7 +103,7 @@ MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] }, svg: {
   <p class="eyebrow">Documento de trabajo · validación empírica</p>
   <h1>Deuda remunerada, tasa de interés y crédito en la Argentina</h1>
   <p class="sub">Extensión del modelo de Sargent y Wallace (1981) con tasa endógena: qué dicen los datos sobre
-  las hipótesis H1, H2 y H9. Pedro Nicolás Bonafé · capítulo empírico de la tesis · versión del 01-12-2026.</p>
+  las hipótesis H1, H2 y H9. Pedro Nicolás Bonafé · capítulo empírico de la tesis · versión del 10-12-2026.</p>
 </header>
 <div class="tabs" role="tablist" aria-label="Secciones del documento">
 <button role="tab" data-tab="documento" aria-selected="false">Documento de trabajo</button>
@@ -264,13 +264,14 @@ identificar $\phi$, y no alcanza.</p>
 \text{} &amp; \text{} &amp; \text{A} &amp; \text{–} &amp; -0{,}008 &amp; \text{0,29} \\
 \text{} &amp; \text{} &amp; \text{B} &amp; \text{–} &amp; -0{,}045 &amp; \text{0,24} \\ \hline
 \text{Stock en nivel, mensual} &amp; \text{BADLAR} &amp; \text{agrupada} &amp; \text{–} &amp; 1{,}20^{***} &amp; \text{&lt;0,001} \\
-\text{} &amp; \text{} &amp; \text{A / B} &amp; \text{–} &amp; \text{–} &amp; \text{0,31 / 0,12} \\ \hline
+\text{} &amp; \text{} &amp; \text{A / B} &amp; \text{–} &amp; \text{–} &amp; \text{0,31 / 0,13} \\ \hline
 \text{Sin EMBI como control} &amp; \text{BADLAR} &amp; \text{B} &amp; \text{–} &amp; 0{,}19^{**} &amp; \text{0,021} \\
-\text{  + brecha CCL rezagada} &amp; \text{BADLAR} &amp; \text{B} &amp; \text{1.428} &amp; \text{cambia de signo} &amp; \text{0,40} \\
+\text{  + brecha CCL rezagada} &amp; \text{BADLAR} &amp; \text{B} &amp; \text{1.108} &amp; \text{–} &amp; \text{0,19} \\
 \text{Con brecha informal (cobertura 2002+)} &amp; \text{EMBI} &amp; \text{B} &amp; \text{1.606} &amp; + &amp; \text{0,026–0,039 (NW)} \\ \hline
 \text{Proyección local, shock en nivel} &amp; \text{EMBI} &amp; \text{B} &amp; \text{–} &amp; \text{8,25 (h=1) a 154 (h=20)} &amp; \text{&lt;0,01 en todo h} \\
 \text{Proyección local, shock en Δ} &amp; \text{EMBI} &amp; \text{B} &amp; \text{–} &amp; \text{sin patrón} &amp; \text{0,05–0,57} \\ \hline
-\text{Cualquier especificación} &amp; \text{pases 1 día} &amp; \text{A y B} &amp; \text{–} &amp; \text{–} &amp; \text{≥0,054} \\ \hline \end{array}$$</div><div class="tabla-nota"><p>Panel diario salvo indicación. Controles: un rezago de la dependiente, tasa de la Fed, términos de intercambio y (según la fila) EMBI y brecha cambiaria. A = Post-default + Cepo I + Flotación; B = Cepo II + Bandas. Fuente: <code>H1/analisis_datos_completo.ipynb</code>, §3–§8 (números de <code>H1/hallazgos.md</code>). $^{***}$ p&lt;0,01; $^{**}$ p&lt;0,05; $^{*}$ p&lt;0,1.</p>
+\text{Con brecha informal} &amp; \text{pases 1 día} &amp; \text{agrupada} &amp; \text{–} &amp; 0{,}059^{**} &amp; \text{0,022 (NW)} \\
+\text{} &amp; \text{} &amp; \text{A / B (hasta 2024)} &amp; \text{–} &amp; \text{–} &amp; \text{0,68 / 0,37 (NW)} \\ \hline \end{array}$$</div><div class="tabla-nota"><p>Panel diario salvo indicación. Controles: un rezago de la dependiente, tasa de la Fed, términos de intercambio y (según la fila) EMBI y brecha cambiaria. A = Post-default + Cepo I + Flotación; B = Cepo II + Bandas. La serie del CCL no tiene datos en 2025 (de ahí n = 1.108). Fuente: <code>H1/analisis_datos_completo.ipynb</code>, §3–§8 (números de <code>H1/hallazgos.md</code>). $^{***}$ p&lt;0,01; $^{**}$ p&lt;0,05; $^{*}$ p&lt;0,1.</p>
 </div><div class="lectura"><p><span class="lbl">Cómo leer</span> Cada fila es una especificación probada en H1, con la dependiente, la muestra y el coeficiente
 estandarizado del stock de deuda remunerada (cuánto sube la tasa por un desvío más de deuda). Las líneas horizontales
 separan grupos de pruebas, en el orden en que se hicieron.</p>
@@ -282,7 +283,7 @@ riesgo país como dependiente y finalmente no sobrevive a la proyección local e
 desaparece dentro de cada régimen: era la diferencia de nivel entre regímenes. Con el shock en diferencias no hay
 nada, ni siquiera el signo. En Cepo II + Bandas la deuda parecía mover la BADLAR una vez que se sacaba el EMBI de
 los controles, pero ese efecto desaparece al controlar por la brecha cambiaria: cuando sube la presión cambiaria,
-el BCRA acumula pasivos remunerados <strong>y</strong> convalida tasas más altas a la vez (correlación 0,79 entre deuda y
+el BCRA acumula pasivos remunerados <strong>y</strong> convalida tasas más altas a la vez (correlación 0,80 entre deuda y
 brecha). El candidato más firme, el riesgo país en Cepo II + Bandas, sobrevive a Newey-West y a RLM en $h=1$, pero
 con el shock en diferencias ningún horizonte es significativo: es persistencia compartida, no causalidad.</p>
 </div><div class="teoria"><h4>Qué implica para el modelo</h4><p>En el modelo $r_t$ es una tasa de mercado que se mueve con la deuda. En la Argentina la BADLAR y la tasa de pases

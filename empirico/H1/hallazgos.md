@@ -128,6 +128,23 @@ El `Durbin-Watson` de §6/§6.1 (1.68-1.75) ya señalaba autocorrelación residu
 2. Un modelo de umbral propiamente dicho (Hansen threshold regression) sobre la muestra completa, con el nivel de deuda como variable de umbral — la única vía que queda abierta para decir algo más firme sobre H1/H6 sin necesitar más datos.
 3. H2 sigue pendiente de la misma disciplina metodológica completa (sub-muestra + confusor + HAC) aplicada acá.
 
+## 2026-12-10 — Conciliación con el panel versionado: tres números de esta bitácora ya no se reproducen
+
+El trabajo de campo del paper de Macro III (`proyecto_final_macro3/trabajo_campo/`, sección 7) recalculó desde el
+panel versionado todas las cifras de H1 que cita el paper. Tres no se reproducen con los valores de arriba:
+
+- **Brecha CCL en `cepo_ii+bandas`** (2026-09-26): p=0.40 con n=1428. Con el `panel_diario.csv` versionado,
+  `dolar_ccl` no tiene datos en 2025, así que la regresión usa n=1108 y da coef −0.16, **p=0.19**; la correlación
+  deuda–brecha es 0.795. La conclusión (deja de ser significativo y cambia de signo) se mantiene.
+- **Mensual, `cepo_ii+bandas`**: p=0.133 (la Tabla A del paper decía 0.12).
+- **`tasa_pases_pasivos_1d`**: el "pooled p=0.054" es de la especificación con brecha CCL. Con la brecha del dólar
+  informal (que cubre toda la muestra) la agrupada es significativa (coef 0.059, p MCO=0.002, p NW L=7 = 0.022) y
+  las sub-muestras no (p NW 0.68 y 0.37): el patrón espurio "entre regímenes" de la BADLAR.
+
+El paper (§1, §5.1 y Tabla A de H1, vía `proyecto_final_macro3/codigo/tablas_paper.py`) se corrigió a estos
+valores el 2026-12-10. Los números de las entradas anteriores quedan como registro histórico; para citar, usar
+estos o `proyecto_final_macro3/trabajo_campo/resultados/conciliacion_paper.csv`.
+
 ## Gaps conocidos
 
 **Gap conocido, no resuelto (afecta la versión "ideal" del proxy):** el proxy "ideal" del plan (LELIQs+Pases / activos del sistema bancario vs. crédito privado/PIB) requiere PIB, que está congelado desde 2024-Q4 (ver memoria del proyecto y `../plan_trabajo_restante.md` §1). Mientras tanto se usa la versión simplificada sin PIB.

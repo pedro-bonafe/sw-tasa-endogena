@@ -58,3 +58,24 @@ Differences from `teorico/` that matter when editing:
   (the `.tex` includes the PDF). Re-run it from any directory after the panel is rebuilt:
   `python codigo/fig1_motivacion.py [panel_csv] [out_dir]`. Exchange-regime shading dates
   are hard-coded in the script and should match the `regimen` column of the panels.
+- The bank-level DiD result has two body versions: Table 2 (default, `paper.pdf`) or Figure 2
+  (`codigo/fig2_did_bancos.py` → `figuras/fig2_did_bancos.{pdf,png}`; Table 2 then moves to the
+  appendix). Compile the figure version with `-jobname=paper_did_figura` and
+  `"\def\didfigura{}\input{paper}"`; refer to the result in the text with `\didref`, never a
+  hard-coded "Tabla/Figura". Both versions must keep the body within 10 pages.
+- `ProyectoFinal_MacroIII_deuda_BCRA_credito.pptx` (8 slides) is edited in PowerPoint/python-pptx;
+  slide 7 (reassignment) charts come from `empirico/H9/resultados/h9_bancos_reasignacion_terciles_mensual.csv`.
+- `trabajo_campo/` is a review notebook + self-contained HTML that re-estimates the whole paper
+  from the panels (not from the `empirico/` CSVs). The `.ipynb` is generated, never edited by hand:
+  edit the parts `trabajo_campo/codigo/nb_0*.py` (cells via `md()`/`code()`) and the analysis
+  texts in `codigo/analisis.py` (they quote numbers; re-check them after any panel rebuild), then
+  run `construir_notebook.py` (executes, ~2 min) and `armar_html.py`. Section 7 conciliates every
+  figure the paper quotes (`resultados/conciliacion_paper.csv`; add new ones with `anotar(...)`).
+  On 2026-12-10 that conciliation found figures that did not reproduce, and the paper was
+  corrected to the panel values: §1 "un tercio" → "menos de la mitad (44\%)" of the 2018 credit
+  peak; Tabla A (H1) monthly 2019–2026 p 0,12 → 0,13; §5.1 + Tabla A CCL-gap p 0,40 → 0,19 and
+  correlation 0,79 → 0,80 (the versioned daily panel has no `dolar_ccl` in 2025: n = 1.108, not the
+  1.428 of `empirico/H1/hallazgos.md`); Tabla A pases row "todas n.s. (p≥0,054)" → pooled 0,059**
+  (NW p 0,022, with informal-dollar gap) and n.s. within regimes. Conclusions unchanged. Those
+  numbers live in `codigo/tablas_paper.py` (H1 table is transcribed) — never revert them to the
+  hallazgos.md values; the paper must match what the versioned panels give.

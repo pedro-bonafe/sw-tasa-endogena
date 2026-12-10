@@ -37,3 +37,7 @@ empirico/datos/bcra/entidades_crudos/
 
 # --- Documento de trabajo: copias ejecutadas de los notebooks (se regeneran) ---
 empirico/documento/_ejecutados/
+
+# --- Correspondencia con el profesor (privada; no se publica) ---
+proyecto_final_macro3/mail profe.txt
+proyecto_final_macro3/Consulta con el profesor*.pdf

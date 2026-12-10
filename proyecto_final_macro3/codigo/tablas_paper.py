@@ -144,6 +144,9 @@ def tabla_h1():
         r" & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}29$ / $0{,}24$) \\ \addlinespace",
         r"Stock en nivel, mensual & BADLAR & Agrupada & 1,20$^{***}$ \\",
         r" & & 2002--2019 / 2019--2026 & n.s. ($p=0{,}31$ / $0{,}13$) \\ \addlinespace",
+        r"Stock en diferencias, mensual & BADLAR + inflación & 2019--2026 & 1,14$^{**}$ (NW) \\",
+        r" & Tasa real \emph{ex ante} & 2019--2026 & n.s. ($p=0{,}52$, NW) \\",
+        r"Stock en nivel, mensual & Tasa real \emph{ex ante} & 2002--2019 / 2019--2026 & 0,22$^{**}$ / $-$2,37$^{*}$ (NW) \\ \addlinespace",
         r"Sin el EMBI como control & BADLAR & 2019--2026 & 0,19$^{**}$ \\",
         r"\quad + brecha cambiaria (CCL) rezagada & BADLAR & 2019--2026 & n.s. ($p=0{,}19$) \\ \addlinespace",
         r"Con brecha del dólar informal & EMBI & 2019--2026 & positivo, $p=0{,}026$--$0{,}039$ (NW) \\",
@@ -165,7 +168,7 @@ Especificación & Dependiente & Muestra & Coeficiente del stock \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \emph{Notas:} Coeficientes estandarizados de la ecuación~\eqref{eq:lp_phi} en $h=1$ salvo indicación; panel diario salvo la fila mensual. Controles: un rezago de la dependiente, tasa de fondos federales, términos de intercambio y, según la fila, EMBI y brecha cambiaria. En 2019--2026 la correlación entre el stock de deuda y la brecha cambiaria (CCL) es 0,80; la serie del CCL no tiene datos en 2025, por lo que esa fila usa 1.108 días hábiles. La tasa de pases pasivos termina en julio de 2024; su efecto agrupado refleja la diferencia de nivel entre regímenes. n.s.: no significativo al 10\%. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\item \emph{Notas:} Coeficientes estandarizados de la ecuación~\eqref{eq:lp_phi} en $h=1$ salvo indicación; panel diario salvo las filas mensuales. ``+ inflación'' agrega como controles la inflación mensual y la esperada (REM) rezagadas; la tasa real \emph{ex ante} es la del eslabón~2. Controles: un rezago de la dependiente, tasa de fondos federales, términos de intercambio y, según la fila, EMBI y brecha cambiaria. En 2019--2026 la correlación entre el stock de deuda y la brecha cambiaria (CCL) es 0,80; la serie del CCL no tiene datos en 2025, por lo que esa fila usa 1.108 días hábiles. La tasa de pases pasivos termina en julio de 2024; su efecto agrupado refleja la diferencia de nivel entre regímenes. n.s.: no significativo al 10\%. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

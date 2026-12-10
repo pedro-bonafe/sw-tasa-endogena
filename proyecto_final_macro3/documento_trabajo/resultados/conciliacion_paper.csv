@@ -20,6 +20,9 @@ H1,"Pases 1 día, 2019–2026: p Newey-West (L=7)",0.36832799365533053,0.37,"Tab
 H1,"Proyección local EMBI, nivel: coeficiente en h=1",8.25450038997619,8.0,Tabla A (H1): crece de 8 (h=1),≈
 H1,"Proyección local EMBI, nivel: coeficiente en h=20",154.4062504767962,154.0,Tabla A (H1): a 154 (h=20),≈
 H1,"Proyección local EMBI, diferencias: horizontes con p<0,05",0.0,0.0,"Tabla A (H1): n.s. en h=1,...,20",coincide
+H1,"Mensual, Δ deuda, BADLAR nominal + inflación, 2019–2026: p NW",0.012405313307671703,0.012,§5.1 y Tabla A (H1),coincide
+H1,"Mensual, Δ deuda, tasa real ex ante, 2019–2026: p NW",0.516795265071072,0.52,§5.1 y Tabla A (H1),coincide
+H1,"Mensual, deuda en nivel, tasa real ex ante, 2019–2026: coeficiente",-2.3735133321141935,-2.37,Tabla A (H1),coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, Agrupada (% media)",-4.638072089425483,-4.6,Tabla 1 / §5.2,coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, 2006–2019 (% media)",-6.018611074291193,-6.0,Tabla 1 / §5.2,coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, 2019–2024 (% media)",-6.466911334231272,-6.5,Tabla 1 / §5.2,coincide

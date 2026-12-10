@@ -345,7 +345,132 @@ descartar que no haya efecto.
 analisis("H1_HORIZONTE")
 
 md(r"""
-## 3.7 Tabla A2 del paper, reconstruida
+## 3.7 ¿Tasa nominal o tasa real?
+
+Todas las regresiones anteriores usan tasas **nominales** (BADLAR, pases) contra una deuda **real** per cápita, y
+ninguna controla por inflación. El $r_t$ del modelo es una tasa real: en Sargent y Wallace los bonos compiten con el
+capital, que rinde en bienes. Es el mismo tipo de desajuste que tenía la primera versión del eslabón 2 (la FBKF
+deflactada por el IPC). Con una inflación de dos dígitos, la BADLAR nominal es sobre todo inflación esperada, y la
+inflación esperada puede estar correlacionada con el stock de deuda: una variable omitida.
+
+Se repite la especificación en el **panel mensual**, donde existen la inflación y el REM, de tres formas: (a) la
+BADLAR nominal, como antes; (b) la BADLAR nominal controlando por la inflación mensual y la esperada a 12 meses
+(rezagadas); (c) la **tasa real *ex ante*** (BADLAR TEA deflactada por el REM, la misma del eslabón 2). Con el shock en
+nivel y en diferencias. Al final, dos chequeos sobre el único efecto que aparece: medir la deuda sin deflactor (sobre
+la base monetaria) y cortar la muestra antes del desarme.
+""")
+
+code(r"""
+pm["brecha_blue"] = pm["dolar_informal"] / pm["tipo_cambio_mayorista_referencia"] - 1
+pm["ell_base"] = pm["ell_t_bcra"] / pm["base_monetaria"]      # cociente nominal/nominal: no usa deflactor
+mr = pm[pm["regimen"] != "convertibilidad"]
+MUES_M = {"Agrupada": mr["regimen"].notna(),
+          "2002–2019": mr["regimen"].isin(["post_default", "cepo_i", "flotacion"]),
+          "2019–2026": mr["regimen"].isin(["cepo_ii", "bandas"])}
+
+def h1_mensual(y, shock, infl, mask, dif):
+    # y_t sobre el shock en t-1, un rezago de y y controles; regresores estandarizados; Newey-West 6 rezagos.
+    d = pd.DataFrame({"y": mr[y], "s": (mr[shock].diff() if dif else mr[shock]).shift(1), "y_lag1": mr[y].shift(1),
+                      "fed": mr["fed_funds_rate"], "ipmp": mr["ipmp_general"], "brecha": mr["brecha_blue"].shift(1)})
+    if infl:
+        d["pi"] = mr["inflacion_mensual"].shift(1)
+        d["pi_e"] = mr["rem_ipc_mediana_12m"].shift(1)
+    d = d[mask].dropna()
+    X = d.drop(columns="y"); X = (X - X.mean()) / X.std()
+    return sm.OLS(d["y"], sm.add_constant(X)).fit(cov_type="HAC", cov_kwds={"maxlags": 6})
+
+DEP_R = [("BADLAR nominal", "badlar_bancos_privados_tna", False),
+         ("BADLAR nominal + inflación", "badlar_bancos_privados_tna", True),
+         ("Tasa real ex ante", "r_real_exante", False)]
+filas, REAL = [], {}
+for dnom, y, infl in DEP_R:
+    for snom, dif in [("nivel", False), ("diferencias", True)]:
+        fila = {"Dependiente": dnom, "Shock": snom}
+        for mnom, mask in MUES_M.items():
+            m = h1_mensual(y, "ell_t_percapita", infl, mask, dif)
+            fila[mnom] = f"{cel(m.params['s'], m.pvalues['s'], 2)} ({pv(m.pvalues['s'])})"
+            REAL[(dnom, snom, mnom)] = (m.params["s"], m.pvalues["s"], int(m.nobs))
+        filas.append(fila)
+t37 = sin_repetir(pd.DataFrame(filas).set_index("Dependiente"))
+tabla_latex(t37, "Tabla 3.6. La deuda y la tasa en el panel mensual: nominal contra real", "t3_6_tasa_real",
+            alinear="lrrr", lineas_antes=("BADLAR nominal + inflación", "Tasa real ex ante"),
+            negrita=pd.DataFrame({c: [c == "2019–2026" and s == "diferencias" for s in t37["Shock"]] for c in t37.columns},
+                                 index=t37.index),
+            nota="Panel mensual sin convertibilidad. Shock: deuda remunerada real per cápita en t−1 (nivel o primera "
+                 "diferencia). Controles: un rezago de la dependiente, tasa de la Fed, materias primas y brecha del dólar "
+                 "informal rezagada; '+ inflación' agrega la inflación mensual y la esperada (REM) rezagadas. Coeficiente "
+                 "en puntos porcentuales por un desvío estándar; estrellas y p (entre paréntesis) de Newey-West con 6 rezagos. "
+                 "La tasa real ex ante no existe entre sep-2012 y may-2016 (sin REM).")
+
+# Chequeos sobre el shock en diferencias en 2019–2026
+B_ = MUES_M["2019–2026"]
+VENT = {"2019–2026": B_, "2019–nov 2023 (antes del desarme)": B_ & (mr.index <= "2023-11-30")}
+filas = []
+for snom, sh in [("Deuda real per cápita", "ell_t_percapita"), ("Deuda / base monetaria (sin deflactor)", "ell_base")]:
+    for vnom, mask in VENT.items():
+        a = h1_mensual("badlar_bancos_privados_tna", sh, True, mask, True)
+        b = h1_mensual("r_real_exante", sh, False, mask, True)
+        filas.append({"Shock en diferencias": snom, "Muestra": vnom,
+                      "BADLAR nominal + inflación": f"{cel(a.params['s'], a.pvalues['s'], 2)} ({pv(a.pvalues['s'])})",
+                      "Tasa real ex ante": f"{cel(b.params['s'], b.pvalues['s'], 2)} ({pv(b.pvalues['s'])})",
+                      "_pa": a.pvalues["s"], "_pb": b.pvalues["s"]})
+# Descomposición del cociente: Δlog deuda nominal y Δlog base monetaria, juntas en la misma regresión
+mr = mr.assign(dlog_ell=np.log(mr["ell_t_bcra"].clip(lower=1)).diff(), dlog_base=np.log(mr["base_monetaria"]).diff())
+
+def h1_dos(y, infl, mask):
+    d = pd.DataFrame({"y": mr[y], "dlog_ell": mr["dlog_ell"].shift(1), "dlog_base": mr["dlog_base"].shift(1),
+                      "y_lag1": mr[y].shift(1), "fed": mr["fed_funds_rate"], "ipmp": mr["ipmp_general"],
+                      "brecha": mr["brecha_blue"].shift(1)})
+    if infl:
+        d["pi"] = mr["inflacion_mensual"].shift(1)
+        d["pi_e"] = mr["rem_ipc_mediana_12m"].shift(1)
+    d = d[mask].dropna()
+    X = d.drop(columns="y"); X = (X - X.mean()) / X.std()
+    return sm.OLS(d["y"], sm.add_constant(X)).fit(cov_type="HAC", cov_kwds={"maxlags": 6})
+
+DESC = {}
+for vnom, mask in VENT.items():
+    a = h1_dos("badlar_bancos_privados_tna", True, mask)
+    b = h1_dos("r_real_exante", False, mask)
+    for v, nom in [("dlog_ell", "Δlog deuda nominal (junto con la base)"), ("dlog_base", "Δlog base monetaria (junto con la deuda)")]:
+        filas.append({"Shock en diferencias": nom, "Muestra": vnom,
+                      "BADLAR nominal + inflación": f"{cel(a.params[v], a.pvalues[v], 2)} ({pv(a.pvalues[v])})",
+                      "Tasa real ex ante": f"{cel(b.params[v], b.pvalues[v], 2)} ({pv(b.pvalues[v])})",
+                      "_pa": a.pvalues[v], "_pb": b.pvalues[v]})
+        DESC[(v, vnom)] = (b.params[v], b.pvalues[v])
+t37b_full = pd.DataFrame(filas).sort_values("Shock en diferencias", key=lambda s: s.map(
+    {k: i for i, k in enumerate(dict.fromkeys(r["Shock en diferencias"] for r in filas))}), kind="stable")
+t37b = sin_repetir(t37b_full.drop(columns=["_pa", "_pb"]).set_index("Shock en diferencias"))
+tabla_latex(t37b, "Tabla 3.7. El efecto en diferencias del segundo cepo: sin deflactor, antes del desarme y descompuesto",
+            "t3_7_tasa_real_chequeos", alinear="lrr",
+            lineas_antes=("Deuda / base monetaria (sin deflactor)", "Δlog deuda nominal (junto con la base)",
+                          "Δlog base monetaria (junto con la deuda)"),
+            nota="Misma especificación que la Tabla 3.6, shock en primeras diferencias. Coeficiente (p Newey-West). "
+                 "Las dos últimas filas salen de una misma regresión con las variaciones logarítmicas de la deuda nominal "
+                 "y de la base monetaria como shocks simultáneos.")
+
+pd.DataFrame([{"dependiente": k[0], "shock": k[1], "muestra": k[2], "coef": v[0], "p_nw": v[1], "n": v[2]}
+              for k, v in REAL.items()]).to_csv(RES / "h1_tasa_nominal_real.csv", index=False)
+cor = mr.loc[MUES_M["2019–2026"], ["badlar_bancos_privados_tna", "rem_ipc_mediana_12m", "ell_t_percapita"]].corr()
+print(f"2019–2026: corr(BADLAR, REM) = {ar(cor.iloc[0, 1], 2)}; corr(deuda real, REM) = {ar(cor.iloc[2, 1], 2)}")
+anotar("H1", "Mensual, Δ deuda, BADLAR nominal + inflación, 2019–2026: p NW",
+       REAL[("BADLAR nominal + inflación", "diferencias", "2019–2026")][1], 0.012, "§5.1 y Tabla A (H1)")
+anotar("H1", "Mensual, Δ deuda, tasa real ex ante, 2019–2026: p NW",
+       REAL[("Tasa real ex ante", "diferencias", "2019–2026")][1], 0.52, "§5.1 y Tabla A (H1)")
+anotar("H1", "Mensual, deuda en nivel, tasa real ex ante, 2019–2026: coeficiente",
+       REAL[("Tasa real ex ante", "nivel", "2019–2026")][0], -2.37, "Tabla A (H1)")
+""")
+
+md(r"""
+**Cómo leer las tablas.** En la Tabla 3.6 cada celda es una regresión: el coeficiente de la deuda en $t-1$ (en puntos
+porcentuales de tasa por un desvío estándar) y, entre paréntesis, su p de Newey-West. Los bloques cambian la
+dependiente; dentro de cada bloque, el shock en nivel o en diferencias. En negrita, el caso que cambia entre bloques.
+La Tabla 3.7 somete ese caso a dos chequeos.
+""")
+analisis("H1_TASA_REAL")
+
+md(r"""
+## 3.8 Tabla A2 del paper, reconstruida
 
 En el paper, la tabla del eslabón 1 está **transcripta** de la bitácora de H1 (`empirico/H1/hallazgos.md`), porque el
 notebook original no exporta resultados. Acá se arma **desde los cálculos de esta sección**, con la misma estructura,
@@ -368,7 +493,14 @@ m_m = h1(dm, Y, "shock", CT)
 rows += [fila_tab("Stock en nivel, mensual", "BADLAR", "Agrupada", cel(m_m.params["shock"], m_m.pvalues["shock"], 2)),
          fila_tab("", "", "2002–2019 / 2019–2026", f"n.s. (p = {ar(P_H1[('Stock en nivel, mensual', '2002–2019')], 2)} / "
                                                      f"{ar(P_H1[('Stock en nivel, mensual', '2019–2026')], 2)})")]
-m_s = h1(dl, Y, "shock", CT_SIN, GB); m_c = h1(dl, Y, "shock", [*CT_SIN, "brecha_ccl_lag1"], GB)
+_r = lambda d, s, m: cel(REAL[(d, s, m)][0], REAL[(d, s, m)][1], 2)
+rows += [fila_tab("Stock en diferencias, mensual", "BADLAR + inflación", "2019–2026",
+                  _r("BADLAR nominal + inflación", "diferencias", "2019–2026") + " (NW)"),
+         fila_tab("", "Tasa real ex ante", "2019–2026",
+                  f"n.s. (p = {ar(REAL[('Tasa real ex ante', 'diferencias', '2019–2026')][1], 2)}, NW)"),
+         fila_tab("Stock en nivel, mensual", "Tasa real ex ante", "2002–2019 / 2019–2026",
+                  _r("Tasa real ex ante", "nivel", "2002–2019") + " / " + _r("Tasa real ex ante", "nivel", "2019–2026") + " (NW)")]
+m_s =h1(dl, Y, "shock", CT_SIN, GB); m_c = h1(dl, Y, "shock", [*CT_SIN, "brecha_ccl_lag1"], GB)
 rows += [fila_tab("Sin el EMBI como control", "BADLAR", "2019–2026", cel(m_s.params["shock"], m_s.pvalues["shock"], 2)),
          fila_tab("  + brecha cambiaria (CCL) rezagada", "BADLAR", "2019–2026", f"n.s. (p = {ar(m_c.pvalues['shock'], 2)})")]
 pe = [h1(DH1["EMBI"], "riesgo_pais_embi", "shock", CT_BLUE, DH1["EMBI"]["regimen"].isin(["cepo_ii", "bandas"]), hac=L).pvalues["shock"]

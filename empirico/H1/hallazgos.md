@@ -145,6 +145,32 @@ El paper (§1, §5.1 y Tabla A de H1, vía `proyecto_final_macro3/codigo/tablas_
 valores el 2026-12-10. Los números de las entradas anteriores quedan como registro histórico; para citar, usar
 estos o `proyecto_final_macro3/documento_trabajo/resultados/conciliacion_paper.csv`.
 
+## 2026-12-10 — Tasa nominal vs. tasa real: el desajuste existía, pero corregirlo no rescata a φ
+
+Todas las pruebas anteriores usan tasas **nominales** (BADLAR, pases) contra deuda **real** per cápita, sin controlar
+por inflación. El $r_t$ del modelo es real (es el mismo tipo de error que la FBKF deflactada por IPC en H2). Se repitió
+en el panel mensual (Newey-West, 6 rezagos; controles: rezago de la dependiente, Fed, materias primas, brecha del dólar
+informal rezagada) con tres dependientes: BADLAR nominal, BADLAR nominal + inflación mensual y REM rezagadas, y tasa
+real *ex ante* (BADLAR TEA / REM). Código y tablas en `proyecto_final_macro3/documento_trabajo/` §3.7
+(`resultados/h1_tasa_nominal_real.csv`).
+
+- **La inflación esperada sesgaba a favor de φ>0, no en contra.** En 2019–2026, corr(BADLAR, REM) = 0,95 y
+  corr(deuda real, REM) = 0,59. Al controlarla, el coeficiente en nivel pasa de 0,22 a −0,83; con la tasa real es
+  −2,37 (p = 0,066): signo opuesto a H1.
+- **Hallazgo nuevo en frecuencia mensual:** la *variación* de la deuda en 2019–2026 anticipa una BADLAR nominal más alta
+  (1,14, p = 0,012, aun con controles de inflación), algo que en diario no aparecía. Con la tasa real desaparece
+  (0,32, p = 0,52). Lectura: el BCRA absorbe pesos y sube la tasa nominal a la vez cuando sube la inflación, sin subir
+  el costo real.
+- **No es el deflactor de la deuda:** IPC empalmado, CER y el cociente deuda/base monetaria (sin deflactor) dan lo
+  mismo. Con deuda/base y la tasa real aparece un efecto marginal (p = 0,080; p = 0,045 antes del desarme), pero al
+  separar Δlog deuda nominal y Δlog base en la misma regresión la deuda no aporta (p = 0,80/0,82): el efecto, débil,
+  es de la base (más emisión, tasa real algo más baja).
+- 2002–2019 con tasa real: nivel +0,22 (p = 0,045) y diferencias −0,85 (p = 0,014), signos contradictorios.
+
+**Conclusión:** con la tasa que pide el modelo, la deuda remunerada no eleva el costo real del financiamiento en
+ninguna muestra ni definición del shock. Refuerza la conclusión de H1. Incorporado al paper (§5.1 y tres filas de la
+Tabla A de H1).
+
 ## Gaps conocidos
 
 **Gap conocido, no resuelto (afecta la versión "ideal" del proxy):** el proxy "ideal" del plan (LELIQs+Pases / activos del sistema bancario vs. crédito privado/PIB) requiere PIB, que está congelado desde 2024-Q4 (ver memoria del proyecto y `../plan_trabajo_restante.md` §1). Mientras tanto se usa la versión simplificada sin PIB.

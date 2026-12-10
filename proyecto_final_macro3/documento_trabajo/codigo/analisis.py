@@ -112,9 +112,30 @@ sobre el riesgo país en el segundo cepo es frágil y compatible con tendencias 
 identificado.
 """
 
+H1_TASA_REAL = r"""
+**Análisis.** Pasar de la tasa nominal a la real no rescata a $\varphi$: lo debilita. En el segundo cepo la BADLAR
+nominal correlaciona 0,95 con la inflación esperada del REM, y el stock real de deuda, 0,59. La inflación esperada es
+una variable omitida, pero sesga **a favor** de encontrar $\varphi>0$, no en contra. Al controlarla, el coeficiente de
+la deuda en nivel en 2019–2026 pasa de 0,22 a −0,83, y con la tasa real *ex ante* es −2,37 (p = 0,066): más deuda,
+tasa real algo *más baja*. Antes de 2019 la tasa real responde positivamente al nivel (0,22, p = 0,045) pero
+negativamente a la variación (−0,85, p = 0,014): signos que se contradicen y no forman un patrón.
+
+El único resultado nuevo está en negrita. En frecuencia mensual, y a diferencia de la diaria, la *variación* de la
+deuda en el segundo cepo sí anticipa una BADLAR nominal más alta (1,14, p = 0,012, aun controlando por inflación). Pero
+con la tasa real ese efecto desaparece (0,32, p = 0,52). La Tabla 3.7 muestra que no depende del deflactor de la deuda:
+con el cociente deuda/base monetaria, que no usa ninguno, el patrón nominal se repite (2,17, p < 0,001). Con la tasa
+real aparece un efecto marginal (0,84, p = 0,080; 1,16, p = 0,045 antes del desarme), pero la descomposición muestra que
+no viene de la deuda: con las variaciones de la deuda nominal y de la base en la misma regresión, la deuda no aporta
+nada (p = 0,80 y 0,82) y el efecto, débil, es de la base (más emisión, tasa real algo más baja). Mi lectura: cuando sube
+la inflación, el BCRA absorbe más pesos y sube la tasa nominal a la vez, sin subir el costo real del dinero.
+
+Conclusión: el desajuste nominal/real existía, pero corregirlo refuerza la conclusión del eslabón 1. Con la tasa que
+pide el modelo, la deuda remunerada no eleva el costo real del financiamiento en ninguna muestra ni definición del shock.
+"""
+
 H1_TABLA = r"""
 **Análisis.** Esta tabla reconstruye la Tabla A (H1) del apéndice del paper desde cero, con el panel actual, y
-coincide celda por celda con la versión corregida el 10-dic-2026. Antes de esa corrección había tres diferencias: el
+coincide celda por celda con la versión corregida el 10-dic-2026, incluidas las tres filas de la tasa real (sección 3.7). Antes de esa corrección había tres diferencias: el
 p mensual del segundo cepo (0,12 en el paper), el p con brecha CCL (0,40, de una muestra más larga) y la fila de
 pases ("todas n.s."). Ninguna cambiaba la conclusión del paper: el efecto de la deuda sobre la tasa aparece solo entre regímenes
 o en nivel, y desaparece dentro de cada régimen, en diferencias o al controlar por la presión cambiaria.

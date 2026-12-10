@@ -65,9 +65,9 @@ Differences from `teorico/` that matter when editing:
   hard-coded "Tabla/Figura". Both versions must keep the body within 10 pages.
 - `ProyectoFinal_MacroIII_deuda_BCRA_credito.pptx` (8 slides) is edited in PowerPoint/python-pptx;
   slide 7 (reassignment) charts come from `empirico/H9/resultados/h9_bancos_reasignacion_terciles_mensual.csv`.
-- `trabajo_campo/` is a review notebook + self-contained HTML that re-estimates the whole paper
+- `documento_trabajo/` is a review notebook + self-contained HTML that re-estimates the whole paper
   from the panels (not from the `empirico/` CSVs). The `.ipynb` is generated, never edited by hand:
-  edit the parts `trabajo_campo/codigo/nb_0*.py` (cells via `md()`/`code()`) and the analysis
+  edit the parts `documento_trabajo/codigo/nb_0*.py` (cells via `md()`/`code()`) and the analysis
   texts in `codigo/analisis.py` (they quote numbers; re-check them after any panel rebuild), then
   run `construir_notebook.py` (executes, ~2 min) and `armar_html.py`. Section 7 conciliates every
   figure the paper quotes (`resultados/conciliacion_paper.csv`; add new ones with `anotar(...)`).

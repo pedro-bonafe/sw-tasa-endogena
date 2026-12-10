@@ -1,14 +1,14 @@
-"""Arma el HTML del trabajo de campo a partir del notebook ejecutado.
+"""Arma el HTML del documento de trabajo a partir del notebook ejecutado.
 
-Uso (desde cualquier carpeta):   python proyecto_final_macro3/trabajo_campo/codigo/armar_html.py
+Uso (desde cualquier carpeta):   python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py
 
 Entradas
-  - trabajo_campo/trabajo_campo_macro3.ipynb      notebook ejecutado (construir_notebook.py)
-  - trabajo_campo/resultados/conciliacion_paper.csv
-  - trabajo_campo/resultados/*.csv                  resultados que el notebook guarda
+  - documento_trabajo/documento_trabajo_macro3.ipynb      notebook ejecutado (construir_notebook.py)
+  - documento_trabajo/resultados/conciliacion_paper.csv
+  - documento_trabajo/resultados/*.csv                  resultados que el notebook guarda
   - empirico/datos/paneles/*.csv                    paneles versionados (se embeben para descargar)
 Salida
-  - trabajo_campo/trabajo_campo_macro3.html         documento autocontenido (las figuras y los CSV van
+  - documento_trabajo/documento_trabajo_macro3.html         documento autocontenido (las figuras y los CSV van
                                                     embebidos; las ecuaciones y tablas las dibuja MathJax)
 """
 import base64
@@ -20,12 +20,12 @@ import mistune
 import nbformat
 import pandas as pd
 
-TC = Path(__file__).resolve().parents[1]          # proyecto_final_macro3/trabajo_campo
+TC = Path(__file__).resolve().parents[1]          # proyecto_final_macro3/documento_trabajo
 PF = TC.parent                                     # proyecto_final_macro3
 RAIZ = PF.parent                                   # raíz del repositorio
 PANELES = RAIZ / "empirico" / "datos" / "paneles"
-NB = TC / "trabajo_campo_macro3.ipynb"
-SALIDA = TC / "trabajo_campo_macro3.html"
+NB = TC / "documento_trabajo_macro3.ipynb"
+SALIDA = TC / "documento_trabajo_macro3.html"
 REPO = "https://github.com/pedro-bonafe/sw-tasa-endogena"
 
 MD = mistune.create_markdown(plugins=["table", "strikethrough"], escape=False)
@@ -329,16 +329,16 @@ REPLICACION = f"""
 <h2>Cómo se arma este documento</h2>
 <p>Todo sale de los paneles versionados en <code>empirico/datos/paneles/</code>: no hace falta descargar nada para
 reproducir el notebook. Desde la raíz del repositorio:</p>
-<pre class="code">python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py
-python proyecto_final_macro3/trabajo_campo/codigo/armar_html.py</pre>
-<p>El primero arma <code>trabajo_campo_macro3.ipynb</code> a partir de las partes <code>codigo/nb_00_intro.py</code> …
+<pre class="code">python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py
+python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py</pre>
+<p>El primero arma <code>documento_trabajo_macro3.ipynb</code> a partir de las partes <code>codigo/nb_00_intro.py</code> …
 <code>nb_07_cierre.py</code> y los textos de <code>codigo/analisis.py</code>, y lo ejecuta (unos dos minutos). Con
 <code>--sin-ejecutar</code> solo lo escribe. El segundo convierte el notebook ejecutado en este HTML.</p>
 <h3>Qué escribe el notebook</h3>
 <ul>
-<li><code>trabajo_campo/figuras/*.png</code>: cada figura, a 200 dpi.</li>
-<li><code>trabajo_campo/tablas/*.tex</code>: cada tabla en formato <i>booktabs</i>, lista para <code>\\input</code>.</li>
-<li><code>trabajo_campo/resultados/*.csv</code>: los coeficientes de cada estimación, con más decimales que las tablas.</li>
+<li><code>documento_trabajo/figuras/*.png</code>: cada figura, a 200 dpi.</li>
+<li><code>documento_trabajo/tablas/*.tex</code>: cada tabla en formato <i>booktabs</i>, lista para <code>\\input</code>.</li>
+<li><code>documento_trabajo/resultados/*.csv</code>: los coeficientes de cada estimación, con más decimales que las tablas.</li>
 </ul>
 <h3>Cómo se relaciona con el resto del repositorio</h3>
 <ul>
@@ -353,24 +353,24 @@ notebook rehace sus estimaciones y la sección 7.2 verifica que los resultados c
 <code>requirements.txt</code> en la raíz.</p>
 """
 
-contenido = f"""<title>Trabajo de campo — Deuda remunerada del BCRA y crédito privado</title>
+contenido = f"""<title>Documento de trabajo — Deuda remunerada del BCRA y crédito privado</title>
 {FONTS}
 <style>{CSS}</style>
 @@CUERPO@@<div class="wrap">
 <header class="top">
-  <h1>¿Desplazó la deuda remunerada del BCRA al crédito privado? — Trabajo de campo</h1>
+  <h1>¿Desplazó la deuda remunerada del BCRA al crédito privado? — Documento de trabajo</h1>
   <p>Pedro Bonafé — Macroeconomía III, Maestría en Economía, Universidad del CEMA · diciembre de 2026</p>
   <p>Todo lo hecho para el paper, paso a paso: datos, código, tablas, gráficos, cómo leerlos y qué dicen</p>
 </header>
 <div class="tabs" role="tablist">
-  <button role="tab" data-tab="campo" aria-selected="true">Trabajo de campo</button>
+  <button role="tab" data-tab="campo" aria-selected="true">Documento de trabajo</button>
   <button role="tab" data-tab="datos" aria-selected="false">Datos</button>
   <button role="tab" data-tab="conciliacion" aria-selected="false">Conciliación con el paper</button>
   <button role="tab" data-tab="paper" aria-selected="false">Paper</button>
   <button role="tab" data-tab="replicacion" aria-selected="false">Replicación</button>
 </div>
 <div class="panel" id="campo">
-  <p class="nota">El notebook <code>trabajo_campo_macro3.ipynb</code> completo y ejecutado: cada bloque de código con
+  <p class="nota">El notebook <code>documento_trabajo_macro3.ipynb</code> completo y ejecutado: cada bloque de código con
   su explicación, sus salidas, las tablas (dibujadas con MathJax), los gráficos, cómo leer cada uno y, en los recuadros
   con borde rojo, el análisis de los resultados. Los bloques de código de más de 40 líneas están plegados: hacé clic en
   “Código” para verlos.</p>

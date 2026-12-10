@@ -130,7 +130,7 @@ El `Durbin-Watson` de §6/§6.1 (1.68-1.75) ya señalaba autocorrelación residu
 
 ## 2026-12-10 — Conciliación con el panel versionado: tres números de esta bitácora ya no se reproducen
 
-El trabajo de campo del paper de Macro III (`proyecto_final_macro3/trabajo_campo/`, sección 7) recalculó desde el
+El documento de trabajo del paper de Macro III (`proyecto_final_macro3/documento_trabajo/`, sección 7) recalculó desde el
 panel versionado todas las cifras de H1 que cita el paper. Tres no se reproducen con los valores de arriba:
 
 - **Brecha CCL en `cepo_ii+bandas`** (2026-09-26): p=0.40 con n=1428. Con el `panel_diario.csv` versionado,
@@ -143,7 +143,7 @@ panel versionado todas las cifras de H1 que cita el paper. Tres no se reproducen
 
 El paper (§1, §5.1 y Tabla A de H1, vía `proyecto_final_macro3/codigo/tablas_paper.py`) se corrigió a estos
 valores el 2026-12-10. Los números de las entradas anteriores quedan como registro histórico; para citar, usar
-estos o `proyecto_final_macro3/trabajo_campo/resultados/conciliacion_paper.csv`.
+estos o `proyecto_final_macro3/documento_trabajo/resultados/conciliacion_paper.csv`.
 
 ## Gaps conocidos
 

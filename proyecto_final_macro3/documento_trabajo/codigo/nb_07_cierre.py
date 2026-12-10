@@ -53,7 +53,7 @@ md(r"""
 
 Las tablas del paper se generan (`codigo/tablas_paper.py`) desde los CSV que escriben los notebooks de
 `empirico/H2` y `empirico/H9`. Este notebook reescribió esos mismos cálculos de forma independiente y guardó sus propios
-CSV en `trabajo_campo/resultados/`. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
+CSV en `documento_trabajo/resultados/`. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
 versiones de los coeficientes.
 """)
 

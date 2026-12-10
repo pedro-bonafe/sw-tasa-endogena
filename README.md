@@ -31,7 +31,7 @@ descargar nada. El orden importa: las tablas del paper (paso 4) leen los CSV que
 | `teorico/` | Manuscritos LaTeX, `referencias.bib`, material de referencia |
 | `empirico/datos/` | Pipeline de datos: descarga (BCRA, fuentes externas) → paneles armonizados → validación |
 | `empirico/H1` … `empirico/H9` | Un notebook (o más) por hipótesis, más `hallazgos.md` (bitácora) y `resultados/` (tablas CSV) |
-| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/`, `trabajo_campo/` (notebook y HTML de revisión) |
+| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/`, `documento_trabajo/` (notebook y HTML de revisión) |
 | `scripts empiricos/` | Reservada: acá van las versiones normalizadas de los scripts cuando termine el análisis empírico |
 
 ## Requisitos
@@ -137,23 +137,23 @@ J=paper_did_figura; A='\def\didfigura{}\input{paper}'
 pdflatex -jobname=$J "$A" && bibtex $J && pdflatex -jobname=$J "$A" && pdflatex -jobname=$J "$A"
 ```
 
-### Trabajo de campo del paper
+### Documento de trabajo del paper
 
-`proyecto_final_macro3/trabajo_campo/` rehace todo el paper desde los paneles en un solo notebook, para
+`proyecto_final_macro3/documento_trabajo/` rehace todo el paper desde los paneles en un solo notebook, para
 revisarlo paso a paso: datos y fuentes, Figura 1, modelo, eslabón 1 (H1), eslabón 2 (H2), desarme agregado y
 por banco (H9), con el código de cada bloque, cómo leer cada tabla y gráfico, y el análisis de sus resultados.
 Cierra con una conciliación cifra por cifra contra el paper y una comparación celda a celda contra los CSV de
 `empirico/H*/resultados/`. Se regenera (desde cualquier carpeta) con
 
 ```
-python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py   # arma y ejecuta el notebook (~2 min)
-python proyecto_final_macro3/trabajo_campo/codigo/armar_html.py           # HTML autocontenido
+python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py   # arma y ejecuta el notebook (~2 min)
+python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py           # HTML autocontenido
 ```
 
-| Salida (`proyecto_final_macro3/trabajo_campo/`) | Contenido |
+| Salida (`proyecto_final_macro3/documento_trabajo/`) | Contenido |
 |---|---|
-| `trabajo_campo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_07_cierre.py` y los textos de análisis de `codigo/analisis.py` |
-| `trabajo_campo_macro3.html` | Pestañas: notebook completo (tablas en LaTeX con MathJax), acceso a los datos (paneles descargables, fuentes, diccionario), conciliación con el paper, paper y replicación |
+| `documento_trabajo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_07_cierre.py` y los textos de análisis de `codigo/analisis.py` |
+| `documento_trabajo_macro3.html` | Pestañas: notebook completo (tablas en LaTeX con MathJax), acceso a los datos (paneles descargables, fuentes, diccionario), conciliación con el paper, paper y replicación |
 | `figuras/*.png`, `tablas/*.tex`, `resultados/*.csv` | Cada figura, tabla (booktabs) y resultado del notebook |
 
 Si se reconstruyen los paneles o se edita el paper, revisar los textos de `analisis.py` (citan números) y la

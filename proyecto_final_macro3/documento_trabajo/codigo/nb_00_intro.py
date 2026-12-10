@@ -1,6 +1,6 @@
 # Sección 0: presentación, configuración y funciones comunes
 md(r"""
-# Trabajo de campo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?
+# Documento de trabajo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?
 
 **Pedro Bonafé** · Macroeconomía III, Maestría en Economía, UCEMA · diciembre de 2026
 
@@ -24,10 +24,10 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 - Cada bloque de código va precedido de una explicación de **qué hace y por qué**, y seguido de **cómo leer** su
   salida y del **análisis** de los resultados (los recuadros con borde de color).
 - **Tablas en LaTeX.** Todas las tablas de resultados se muestran renderizadas en LaTeX, con **punto de miles y coma
-  decimal** (12.345,6), y se guardan como `.tex` (formato `booktabs`) en `trabajo_campo/tablas/`.
+  decimal** (12.345,6), y se guardan como `.tex` (formato `booktabs`) en `documento_trabajo/tablas/`.
 - **Estrellas:** $^{***}p<0{,}01$, $^{**}p<0{,}05$, $^{*}p<0{,}1$, siempre con el error estándar robusto que se indica
   (Newey-West en las series de tiempo, agrupado por banco en el panel de bancos).
-- Las figuras se guardan en `trabajo_campo/figuras/` y los resultados en CSV en `trabajo_campo/resultados/`. **El
+- Las figuras se guardan en `documento_trabajo/figuras/` y los resultados en CSV en `documento_trabajo/resultados/`. **El
   notebook no sobrescribe** las figuras del paper ni los CSV de `empirico/H*/resultados/`: la sección 7 compara contra
   ellos.
 """)
@@ -35,7 +35,7 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 md(r"""
 ## 0. Configuración
 
-Las rutas se resuelven desde la carpeta del notebook (`proyecto_final_macro3/trabajo_campo/`) hacia la raíz del
+Las rutas se resuelven desde la carpeta del notebook (`proyecto_final_macro3/documento_trabajo/`) hacia la raíz del
 repositorio, que es la que contiene `empirico/`. Los paneles de datos están versionados en
 `empirico/datos/paneles/`, así que el notebook corre sin descargar nada.
 """)
@@ -58,7 +58,7 @@ warnings.filterwarnings("ignore")
 pd.set_option("display.width", 180)
 pd.set_option("display.max_columns", 40)
 
-TC = Path.cwd()                                        # proyecto_final_macro3/trabajo_campo
+TC = Path.cwd()                                        # proyecto_final_macro3/documento_trabajo
 RAIZ = next(p for p in [TC, *TC.parents] if (p / "empirico").is_dir())
 PANELES = RAIZ / "empirico" / "datos" / "paneles"
 RES_PAPER = {"H2": RAIZ / "empirico" / "H2" / "resultados", "H9": RAIZ / "empirico" / "H9" / "resultados"}
@@ -75,7 +75,7 @@ md(r"""
 - `ar(x, d)` escribe un número con punto de miles y coma decimal, y con el signo menos tipográfico (−).
 - `est(p)` devuelve las estrellas de significatividad y `cel(coef, p)` arma una celda "coeficiente + estrellas".
 - `tabla_latex(df, titulo, archivo, ...)` hace dos cosas con un DataFrame:
-  1. **Lo muestra renderizado**: arma un entorno `array` de LaTeX, que Jupyter (y el HTML de trabajo de campo, con
+  1. **Lo muestra renderizado**: arma un entorno `array` de LaTeX, que Jupyter (y el HTML del documento de trabajo, con
      MathJax) dibuja como una tabla con reglas horizontales.
   2. **Lo guarda** en `tablas/<archivo>.tex` con `booktabs`, listo para `\input{}`.
 

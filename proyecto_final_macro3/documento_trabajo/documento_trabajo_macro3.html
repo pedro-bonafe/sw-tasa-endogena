@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trabajo de campo — Deuda remunerada del BCRA y crédito privado</title>
+<title>Documento de trabajo — Deuda remunerada del BCRA y crédito privado</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root { --bg:#f6f7f9; --panel:#ffffff; --fg:#1c2430; --muted:#5b6676; --line:#dde2e9; --accent:#1f4e79;
@@ -86,23 +86,23 @@ tr.mal { background:color-mix(in srgb, var(--bad) 8%, transparent); }
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>¿Desplazó la deuda remunerada del BCRA al crédito privado? — Trabajo de campo</h1>
+  <h1>¿Desplazó la deuda remunerada del BCRA al crédito privado? — Documento de trabajo</h1>
   <p>Pedro Bonafé — Macroeconomía III, Maestría en Economía, Universidad del CEMA · diciembre de 2026</p>
   <p>Todo lo hecho para el paper, paso a paso: datos, código, tablas, gráficos, cómo leerlos y qué dicen</p>
 </header>
 <div class="tabs" role="tablist">
-  <button role="tab" data-tab="campo" aria-selected="true">Trabajo de campo</button>
+  <button role="tab" data-tab="campo" aria-selected="true">Documento de trabajo</button>
   <button role="tab" data-tab="datos" aria-selected="false">Datos</button>
   <button role="tab" data-tab="conciliacion" aria-selected="false">Conciliación con el paper</button>
   <button role="tab" data-tab="paper" aria-selected="false">Paper</button>
   <button role="tab" data-tab="replicacion" aria-selected="false">Replicación</button>
 </div>
 <div class="panel" id="campo">
-  <p class="nota">El notebook <code>trabajo_campo_macro3.ipynb</code> completo y ejecutado: cada bloque de código con
+  <p class="nota">El notebook <code>documento_trabajo_macro3.ipynb</code> completo y ejecutado: cada bloque de código con
   su explicación, sus salidas, las tablas (dibujadas con MathJax), los gráficos, cómo leer cada uno y, en los recuadros
   con borde rojo, el análisis de los resultados. Los bloques de código de más de 40 líneas están plegados: hacé clic en
   “Código” para verlos.</p>
-  <div class="layout"><nav class="toc" aria-label="Índice del notebook"><a class="t1" href="#nb0">Trabajo de campo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?</a><a class="t2" href="#nb1">0. Configuración</a><a class="t1" href="#nb2">1. Datos</a><a class="t2" href="#nb3">1.1 Acceso a los datos</a><a class="t2" href="#nb4">1.2 Las variables que usa este trabajo</a><a class="t2" href="#nb5">1.3 Regímenes cambiarios</a><a class="t2" href="#nb6">1.4 Variables construidas</a><a class="t2" href="#nb7">1.5 Figura 1 del paper: deuda remunerada y crédito privado, 2004–2026</a><a class="t1" href="#nb8">2. El modelo que motiva el trabajo</a><a class="t1" href="#nb9">3. Eslabón 1: ¿la deuda remunerada sube la tasa de interés? ($\phi$)</a><a class="t2" href="#nb10">3.1 La muestra diaria: solo días hábiles</a><a class="t2" href="#nb11">3.2 Primera regresión: escala y regresión espuria</a><a class="t2" href="#nb12">3.3 El resultado agrupado desaparece al partir por régimen, al usar diferencias y en frecuencia mensual</a><a class="t2" href="#nb13">3.4 El EMBI como &quot;control malo&quot; y el confusor cambiario</a><a class="t2" href="#nb14">3.5 Otras medidas de $r_t$: EMBI y tasa de pases, con la brecha del dólar informal</a><a class="t2" href="#nb15">3.6 El test del horizonte: nivel contra diferencias, $h=1,\dots,20$</a><a class="t2" href="#nb16">3.7 Tabla A2 del paper, reconstruida</a><a class="t1" href="#nb17">4. Eslabón 2: ¿la tasa real deprime la inversión? Precio contra cantidad</a><a class="t2" href="#nb18">4.1 Tabla 1 del paper: el precio contra la cantidad</a><a class="t2" href="#nb19">4.2 Cinco confusores</a><a class="t2" href="#nb20">4.3 Misma muestra, los dos shocks juntos, sin 2020 y regresión robusta</a><a class="t2" href="#nb21">4.4 El deflactor de la inversión resuelve el &quot;signo equivocado&quot; del stock</a><a class="t2" href="#nb22">4.5 Gráfico de coeficientes: inversión y crédito</a><a class="t2" href="#nb23">4.6 Proyecciones locales con el shock en diferencias ($h=0,\dots,8$)</a><a class="t2" href="#nb24">4.7 ¿El canal de cantidad sobre el crédito depende del desarme?</a><a class="t1" href="#nb25">5. El desarme en la serie agregada (2022–2026)</a><a class="t2" href="#nb26">5.1 Series de tiempo interrumpidas con dos quiebres</a><a class="t2" href="#nb27">5.2 Efecto total acumulado de los dos quiebres</a><a class="t2" href="#nb28">5.3 Estudio de eventos contra dos contrafactuales (Figura A2 del paper)</a><a class="t1" href="#nb29">6. El desarme banco por banco</a><a class="t2" href="#nb30">6.1 Chequeo de escala: la suma de los bancos contra el agregado del BCRA</a><a class="t2" href="#nb31">6.2 ¿La deuda pública en los bancos bajó o solo cambió de emisor? (Figura A3 del paper)</a><a class="t2" href="#nb32">6.3 Muestra y exposición</a><a class="t2" href="#nb33">6.4 Estudio de eventos mes a mes (Figura A4 del paper)</a><a class="t2" href="#nb34">6.5 Robustez del estudio de eventos</a><a class="t2" href="#nb35">6.6 Diferencias en diferencias por tramo (Tabla 2 del paper)</a><a class="t2" href="#nb36">6.7 El fondeo: ¿qué depósitos perdieron los bancos expuestos?</a><a class="t2" href="#nb37">6.8 Reasignación entre bancos: ¿el DiD esconde un canal de cantidad a nivel sistema?</a><a class="t1" href="#nb38">7. Conciliación y síntesis</a><a class="t2" href="#nb39">7.1 Los números del notebook contra los del paper</a><a class="t2" href="#nb40">7.2 Los resultados de este notebook contra los CSV de empirico/</a><a class="t2" href="#nb41">7.3 Síntesis: qué dicen los datos</a></nav><main><section class="md"><h1 id="nb0">Trabajo de campo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?</h1>
+  <div class="layout"><nav class="toc" aria-label="Índice del notebook"><a class="t1" href="#nb0">Documento de trabajo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?</a><a class="t2" href="#nb1">0. Configuración</a><a class="t1" href="#nb2">1. Datos</a><a class="t2" href="#nb3">1.1 Acceso a los datos</a><a class="t2" href="#nb4">1.2 Las variables que usa este trabajo</a><a class="t2" href="#nb5">1.3 Regímenes cambiarios</a><a class="t2" href="#nb6">1.4 Variables construidas</a><a class="t2" href="#nb7">1.5 Figura 1 del paper: deuda remunerada y crédito privado, 2004–2026</a><a class="t1" href="#nb8">2. El modelo que motiva el trabajo</a><a class="t1" href="#nb9">3. Eslabón 1: ¿la deuda remunerada sube la tasa de interés? ($\phi$)</a><a class="t2" href="#nb10">3.1 La muestra diaria: solo días hábiles</a><a class="t2" href="#nb11">3.2 Primera regresión: escala y regresión espuria</a><a class="t2" href="#nb12">3.3 El resultado agrupado desaparece al partir por régimen, al usar diferencias y en frecuencia mensual</a><a class="t2" href="#nb13">3.4 El EMBI como &quot;control malo&quot; y el confusor cambiario</a><a class="t2" href="#nb14">3.5 Otras medidas de $r_t$: EMBI y tasa de pases, con la brecha del dólar informal</a><a class="t2" href="#nb15">3.6 El test del horizonte: nivel contra diferencias, $h=1,\dots,20$</a><a class="t2" href="#nb16">3.7 Tabla A2 del paper, reconstruida</a><a class="t1" href="#nb17">4. Eslabón 2: ¿la tasa real deprime la inversión? Precio contra cantidad</a><a class="t2" href="#nb18">4.1 Tabla 1 del paper: el precio contra la cantidad</a><a class="t2" href="#nb19">4.2 Cinco confusores</a><a class="t2" href="#nb20">4.3 Misma muestra, los dos shocks juntos, sin 2020 y regresión robusta</a><a class="t2" href="#nb21">4.4 El deflactor de la inversión resuelve el &quot;signo equivocado&quot; del stock</a><a class="t2" href="#nb22">4.5 Gráfico de coeficientes: inversión y crédito</a><a class="t2" href="#nb23">4.6 Proyecciones locales con el shock en diferencias ($h=0,\dots,8$)</a><a class="t2" href="#nb24">4.7 ¿El canal de cantidad sobre el crédito depende del desarme?</a><a class="t1" href="#nb25">5. El desarme en la serie agregada (2022–2026)</a><a class="t2" href="#nb26">5.1 Series de tiempo interrumpidas con dos quiebres</a><a class="t2" href="#nb27">5.2 Efecto total acumulado de los dos quiebres</a><a class="t2" href="#nb28">5.3 Estudio de eventos contra dos contrafactuales (Figura A2 del paper)</a><a class="t1" href="#nb29">6. El desarme banco por banco</a><a class="t2" href="#nb30">6.1 Chequeo de escala: la suma de los bancos contra el agregado del BCRA</a><a class="t2" href="#nb31">6.2 ¿La deuda pública en los bancos bajó o solo cambió de emisor? (Figura A3 del paper)</a><a class="t2" href="#nb32">6.3 Muestra y exposición</a><a class="t2" href="#nb33">6.4 Estudio de eventos mes a mes (Figura A4 del paper)</a><a class="t2" href="#nb34">6.5 Robustez del estudio de eventos</a><a class="t2" href="#nb35">6.6 Diferencias en diferencias por tramo (Tabla 2 del paper)</a><a class="t2" href="#nb36">6.7 El fondeo: ¿qué depósitos perdieron los bancos expuestos?</a><a class="t2" href="#nb37">6.8 Reasignación entre bancos: ¿el DiD esconde un canal de cantidad a nivel sistema?</a><a class="t1" href="#nb38">7. Conciliación y síntesis</a><a class="t2" href="#nb39">7.1 Los números del notebook contra los del paper</a><a class="t2" href="#nb40">7.2 Los resultados de este notebook contra los CSV de empirico/</a><a class="t2" href="#nb41">7.3 Síntesis: qué dicen los datos</a></nav><main><section class="md"><h1 id="nb0">Documento de trabajo — ¿Desplazó la deuda remunerada del BCRA al crédito privado?</h1>
 <p><strong>Pedro Bonafé</strong> · Macroeconomía III, Maestría en Economía, UCEMA · diciembre de 2026</p>
 <p>Este notebook reúne en un solo lugar <strong>todo el trabajo empírico del proyecto final</strong>, para revisarlo de punta a punta.
 Reproduce, desde los paneles de datos, cada número, tabla y figura del paper (<code>proyecto_final_macro3/paper.tex</code>), y
@@ -163,15 +163,15 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 <li>Cada bloque de código va precedido de una explicación de <strong>qué hace y por qué</strong>, y seguido de <strong>cómo leer</strong> su
 salida y del <strong>análisis</strong> de los resultados (los recuadros con borde de color).</li>
 <li><strong>Tablas en LaTeX.</strong> Todas las tablas de resultados se muestran renderizadas en LaTeX, con <strong>punto de miles y coma
-decimal</strong> (12.345,6), y se guardan como <code>.tex</code> (formato <code>booktabs</code>) en <code>trabajo_campo/tablas/</code>.</li>
+decimal</strong> (12.345,6), y se guardan como <code>.tex</code> (formato <code>booktabs</code>) en <code>documento_trabajo/tablas/</code>.</li>
 <li><strong>Estrellas:</strong> $^{***}p&lt;0{,}01$, $^{**}p&lt;0{,}05$, $^{*}p&lt;0{,}1$, siempre con el error estándar robusto que se indica
 (Newey-West en las series de tiempo, agrupado por banco en el panel de bancos).</li>
-<li>Las figuras se guardan en <code>trabajo_campo/figuras/</code> y los resultados en CSV en <code>trabajo_campo/resultados/</code>. <strong>El
+<li>Las figuras se guardan en <code>documento_trabajo/figuras/</code> y los resultados en CSV en <code>documento_trabajo/resultados/</code>. <strong>El
 notebook no sobrescribe</strong> las figuras del paper ni los CSV de <code>empirico/H*/resultados/</code>: la sección 7 compara contra
 ellos.</li>
 </ul>
 </section><section class="md"><h2 id="nb1">0. Configuración</h2>
-<p>Las rutas se resuelven desde la carpeta del notebook (<code>proyecto_final_macro3/trabajo_campo/</code>) hacia la raíz del
+<p>Las rutas se resuelven desde la carpeta del notebook (<code>proyecto_final_macro3/documento_trabajo/</code>) hacia la raíz del
 repositorio, que es la que contiene <code>empirico/</code>. Los paneles de datos están versionados en
 <code>empirico/datos/paneles/</code>, así que el notebook corre sin descargar nada.</p>
 </section><details class="py" open><summary><span class="chip">Python</span> Código (26 líneas)</summary><pre class="code">from pathlib import Path
@@ -191,7 +191,7 @@ warnings.filterwarnings(&quot;ignore&quot;)
 pd.set_option(&quot;display.width&quot;, 180)
 pd.set_option(&quot;display.max_columns&quot;, 40)
 
-TC = Path.cwd()                                       <span class="c"> # proyecto_final_macro3/trabajo_campo</span>
+TC = Path.cwd()                                       <span class="c"> # proyecto_final_macro3/documento_trabajo</span>
 RAIZ = next(p for p in [TC, *TC.parents] if (p / &quot;empirico&quot;).is_dir())
 PANELES = RAIZ / &quot;empirico&quot; / &quot;datos&quot; / &quot;paneles&quot;
 RES_PAPER = {&quot;H2&quot;: RAIZ / &quot;empirico&quot; / &quot;H2&quot; / &quot;resultados&quot;, &quot;H9&quot;: RAIZ / &quot;empirico&quot; / &quot;H9&quot; / &quot;resultados&quot;}
@@ -209,7 +209,7 @@ Paneles: [&#x27;panel_bancos_mensual.csv&#x27;, &#x27;panel_diario.csv&#x27;, &#
 </li>
 <li><p><code>tabla_latex(df, titulo, archivo, ...)</code> hace dos cosas con un DataFrame:</p>
 <ol>
-<li><strong>Lo muestra renderizado</strong>: arma un entorno <code>array</code> de LaTeX, que Jupyter (y el HTML de trabajo de campo, con
+<li><strong>Lo muestra renderizado</strong>: arma un entorno <code>array</code> de LaTeX, que Jupyter (y el HTML del documento de trabajo, con
 MathJax) dibuja como una tabla con reglas horizontales.</li>
 <li><strong>Lo guarda</strong> en <code>tablas/&lt;archivo&gt;.tex</code> con <code>booktabs</code>, listo para <code>\input{}</code>.</li>
 </ol>
@@ -2737,7 +2737,7 @@ agrupada es significativa (p NW = 0,022). Ahora informa la agrupada y las sub-mu
 </section><section class="md"><h2 id="nb40">7.2 Los resultados de este notebook contra los CSV de <code>empirico/</code></h2>
 <p>Las tablas del paper se generan (<code>codigo/tablas_paper.py</code>) desde los CSV que escriben los notebooks de
 <code>empirico/H2</code> y <code>empirico/H9</code>. Este notebook reescribió esos mismos cálculos de forma independiente y guardó sus propios
-CSV en <code>trabajo_campo/resultados/</code>. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
+CSV en <code>documento_trabajo/resultados/</code>. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
 versiones de los coeficientes.</p>
 </section><details class="py" open><summary><span class="chip">Python</span> Código (38 líneas)</summary><pre class="code">MAPA_M = {&quot;Post-default+Cepo I+Flotación&quot;: &quot;2006–2019&quot;, &quot;Cepo II+Bandas&quot;: &quot;2019–2024&quot;}
 def comparar(nombre, nuestro, suyo, claves, valor):
@@ -3133,16 +3133,16 @@ agrupada es significativa (p NW = 0,022). Ahora informa la agrupada y las sub-mu
 <h2>Cómo se arma este documento</h2>
 <p>Todo sale de los paneles versionados en <code>empirico/datos/paneles/</code>: no hace falta descargar nada para
 reproducir el notebook. Desde la raíz del repositorio:</p>
-<pre class="code">python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py
-python proyecto_final_macro3/trabajo_campo/codigo/armar_html.py</pre>
-<p>El primero arma <code>trabajo_campo_macro3.ipynb</code> a partir de las partes <code>codigo/nb_00_intro.py</code> …
+<pre class="code">python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py
+python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py</pre>
+<p>El primero arma <code>documento_trabajo_macro3.ipynb</code> a partir de las partes <code>codigo/nb_00_intro.py</code> …
 <code>nb_07_cierre.py</code> y los textos de <code>codigo/analisis.py</code>, y lo ejecuta (unos dos minutos). Con
 <code>--sin-ejecutar</code> solo lo escribe. El segundo convierte el notebook ejecutado en este HTML.</p>
 <h3>Qué escribe el notebook</h3>
 <ul>
-<li><code>trabajo_campo/figuras/*.png</code>: cada figura, a 200 dpi.</li>
-<li><code>trabajo_campo/tablas/*.tex</code>: cada tabla en formato <i>booktabs</i>, lista para <code>\input</code>.</li>
-<li><code>trabajo_campo/resultados/*.csv</code>: los coeficientes de cada estimación, con más decimales que las tablas.</li>
+<li><code>documento_trabajo/figuras/*.png</code>: cada figura, a 200 dpi.</li>
+<li><code>documento_trabajo/tablas/*.tex</code>: cada tabla en formato <i>booktabs</i>, lista para <code>\input</code>.</li>
+<li><code>documento_trabajo/resultados/*.csv</code>: los coeficientes de cada estimación, con más decimales que las tablas.</li>
 </ul>
 <h3>Cómo se relaciona con el resto del repositorio</h3>
 <ul>

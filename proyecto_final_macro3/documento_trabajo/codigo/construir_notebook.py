@@ -1,12 +1,12 @@
-"""Genera y ejecuta trabajo_campo/trabajo_campo_macro3.ipynb.
+"""Genera y ejecuta documento_trabajo/documento_trabajo_macro3.ipynb.
 
 Uso, desde cualquier carpeta:
-    python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py            # arma y ejecuta
-    python proyecto_final_macro3/trabajo_campo/codigo/construir_notebook.py --sin-ejecutar
+    python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py            # arma y ejecuta
+    python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py --sin-ejecutar
 
 Las celdas están definidas en los módulos nb_*.py de esta carpeta (uno por sección), que usan las funciones
 md() y code() de acá. Los textos de análisis que dependen de los resultados están en analisis.py.
-La ejecución corre en la carpeta trabajo_campo/ y escribe ahí figuras/, tablas/ y resultados/; no toca los
+La ejecución corre en la carpeta documento_trabajo/ y escribe ahí figuras/, tablas/ y resultados/; no toca los
 resultados de empirico/ ni las figuras del paper.
 """
 import sys
@@ -17,7 +17,7 @@ import nbformat as nbf
 
 AQUI = Path(__file__).resolve().parent
 TC = AQUI.parent
-DESTINO = TC / "trabajo_campo_macro3.ipynb"
+DESTINO = TC / "documento_trabajo_macro3.ipynb"
 PARTES = ["nb_00_intro.py", "nb_01_datos.py", "nb_02_modelo.py", "nb_03_h1.py", "nb_04_h2.py",
           "nb_05_h9_agregado.py", "nb_06_h9_bancos.py", "nb_07_cierre.py"]
 

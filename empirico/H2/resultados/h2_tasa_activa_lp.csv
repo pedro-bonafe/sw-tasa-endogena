@@ -1,0 +1,10 @@
+tasa,muestra,h significativos (p_nw<0.05),signo,efecto medio h=0..8,n (h=0→8)
+BADLAR (pasiva),Agrupada,ninguno,,-2.225998083033761,58→50
+BADLAR (pasiva),Post-default+Cepo I+Flotación,"0,1,2,3,4,5,6,8",−,-4.283715503695205,36→36
+BADLAR (pasiva),Cepo II+Bandas,8,+,0.26422856884747986,22→14
+Documentos a sola firma,Agrupada,ninguno,,-2.4325849636756276,58→50
+Documentos a sola firma,Post-default+Cepo I+Flotación,"0,1,2,3,4,5,6",−,-4.53764230567349,36→36
+Documentos a sola firma,Cepo II+Bandas,ninguno,,1.4304006469377066,22→14
+Adelantos en cuenta corriente,Agrupada,ninguno,,-2.2700513618910336,58→50
+Adelantos en cuenta corriente,Post-default+Cepo I+Flotación,"0,1,2,3,4,5,6",−,-3.9875342308870763,36→36
+Adelantos en cuenta corriente,Cepo II+Bandas,8,+,0.9055011949790628,22→14

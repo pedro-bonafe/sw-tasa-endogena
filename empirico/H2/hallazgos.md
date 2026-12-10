@@ -269,3 +269,25 @@ y el stock corregido (`ell_t_pc`). Tabla: `resultados/h2_fbkf_indec_robustez.csv
 **Gap conocido, no resuelto:** el proxy "ideal" de *crowding-out* del plan (participación de
 LELIQs+Pases en activos del sistema bancario vs. crédito privado/PIB) sigue bloqueado por el
 PIB congelado desde 2024-Q4 — se usa `emae_desestacionalizado` como sustituto, igual que en H1.
+
+## 2026-12-10 — Tasa activa en vez de BADLAR (`analisis_tasa_real.ipynb` §10)
+
+La BADLAR es una tasa pasiva y en buena parte de la muestra administrada. Se repite la batería de §9 (FBKF
+deflactor INDEC, base + cinco confusores + sin 2020 + RLM, tres muestras) con la tasa real ex ante construida
+igual pero sobre dos tasas activas de la API del BCRA (`../datos/bcra/descargar_tasas_activas.py` →
+`../datos/bcra/tasas_activas_mensual.csv`; no toca los paneles): documentos a sola firma a tasa fija (id 1216) y
+adelantos en cuenta corriente a tasa fija (id 1199). Tablas: `resultados/h2_tasa_activa.csv` y
+`resultados/h2_tasa_activa_lp.csv`.
+
+| Tasa (base, % de la media por desvío) | Agrupada (n=60) | A (n=38) | B (n=22) | Negativas y p<0,05 |
+|---|---|---|---|---|
+| BADLAR | −4,6 (p<0,001) | −6,0 (p<0,001) | −6,5 (p<0,001) | 24 de 24 |
+| Documentos a sola firma | −3,6 (0,003) | −5,5 (p<0,001) | −5,7 (0,001) | 23 de 24 |
+| Adelantos en cuenta corriente | −4,3 (p<0,001) | −6,2 (p<0,001) | −6,3 (p<0,001) | 24 de 24 |
+
+La única excepción: documentos, sin 2020, Cepo II + Bandas (n=18): −2,3 %, p=0,14. Correlación entre las tres
+tasas reales: 0,93–0,95. Proyecciones locales con shock en Δ: con las dos tasas activas la FBKF responde negativo en
+h=0..6 antes de 2019 y nada en Cepo II + Bandas, igual que con la BADLAR.
+
+**Lectura:** el canal de precio no depende de usar una tasa pasiva. La objeción de la consulta al profesor queda
+respondida.

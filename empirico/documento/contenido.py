@@ -587,6 +587,34 @@ extendida hasta 2026-T2 (el crédito no está atado a la FBKF, que termina en 20
 positivo: deuda y crédito crecen juntos con la profundización financiera. En Cepo II + Bandas (B) se invierte: el
 stock reduce el crédito y la tasa deja de importar. En la muestra agrupada nada es significativo. La lectura de
 "desplazamiento por cantidad bajo represión financiera" que sugiere la columna B es la que pone a prueba H9.""")
+    D.sub("5.3 Con una tasa activa")
+    ta = pd.read_csv(R2 / "h2_tasa_activa.csv")
+    TASAS_DOC = ["BADLAR (pasiva)", "Documentos a sola firma", "Adelantos en cuenta corriente"]
+    filas = []
+    for tasa in TASAS_DOC:
+        x = ta[ta["tasa"] == tasa]
+        fila = [tasa]
+        for m in MUESTRAS:
+            b = x[(x["especificacion"] == "base") & (x["muestra"] == m)].iloc[0]
+            fila.append(f"${ar(b['efecto_%media'], 1, True).replace(',', '{,}')}{estrellas(b['p_nw'])}$")
+        ok = ((x["coef"] < 0) & (x["p_nw"] < 0.05)).sum()
+        fila.append(f"{ok} de {len(x)}")
+        filas.append(fila)
+    D.tabla("Tabla 7b. La tasa real ex ante con dos tasas activas (FBKF deflactor INDEC, efecto en % de la media)",
+            ["Tasa", "Agrupada", "A", "B", "Negativas y p<0,05"], filas, alin="lrrrr",
+            nota="Misma construcción que la BADLAR (TEA a 30 días deflactada por el REM a 12 meses, promedio "
+                 "trimestral). Documentos a sola firma: id 1216 de la API del BCRA; adelantos en cuenta corriente: id "
+                 "1199. La última columna cuenta las 24 especificaciones por tasa (base, cinco confusores, sin 2020 y "
+                 "RLM, en las tres muestras). Fuente: `H2/resultados/h2_tasa_activa.csv`.")
+    D.lectura(r"""Cada fila repite la especificación base de la FBKF real (deflactor INDEC) cambiando solo la tasa
+nominal con la que se construye la tasa real ex ante. La BADLAR es la tasa que pagan los bancos por depósitos
+grandes; las otras dos son tasas que cobran a empresas.""",
+              r"""El efecto se mantiene con las tasas activas: entre −3,6 % y −6,3 % de la media por desvío, todos
+con p<0,01, y negativo y significativo en 71 de las 72 especificaciones (la única excepción es documentos sin 2020 en
+Cepo II + Bandas, con 18 trimestres, p=0,14). Las tres tasas reales correlacionan 0,93–0,95 entre sí. En las
+proyecciones locales con el shock en diferencias el patrón también se repite: respuesta negativa persistente antes
+de 2019 (h=0 a 6) y nada en Cepo II + Bandas. La crítica de que la BADLAR es una tasa pasiva y administrada no
+cambia el resultado.""")
     D.caja("hallazgo", "Resultado de H2", f"""
 **La tasa real deprime la inversión.** Con la FBKF real de Cuentas Nacionales, un desvío estándar más de tasa real
 ex ante ({ar(sd_r, 1)} pp en la muestra agrupada, con media {ar(media_r, 1)} %) se asocia a una inversión
@@ -778,6 +806,82 @@ una decisión de cartera tomada a último momento.""",
               r"""La primera etapa (deuda pública) y la caída de depósitos se mantienen, y crecen, con las tres
 medidas. El crédito nunca responde positivamente: es nulo con noviembre de 2023 y se vuelve negativo con las
 exposiciones previas (−12 pp con la de 2022 desde julio de 2025). Ninguna definición produce *crowding in*.""")
+    D.sub("6.5 Inferencia con pocos bancos")
+    inf = pd.read_csv(R9 / "h9_bancos_inferencia.csv")
+    pl = pd.read_csv(R9 / "h9_bancos_placebo_fecha.csv")
+    filas = []
+    for dep in inf["dependiente"].unique():
+        for _, x in inf[inf["dependiente"] == dep].iterrows():
+            filas.append([dep if x["tramo"] == "dic-23..jun-24" else "", x["tramo"].replace("fin", "ago-26"),
+                          f"${ar(x['coef'], 1, True).replace(',', '{,}')}$", pval(x["p_cluster"]),
+                          pval(x["p_permutacion"]), pval(x["p_wild"])])
+    D.tabla("Tabla 12b. La Tabla 10 con inferencia para pocos grupos",
+            ["Dependiente", "Tramo", "Coef.", "p agrupado", "p permutación", "p wild bootstrap"], filas,
+            alin="llrrrr", sep_filas=(3, 6, 9),
+            nota="Permutación: 999 reasignaciones al azar de la exposición entre bancos. Wild cluster bootstrap "
+                 "restringido (Rademacher, 1.999 repeticiones). Ponderado por activo, 61 entidades. Fuente: "
+                 "`H9/resultados/h9_bancos_inferencia.csv`.")
+    n_sig = int((pl["p"] < 0.05).sum())
+    D.lectura(r"""Cada fila es un coeficiente de la tabla 10 con tres p-valores: el de los errores agrupados, el de
+una permutación de la exposición entre bancos (no depende de aproximaciones asintóticas) y el del *wild cluster
+bootstrap*, la corrección estándar cuando hay pocos grupos.""",
+              f"""Los tres p-valores cuentan la misma historia. El crédito no se mueve con ninguno (p entre 0,27 y
+0,88 en pp; el más bajo es el log en el segundo tramo, 0,05 a 0,13, con signo negativo). La primera etapa (deuda
+pública) y la caída de depósitos del último tramo siguen significativas al 5 % con las tres. Además, un **placebo de
+fecha** que finge el tratamiento en cada mes entre junio de 2022 y junio de 2023, usando solo datos previos al
+desarme, da {n_sig} coeficientes significativos de {len(pl)} (cuatro dependientes × 13 fechas falsas). Los errores
+agrupados con 61 bancos no están exagerando la precisión.""")
+
+    D.sub("6.6 ¿Qué depósitos a la vista perdieron los bancos expuestos?")
+    vi = pd.read_csv(R9 / "h9_bancos_depositos_vista.csv")
+    vent = ["placebo nov-22→nov-23", "nov-23→jun-24", "nov-23→jun-25", "nov-23→ago-26"]
+    filas = []
+    for comp_ in vi["componente"].unique():
+        x = vi[vi["componente"] == comp_].set_index("ventana")
+        filas.append([comp_] + [f"${ar(x.loc[v, 'coef'], 1, True).replace(',', '{,}')}{estrellas(x.loc[v, 'p'])}$"
+                                for v in vent])
+    D.tabla("Tabla 12c. Cambio de cada tipo de depósito por un desvío de exposición (pp del activo de nov-23)",
+            ["Componente", "Placebo nov-22→nov-23", "nov-23→jun-24", "nov-23→jun-25", "nov-23→ago-26"], filas,
+            alin="lrrrr", sep_filas=(4,),
+            nota="Diferencia larga entre bancos: cambio de cada componente sobre la exposición estandarizada y los "
+                 "controles de noviembre de 2023, ponderado por activo, errores HC1 (57 a 60 entidades con dato). "
+                 "Cuentas corrientes: 311706/12/23/24; caja de ahorros: 311718/22; cuenta sueldo: 311726. Fuente: "
+                 "`H9/resultados/h9_bancos_depositos_vista.csv` (datos: `datos/bcra/descargar_depositos_detalle.py`).")
+    D.lectura(r"""Cada celda es cuánto más cambió ese tipo de depósito (en puntos del activo del banco) en un banco
+con un desvío más de exposición, entre las dos fechas de la columna. La primera columna es un placebo: el año previo
+al desarme.""",
+              r"""La pérdida de depósitos a la vista de los bancos expuestos está casi entera en **cuentas
+corrientes privadas**, la cuenta típica de las empresas: −3,7 pp de los −4,1 pp de la vista privada a agosto de 2026.
+Caja de ahorros, cuenta sueldo y otras cuentas a la vista no se mueven. Con cinco meses y no la serie mensual, la
+diferencia larga tiene menos potencia que la tabla 11 y ningún coeficiente llega al 5 %; el placebo está limpio. El
+tercil más expuesto no perdió cuentas sueldo aunque eran el 30 % de su vista (sobre todo bancos públicos): la
+fuga fue de empresas. Cruzar con FCI *money market* y billeteras no se pudo hacer: la API del BCRA no publica esos
+saldos.""")
+
+    D.sub("6.7 El agregado: remonetización e intermediación")
+    dc = pd.read_csv(R9 / "h9_descomposicion_credito.csv")
+    filas = [[x["ventana"], ar(x["Δ log crédito real"], 1, True), ar(x["remonetización (Δ log depósitos)"], 1, True),
+              ar(x["intermediación (Δ log crédito/depósitos)"], 1, True), ar(x["crédito/depósitos inicial (%)"], 1),
+              ar(x["crédito/depósitos final (%)"], 1)] for _, x in dc.iterrows()]
+    D.tabla("Tabla 12d. Crédito real de los bancos = depósitos reales × crédito por peso depositado (100 × Δ log)",
+            ["Ventana", "Crédito", "Remonetización", "Intermediación", "C/D inicial (%)", "C/D final (%)"], filas,
+            alin="lrrrrr",
+            nota="Suma de los balances de todas las entidades, deflactada por IPC. Crédito al sector privado no "
+                 "financiero y depósitos totales, en pesos y moneda extranjera. Es una identidad contable, no una "
+                 "estimación causal. Fuente: `H9/resultados/h9_descomposicion_credito.csv`.")
+    D.fig(FIG_PAPER / "fig_h9_descomposicion_credito.png",
+          "**Figura 8b.** Crédito real de los bancos desde noviembre de 2023, separado en remonetización (depósitos "
+          "reales) e intermediación (crédito por peso depositado).")
+    D.lectura(r"""La identidad $\Delta\log C=\Delta\log D+\Delta\log(C/D)$ separa cuánto creció el crédito porque
+creció el fondeo (remonetización) y cuánto porque cada peso depositado se prestó más (intermediación). El balance
+liberado por el desarme solo puede haber actuado por el segundo término.""",
+              r"""Del piso de febrero de 2024 a agosto de 2026 el crédito real crece 92 puntos logarítmicos: 25
+vienen de más depósitos y 67 de más crédito por peso depositado (el cociente pasa de 36 % a 70 %). Además, entre la mitad
+y tres cuartos del aumento real de depósitos es en moneda extranjera. La recuperación fue **sobre todo de intermediación,
+no de remonetización**. Eso no contradice el resultado por banco (la intermediación subió igual en bancos expuestos
+y no expuestos), pero sí matiza la lectura de que la recuperación "es compatible con la remonetización": el término
+que domina es justamente el que comparten un canal de cantidad común a todo el sistema y una recuperación de la
+demanda de crédito, y este diseño no los separa.""")
     D.caja("hallazgo", "Resultado de H9", f"""
 **La primera etapa funciona y la segunda no.** Los bancos más expuestos pierden su deuda del BCRA y solo la
 reemplazan en parte con deuda del Tesoro: su deuda pública total cae {ar(-deuda_pp['_coef jul-24..jun-25'], 1)} a

@@ -65,6 +65,8 @@ cd ../externas              && python descargar_fuentes_externas.py
                                python descargar_deuda_tesoro.py
                                python actualizar_indec_hacienda.py   # y los demás actualizar_*.py
 cd ../bcra                  && python descargar_balances_entidades.py  # H9: balances por banco (requiere 7-Zip)
+                               python descargar_depositos_detalle.py   # H9 §12: depósitos por tipo de cuenta, 5 meses (no toca el panel)
+                               python descargar_tasas_activas.py       # H2 §10: tasas de documentos y adelantos (no toca el panel)
 cd ../paneles               && python armonizar_datos.py
 cd ..                       && python validar_datos.py               # sale con código 1 si hay errores
 ```
@@ -90,9 +92,9 @@ Tiempos aproximados: H1 30 s, cada H2 15–30 s, H9 agregado 15 s, H9 por banco 
 |---|---|---|
 | `empirico/H1/analisis_datos_completo.ipynb` | H1: deuda → tasa | (en el notebook) |
 | `empirico/H2/analisis_datos.ipynb` | H2 v1: stock de deuda → FBKF, búsqueda de confusores | (en el notebook) |
-| `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8, robustez con la FBKF deflactada por INDEC (§9) | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
-| `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png` |
-| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva; reasignación entre bancos (cocientes de fondeo, terciles de exposición, crédito sobre depósitos) | `H9/resultados/h9_bancos_*.csv` (incl. `h9_bancos_reasignacion_*.csv` y las series mensuales por tercil que usa la presentación), `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` |
+| `empirico/H2/analisis_tasa_real.ipynb` | H2: tasa real ex ante como shock, crédito como dependiente, Newey-West, deflactores de FBKF, proyecciones locales h=0…8, robustez con la FBKF deflactada por INDEC (§9), tasa activa (documentos, adelantos) en vez de BADLAR (§10) | `H2/resultados/h2_*.csv`, `fig_h2_*.png` |
+| `empirico/H9/estudio_eventos_agregado.ipynb` | H9: estudio de eventos mensual 2022–2026 del crédito real; descomposición del crédito en remonetización e intermediación (§4) | `H9/resultados/h9_*.csv`, `fig_h9_estudio_eventos.png`, `fig_h9_descomposicion_credito.png` |
+| `empirico/H9/estudio_eventos_bancos.ipynb` | H9: exposición por banco a LELIQ/pases (nov-23, 2023, 2022) → crédito, deuda pública, depósitos por tipo y tasa pasiva; reasignación entre bancos (cocientes de fondeo, terciles de exposición, crédito sobre depósitos); inferencia con pocos bancos (placebo de fecha, permutación, wild cluster bootstrap, §11); depósitos a la vista por tipo de cuenta (§12) | `H9/resultados/h9_bancos_*.csv` (incl. `h9_bancos_reasignacion_*.csv` y las series mensuales por tercil que usa la presentación), `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` |
 
 Los resultados y su interpretación están en el `hallazgos.md` de cada hipótesis.
 
@@ -106,6 +108,9 @@ LaTeX, más los cinco notebooks completos. Se regenera con
 python empirico/documento/armar_documento.py                 # re-ejecuta copias de los notebooks
 python empirico/documento/armar_documento.py --sin-ejecutar  # reusa las copias de documento/_ejecutados/
 ```
+
+La versión que re-ejecuta inyecta una celda de estilo y reescribe las figuras de `proyecto_final_macro3/figuras/`
+con otra estética: después de correrla, `git checkout -- proyecto_final_macro3/figuras/`.
 
 Las copias se ejecutan con una celda de estilo inyectada (`estilo_notebooks.py`: paleta y tipografía
 comunes, tablas de pandas en LaTeX); los notebooks originales no se tocan. Al ejecutarse, algunos
@@ -121,7 +126,7 @@ El texto y las tablas del documento están en `empirico/documento/contenido.py`.
 | `fig2_did_bancos.{pdf,png}` (alternativa gráfica a la Tabla 2) | `python proyecto_final_macro3/codigo/fig2_did_bancos.py` (lee `empirico/H9/resultados/h9_bancos_did_tramos.csv`) |
 | `tablas/*.tex` (tablas del paper) | `python proyecto_final_macro3/codigo/tablas_paper.py` (lee los CSV de `empirico/H*/resultados/`) |
 | `fig_h2_tasa_real_exante.png`, `fig_h2_coeficientes.png`, `fig_h2_proyecciones_locales.png` | `empirico/H2/analisis_tasa_real.ipynb` |
-| `fig_h9_estudio_eventos.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
+| `fig_h9_estudio_eventos.png`, `fig_h9_descomposicion_credito.png` | `empirico/H9/estudio_eventos_agregado.ipynb` |
 | `fig_h9_composicion_activo.png`, `fig_h9_bancos_estudio_eventos.png`, `fig_h9_reasignacion.png` | `empirico/H9/estudio_eventos_bancos.ipynb` |
 
 Compilación del paper, desde `proyecto_final_macro3/`:

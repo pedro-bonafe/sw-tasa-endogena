@@ -9,8 +9,10 @@ Qué hace
      inyectada (estilo_notebooks.py) que unifica la estética de los gráficos y hace que toda tabla de
      pandas se muestre también como LaTeX. Las copias ejecutadas quedan en documento/_ejecutados/
      (no versionado). Ojo: al ejecutarse, H2/analisis_tasa_real y los notebooks de H9 vuelven a
-     escribir sus tablas en resultados/ y sus figuras en proyecto_final_macro3/figuras/ (mismo
-     contenido: son deterministas).
+     escribir sus tablas en resultados/ (mismo contenido: son deterministas) y sus figuras en
+     proyecto_final_macro3/figuras/. Las FIGURAS NO quedan iguales: la celda de estilo inyectada
+     cambia la estética y el tamaño de los PNG. Después de correr este script, restaurarlas con
+     `git checkout -- proyecto_final_macro3/figuras/` o re-ejecutar los notebooks originales.
   2. Arma el texto del documento de trabajo (contenido.py), con las tablas construidas desde los
      CSV de H*/resultados/ y renderizadas en LaTeX (MathJax).
   3. Escribe documento/documento_trabajo_empirico.html: un único archivo con las figuras

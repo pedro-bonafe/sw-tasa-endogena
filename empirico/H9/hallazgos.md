@@ -254,3 +254,45 @@ depósitos no cambia (0,49) y el de exposición es nulo (−0,1, p = 0,95). Sin 
 - Advertencia de composición: el tercil alto está dominado por Provincia de Buenos Aires, Ciudad, Credicoop e
   Hipotecario, y el medio por el Nación y los grandes privados. Parte de la caída de depósitos del tercil alto
   son depósitos del sector público (§7), que bajaron con el ajuste fiscal.
+
+## 2026-12-10 — Inferencia con pocos bancos, depósitos a la vista y descomposición agregada (`estudio_eventos_bancos.ipynb` §11–§12, `estudio_eventos_agregado.ipynb` §4)
+
+**1. Inferencia (§11).** Sobre las cuatro dependientes principales de la Tabla 2 (ponderadas por activo). Tabla:
+`resultados/h9_bancos_inferencia.csv`.
+
+| Dependiente | Tramo | Coef. | p agrupado | p permutación (999) | p wild bootstrap (1.999) |
+|---|---|---|---|---|---|
+| Crédito (pp) | dic-23..jun-24 / jul-24..jun-25 / jul-25..ago-26 | −0,2 / −1,8 / −1,7 | 0,87 / 0,29 / 0,57 | 0,88 / 0,27 / 0,69 | 0,86 / 0,29 / 0,56 |
+| 100·log crédito real | ídem | −4,7 / −7,7 / −7,2 | 0,25 / 0,10 / 0,23 | 0,13 / 0,05 / 0,27 | 0,26 / 0,13 / 0,22 |
+| Depósitos (pp) | ídem | −1,4 / −6,3 / −11,7 | 0,72 / 0,18 / 0,030 | 0,46 / 0,08 / 0,032 | 0,71 / 0,19 / 0,025 |
+| Deuda pública total (pp) | ídem | −0,9 / −7,5 / −9,9 | 0,84 / 0,014 / <0,001 | 0,73 / 0,005 / 0,001 | 0,84 / 0,019 / <0,001 |
+
+Placebo de fecha (solo ene-22..nov-23, tratamiento ficticio en cada mes de jun-22 a jun-23): **0 de 52**
+coeficientes con p<0,05 (`resultados/h9_bancos_placebo_fecha.csv`). Implementación por Frisch-Waugh-Lovell
+(QR con pivoteo); reproduce exactamente `did_tramos`. Los errores agrupados con 61 bancos no exageran la precisión.
+
+**2. ¿Qué depósitos a la vista? (§12).** Detalle por cuenta para nov-22, nov-23, jun-24, jun-25 y ago-26
+(`../datos/bcra/descargar_depositos_detalle.py` → `../datos/bcra/depositos_detalle_entidades.csv`; no toca el
+panel). Diferencia larga entre bancos sobre la exposición y los controles de nov-23, ponderada, HC1 (57–60
+entidades). Por desvío de exposición, nov-23 → ago-26 (pp del activo de nov-23): cuentas corrientes privadas −3,7
+(p=0,19); caja de ahorros −0,4; cuenta sueldo +0,0; otras vista −0,0; plazo fijo privado +0,1; vista sector público
+−0,8; plazo sector público −1,3. Placebo nov-22 → nov-23: todo n.s. La pérdida de vista está casi entera en
+**cuentas corrientes (empresas)**; el tercil alto no perdió cuentas sueldo pese a que eran el 30 % de su vista.
+Con cinco meses la diferencia larga tiene menos potencia que el DiD mensual de §7 (vista −4,5, p=0,019). El cruce
+con FCI *money market* y billeteras no se hizo: la API del BCRA no publica esos saldos.
+
+**3. Remonetización e intermediación (agregado §4).** Identidad $\Delta\log C=\Delta\log D+\Delta\log(C/D)$ sobre
+la suma de los balances, deflactada por IPC (`resultados/h9_descomposicion_credito.csv`,
+`fig_h9_descomposicion_credito.png`).
+
+| Ventana | Δ log crédito | Remonetización | Intermediación | C/D |
+|---|---|---|---|---|
+| nov-23 → piso (feb-24) | −24,8 | −2,4 | −22,4 | 44,7 % → 35,7 % |
+| feb-24 → ago-26 | +92,1 | +25,0 | +67,1 | 35,7 % → 69,8 % |
+| nov-23 → ago-26 | +67,3 | +22,6 | +44,7 | 44,7 % → 69,8 % |
+
+Dos tercios de la recuperación son intermediación (más crédito por peso depositado), no remonetización, y buena
+parte del aumento real de depósitos es en moneda extranjera (+9,6 de +12,3 billones de pesos de nov-23 entre nov-23
+y ago-26). **Matiza la frase del paper** ("más compatible con la desinflación y la remonetización"): el término
+dominante es el que comparten un canal de cantidad común a todos los bancos y una recuperación de la demanda de
+crédito, y el diseño por banco no los separa.

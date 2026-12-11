@@ -367,10 +367,9 @@ locales, crédito, series interrumpidas, estudio de eventos y DiD). La máxima d
 redondeo de punto flotante: el notebook reproduce exactamente los cálculos del paper a partir de los paneles
 versionados.
 
-La descomposición del crédito (sección 5.4), que el paper sumó a su apéndice, también coincide. Las seis filas con
-asterisco suman 185 celdas de los análisis que el paper todavía no cita (tasa activa, placebo de fecha, permutación,
-*wild bootstrap* y depósitos a la vista por tipo) y también coinciden, con
-diferencias de $10^{-15}$ o menos. Los $p$-valores de permutación y del *wild bootstrap* son idénticos porque las dos
+Los análisis que el paper sumó a su apéndice después (tasa activa, descomposición del crédito, placebo de fecha,
+permutación y *wild bootstrap*) también coinciden, igual que el único que el paper todavía no cita (fila con
+asterisco: depósitos a la vista por tipo), con diferencias de $10^{-15}$ o menos. Los $p$-valores de permutación y del *wild bootstrap* son idénticos porque las dos
 versiones usan la misma semilla y sacan los números aleatorios en el mismo orden.
 """
 
@@ -390,8 +389,9 @@ mismo patrón que con la BADLAR: un efecto negativo en $h=0,\dots,6$ antes de 20
 agrupada ni en el segundo cepo. Los "+ en h = 8" de 2019–2024 son un solo horizonte, con 14 trimestres.
 
 **Implicancia.** El canal de precio no depende de usar una tasa pasiva administrada: aparece igual con la tasa que
-paga quien invierte. Este análisis es posterior al paper y el paper no lo cita; sería una línea de robustez natural
-para el Apéndice C.
+paga quien invierte. El paper lo incorpora en una tabla del apéndice ("H2 con la tasa que pagan las empresas") y en
+el texto de robustez: "negativo y significativo al 5 % en 47 de 48 combinaciones" (las dos tasas activas; con la
+BADLAR son 24 de 24). Esas cifras, la excepción y los seis efectos base están en la conciliación de la sección 7.1.
 """
 
 H9A_DESCOMP = r"""
@@ -439,8 +439,10 @@ El crédito en logaritmos del segundo tramo queda cerca del 5 % con la permutaci
 **negativo**: si algo, los bancos liberados prestaron menos, no más.
 
 **Implicancia.** Con 61 bancos y ponderación por activo, los errores agrupados no están subestimando la
-incertidumbre: la conclusión de la Tabla 2 no es un artefacto de la inferencia. Una nota al pie en la Tabla 2 del
-paper podría citarlo.
+incertidumbre: la conclusión de la Tabla 2 no es un artefacto de la inferencia. El paper lo incorpora en una tabla
+del apéndice ("inferencia con pocos bancos"), cuya nota dice además que ningún coeficiente placebo es significativo
+al 10 % (el $p$ mínimo es 0,105). La sección 7.1 concilia las 48 celdas de esa tabla, leídas del `.tex` que usa el
+paper.
 """
 
 H9B_VISTA = r"""
@@ -462,4 +464,64 @@ empresas, no en los ahorristas ni en los plazos fijos. Esto refuerza que los ban
 con plazos fijos remunerados que se fueron con el desarme. Es más compatible con que las empresas movieran sus
 cuentas operativas a otros bancos (en la línea de la sección 6.8). Este análisis es posterior al paper y el paper
 no lo cita.
+"""
+
+CONCLUSION_FINAL = r"""
+**Qué obtuvimos.** El trabajo responde la pregunta en tres pasos:
+
+1. **El mecanismo teórico (deuda → tasa, $\phi$) no se puede identificar.** El efecto agrupado es una diferencia
+   de nivel entre regímenes cambiarios. Dentro de cada régimen, en diferencias o controlando por la brecha cambiaria,
+   desaparece (sección 3).
+2. **El canal de precio sí aparece.** Un desvío más de tasa real reduce la FBKF en cantidades entre 4,6 % y 6,5 % de
+   su media. Es robusto a confusores, deflactores, regresión robusta y a usar tasas activas (sección 4).
+3. **El desarme de 2023–2024 es el experimento.** En la serie agregada, el crédito real cambia de trayectoria justo
+   cuando terminan los pases (julio de 2024) y queda muy por encima de lo que predice su dinámica previa (sección 5).
+   Banco por banco, los bancos a los que el desarme les liberó más balance **no prestaron más** que el resto:
+   perdieron depósitos, y el crédito siguió al fondeo (sección 6). Esto sobrevive a placebos, permutaciones y
+   *wild bootstrap*.
+
+**Por qué los resultados son coherentes con un *crowding in*.** La recuperación del crédito empieza con el fin de la
+deuda remunerada y no con el cambio de gobierno. Es grande (de 38 a 119 puntos log por encima de los
+contrafactuales) y persistente. La mayor parte vino de prestar más por peso depositado: el cociente
+crédito/depósitos casi se duplicó, que es exactamente el margen por el que un balance liberado de LELIQ y pases
+tendría que convertirse en crédito. Además, el diseño por banco mide efectos **relativos**. Si el desarme liberó
+fondos que se movieron entre bancos (los depósitos que perdieron los expuestos aparecieron en otros, que prestaron
+más), un efecto común a todo el sistema quedaría invisible en el DiD. El diseño descarta el canal de balance de cada
+banco, pero no un *crowding in* a nivel sistema.
+
+**Por qué no alcanza para probarlo.** En los mismos meses pasaron otras cosas que explican buena parte de la misma
+suba:
+
+- **La desinflación.** La inflación mensual bajó de 25,5 % en diciembre de 2023 a un promedio de 2,4 % en los
+  últimos doce meses. Con la desinflación, el crédito deja de licuarse y vuelve la demanda de crédito en pesos.
+- **La remonetización.** Desde el piso de febrero de 2024, un cuarto de la suba del crédito (25 de 92 puntos log)
+  es simplemente que hay más depósitos reales, sobre todo en moneda extranjera y plazo fijo. Eso no tiene nada que
+  ver con el balance liberado.
+- **La licuación previa.** Parte de la suba de la intermediación es recuperar lo que se licuó entre noviembre de
+  2023 y febrero de 2024: el cociente crédito/depósitos bajó de 44,7 % a 35,7 % y recién después subió a 69,8 %.
+  Medido desde noviembre de 2023, la intermediación explica 45 de los 67 puntos, no 67 de 92.
+- **El costo del crédito subió.** La tasa real ex ante pasó de −3,9 % anual (promedio enero de 2022 a noviembre de
+  2023) a 10,7 % (promedio desde julio de 2024). Si el canal de precio estimado en la sección 4 opera, esto empuja
+  la inversión **hacia abajo**. Un *crowding in* vía tasas no explica la recuperación.
+
+La serie agregada es una sola historia con todos estos cambios superpuestos. El tamaño del efecto depende casi por
+completo de qué se suponga que habría pasado sin desarme (38 o 119 puntos). El único diseño que separa el desarme de
+lo demás, la comparación entre bancos, no encuentra el efecto de cantidad que predice el desplazamiento.
+
+**Dónde estamos.** La respuesta defendible hoy es la del paper: **canal de precio sí, canal de cantidad no a nivel
+de banco, $\phi$ no identificado**. La recuperación del crédito de 2024–2026 es compatible con un *crowding in* a nivel
+sistema, pero es igual de compatible con la desinflación y la remonetización, y la evidencia disponible no permite
+distinguirlos. Lo que sí se puede afirmar es que no ocurrió por el mecanismo más directo, que los bancos usaran el
+balance liberado para prestar.
+
+**Qué haría falta para probarlo.**
+
+1. **Datos por deudor** (Central de Deudores del BCRA). Comparar a la misma empresa con dos bancos de distinta
+   exposición, con efectos fijos de empresa, separa la oferta de la demanda de crédito (Khwaja y Mian, 2008).
+2. **Un contrafactual de demanda.** Por ejemplo, otro país o sector que tuvo una desinflación sin un desarme
+   equivalente, o el crédito en moneda extranjera, que no compitió con las LELIQ.
+3. **Más tiempo y la inversión posterior a 2024.** La FBKF trimestral de la muestra termina en 2024. Con 2025–2026
+   se podría ver si la inversión acompañó al crédito, que es lo que en definitiva importa para el modelo.
+4. **Separar la remonetización por moneda.** Una buena parte del aumento real de los depósitos es en dólares, y
+   habría que ver si ese fondeo se prestó en dólares o en pesos.
 """

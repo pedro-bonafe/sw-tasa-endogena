@@ -359,7 +359,7 @@ reproducir el notebook. Desde la raíz del repositorio:</p>
 <pre class="code">python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py
 python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py</pre>
 <p>El primero arma <code>documento_trabajo_macro3.ipynb</code> a partir de las partes <code>codigo/nb_00_intro.py</code> …
-<code>nb_07_cierre.py</code> y los textos de <code>codigo/analisis.py</code>, y lo ejecuta (unos dos minutos). Con
+<code>nb_08_conclusion.py</code> y los textos de <code>codigo/analisis.py</code>, y lo ejecuta (unos dos minutos). Con
 <code>--sin-ejecutar</code> solo lo escribe. El segundo convierte el notebook ejecutado en este HTML.</p>
 <h3>Qué escribe el notebook</h3>
 <ul>

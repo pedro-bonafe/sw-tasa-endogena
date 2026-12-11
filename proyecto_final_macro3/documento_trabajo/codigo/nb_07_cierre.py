@@ -54,8 +54,8 @@ md(r"""
 Las tablas del paper se generan (`codigo/tablas_paper.py`) desde los CSV que escriben los notebooks de
 `empirico/H2` y `empirico/H9`. Este notebook reescribió esos mismos cálculos de forma independiente y guardó sus propios
 CSV en `documento_trabajo/resultados/`. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
-versiones de los coeficientes. Las filas con asterisco son análisis que el paper todavía no cita (secciones 4.8, 6.9
-y 6.10), pero también se verifican contra `empirico/`.
+versiones de los coeficientes. La fila con asterisco es un análisis que el paper todavía no cita (sección 6.10), pero
+también se verifica contra `empirico/`.
 """)
 
 code(r"""
@@ -96,9 +96,9 @@ filas.append(comparar("H9: DiD por tramo (Tabla 2)", nuestro_l, suyo_l, ["depend
 # Análisis agregados después del paper (no están en el texto del paper; se comparan con los CSV de empirico/)
 MAPA_ESP = {"(a') + crédito privado rezagado": "(a') + crédito rezagado", "(c') + VIX + Fed funds": "(c') + VIX + Fed"}
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_tasa_activa.csv").replace({"muestra": MAPA_M, "especificacion": MAPA_ESP})
-filas.append(comparar("H2: tasa activa, 72 regresiones (§4.8)*", tasa_activa, suyo, ["tasa", "especificacion", "muestra"], "efecto_%media"))
+filas.append(comparar("H2: tasa activa, 72 regresiones (§4.8)", tasa_activa, suyo, ["tasa", "especificacion", "muestra"], "efecto_%media"))
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_tasa_activa_lp.csv").replace({"muestra": MAPA_M})
-filas.append(comparar("H2: tasa activa, proyecciones locales (§4.8)*", lp_ta, suyo, ["tasa", "muestra"], "efecto medio h=0..8"))
+filas.append(comparar("H2: tasa activa, proyecciones locales (§4.8)", lp_ta, suyo, ["tasa", "muestra"], "efecto medio h=0..8"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_descomposicion_credito.csv")
 filas.append(comparar("H9: descomposición del crédito (§5.4, figura del apéndice)", descomp, suyo, ["ventana"], "Δ log crédito real"))
 filas.append(comparar("H9: descomposición, intermediación (§5.4)", descomp, suyo, ["ventana"], "intermediación (Δ log crédito/depósitos)"))
@@ -106,10 +106,10 @@ MAPA_INF = {"crédito privado (pp del activo nov-23)": "Crédito privado (pp)", 
             "depósitos (pp)": "Depósitos (pp)", "deuda pública total (pp)": "Deuda pública total (pp)"}
 MAPA_TR = dict(zip(["dic-23..jun-24", "jul-24..jun-25", "jul-25..fin"], TRAMOS))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_bancos_placebo_fecha.csv").replace({"dependiente": MAPA_INF})
-filas.append(comparar("H9: placebo de fecha (§6.9)*", placebo, suyo, ["fecha_falsa", "dependiente"], "coef"))
+filas.append(comparar("H9: placebo de fecha (§6.9)", placebo, suyo, ["fecha_falsa", "dependiente"], "coef"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_bancos_inferencia.csv").replace({"dependiente": MAPA_INF, "tramo": MAPA_TR})
 for v in ["p_permutacion", "p_wild"]:
-    filas.append(comparar(f"H9: inferencia, {v.replace('_', ' ')} (§6.9)*", inferencia, suyo, ["dependiente", "tramo"], v))
+    filas.append(comparar(f"H9: inferencia, {v.replace('_', ' ')} (§6.9)", inferencia, suyo, ["dependiente", "tramo"], v))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_bancos_depositos_vista.csv")
 filas.append(comparar("H9: depósitos a la vista por tipo (§6.10)*", vista, suyo, ["componente", "ventana"], "coef"))
 T72 = pd.DataFrame(filas).set_index("Tabla")

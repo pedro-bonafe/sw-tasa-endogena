@@ -18,6 +18,7 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 | 5. Desarme agregado | series de tiempo interrumpidas y contrafactuales, crédito mensual; remonetización e intermediación (5.4) | §5.3; apéndice: tabla de series interrumpidas, figuras de contrafactuales y de descomposición del crédito |
 | 6. Desarme banco por banco | composición del activo, exposición, estudio de eventos, DiD por tramo, fondeo, reasignación; inferencia con pocos bancos (6.9) y depósitos a la vista por tipo (6.10) | §5.3–5.4, Tabla 2; apéndice: tabla de fondeo, figuras de composición del activo, estudio de eventos por banco y reasignación |
 | 7. Conciliación y síntesis | los números de este notebook contra los del paper, y las respuestas | §6 |
+| 8. Conclusión | qué obtuvimos, por qué es coherente con un *crowding in* y por qué no alcanza para probarlo | §6 |
 
 **Convenciones.**
 

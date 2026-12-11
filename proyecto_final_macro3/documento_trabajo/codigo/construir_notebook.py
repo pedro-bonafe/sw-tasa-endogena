@@ -19,7 +19,8 @@ AQUI = Path(__file__).resolve().parent
 TC = AQUI.parent
 DESTINO = TC / "documento_trabajo_macro3.ipynb"
 PARTES = ["nb_00_intro.py", "nb_01_datos.py", "nb_02_modelo.py", "nb_03_h1.py", "nb_04_h2.py",
-          "nb_05_h9_agregado.py", "nb_06_h9_bancos.py", "nb_07_cierre.py"]
+          "nb_05_h9_agregado.py", "nb_06_h9_bancos.py", "nb_07_cierre.py",
+          "nb_08_conclusion.py"]
 
 cells = []
 

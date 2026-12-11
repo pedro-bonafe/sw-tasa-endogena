@@ -587,7 +587,7 @@ banco por cada punto de depósitos que ganó, y si la exposición agrega algo un
 analisis("H9B_REASIGNACION")
 
 md(r"""
-## 6.9 Inferencia con pocos bancos: placebo de fecha, permutación y *wild cluster bootstrap*
+## 6.9 Inferencia con pocos bancos: placebo de fecha, permutación y *wild cluster bootstrap* (tabla del apéndice del paper)
 
 La Tabla 2 del paper (Tabla 6.8) usa errores agrupados por banco con 61 grupos. Con pocos grupos y ponderación por
 activo (unos pocos bancos grandes pesan mucho), el error agrupado puede **subestimar la incertidumbre**. Tres chequeos
@@ -690,7 +690,9 @@ T614 = pd.DataFrame({"Significativos (p < 0,05)": [f"{int(s)} de 13" for s in re
 tabla_latex(T614, "Tabla 6.14. Placebo de fecha: tratamiento ficticio en cada mes de jun-22 a jun-23", "t6_14_placebo_fecha",
             alinear="rrrr", nota="Solo datos de ene-22 a nov-23. Mismo diseño que la Tabla 6.8 (ponderado por activo, efectos "
                                   "fijos de banco y de mes, controles × mes); errores agrupados por banco.")
-print(f"Placebos significativos al 5 %: {int((placebo['p'] < 0.05).sum())} de {len(placebo)}")
+print(f"Placebos significativos al 5 %: {int((placebo['p'] < 0.05).sum())} de {len(placebo)}; al 10 %: {int((placebo['p'] < 0.10).sum())}")
+anotar("H9 bancos", "Placebo de fecha: coeficientes significativos al 10 % (de 52)", int((placebo["p"] < 0.10).sum()), 0,
+       "Apéndice, nota de la tabla de inferencia: 'ninguno de los 52'")
 
 fig, ax = plt.subplots(figsize=(6.5, 2.8))
 for (etiqueta, _), color in zip(DEP_INF.items(), [ROJO, INK, AZUL, VERDE]):
@@ -741,6 +743,26 @@ tabla_latex(T615, "Tabla 6.15. Tabla 2 del paper con tres formas de inferencia",
             nota="Ponderado por activo. p agrupado: error agrupado por banco, aproximación normal (el de la Tabla 6.8). "
                  "p permutación: 999 reasignaciones aleatorias de la exposición entre bancos. p wild: wild cluster bootstrap "
                  "restringido, Rademacher, 1.999 repeticiones. Estrellas con el p agrupado.")
+# Conciliación celda a celda contra la tabla de inferencia del paper (se lee el .tex que \input-ea el paper)
+import re as _re
+tex_inf = (RAIZ / "proyecto_final_macro3" / "tablas" / "tabA_inferencia.tex").read_text(encoding="utf-8")
+num_tex = lambda s: None if "<" in s else float(s.replace("$-$", "-").replace(",", ".").strip())
+filas_tex, dep_tex = [], None
+for linea in tex_inf.splitlines():
+    m_ = _re.match(r"\\multicolumn\{5\}\{l\}\{\\emph\{(.+?)\}\}", linea.strip())
+    if m_:
+        dep_tex = m_.group(1).replace("$100\\cdot\\log$", "100·log")
+    elif linea.strip().startswith("\\quad"):
+        celdas = [c.strip() for c in linea.strip()[5:].rstrip("\\ ").split("&")]
+        filas_tex.append([dep_tex, celdas[0]] + [num_tex(c) for c in celdas[1:]])
+tex_df = pd.DataFrame(filas_tex, columns=["dependiente", "tramo", "coef", "p_cluster", "p_permutacion", "p_wild"])
+tex_df["tramo"] = tex_df["tramo"].map(dict(zip(["dic-23 a jun-24", "jul-24 a jun-25", "jul-25 a ago-26"], TRAMOS)))
+print("Filas leídas de la tabla del paper:", len(tex_df))
+for (_, r_nb), (_, r_tx) in zip(inferencia.iterrows(), tex_df.iterrows()):
+    assert r_nb["dependiente"] == r_tx["dependiente"] and r_nb["tramo"] == r_tx["tramo"], (r_nb["dependiente"], r_tx["dependiente"])
+    for col, nom in [("coef", "coef."), ("p_cluster", "p agrupado"), ("p_permutacion", "p permutación"), ("p_wild", "p wild")]:
+        anotar("H9 bancos", f"Inferencia: {r_nb['dependiente']}, {r_nb['tramo']}, {nom}", r_nb[col], r_tx[col],
+               "Apéndice, tabla de inferencia" + (" ('<0,001')" if r_tx[col] is None else ""))
 dif = (inferencia[["p_permutacion", "p_wild"]].sub(inferencia["p_cluster"], axis=0)).abs()
 print(f"Máxima diferencia con el p agrupado: permutación {ar(dif['p_permutacion'].max(), 3)}, wild {ar(dif['p_wild'].max(), 3)}")
 cambia = inferencia[((inferencia["p_cluster"] < 0.05) != (inferencia["p_wild"] < 0.05)) |

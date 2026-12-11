@@ -157,7 +157,7 @@ python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py           # 
 
 | Salida (`proyecto_final_macro3/documento_trabajo/`) | Contenido |
 |---|---|
-| `documento_trabajo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_07_cierre.py` y los textos de análisis de `codigo/analisis.py` |
+| `documento_trabajo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_08_conclusion.py` y los textos de análisis de `codigo/analisis.py` |
 | `documento_trabajo_macro3.html` | Pestañas: notebook completo (tablas en LaTeX con MathJax), acceso a los datos (paneles descargables, fuentes, diccionario), conciliación con el paper, paper y replicación |
 | `figuras/*.png`, `tablas/*.tex`, `resultados/*.csv` | Cada figura, tabla (booktabs) y resultado del notebook |
 

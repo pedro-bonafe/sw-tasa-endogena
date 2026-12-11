@@ -454,7 +454,7 @@ muestra cortada en dos fechas distintas. Si el efecto fuera un rasgo estable del
 analisis("H2_DESARME")
 
 md(r"""
-## 4.8 ¿Y con una tasa activa? Documentos a sola firma y adelantos en cuenta corriente
+## 4.8 ¿Y con una tasa activa? Documentos a sola firma y adelantos en cuenta corriente (tabla del apéndice del paper)
 
 La BADLAR es una tasa **pasiva** (lo que los bancos pagan por depósitos grandes), y en buena parte de la muestra la
 administró el BCRA. Quien invierte enfrenta una tasa **activa**. Si el canal de precio es real, el efecto tiene que
@@ -559,6 +559,19 @@ tabla_latex(T410, "Tabla 4.11. Las ocho especificaciones por tasa y muestra: cu�
             lineas_antes=("Documentos a sola firma: Agrupada", "Adelantos en cuenta corriente: Agrupada"),
             nota="Ocho especificaciones: base, cinco confusores (sección 4.2), sin 2020 y Huber. Efectos en % de la media "
                  "por un desvío estándar; p de Newey-West (de Huber en la regresión robusta).")
+NOTA_TA = "Apéndice, tabla de la tasa activa"
+for shock, nom in [("r_real_documentos", "documentos"), ("r_real_adelantos", "adelantos")]:
+    x = base_ta[base_ta["shock"] == shock].set_index("muestra")
+    for m, v in zip(MUESTRAS, {"r_real_documentos": [-3.6, -5.5, -5.7], "r_real_adelantos": [-4.3, -6.2, -6.3]}[shock]):
+        anotar("H2", f"Tasa activa ({nom}), base, {m} (% media)", x.loc[m, "efecto_%media"], v, NOTA_TA)
+cuenta_ta = tasa_activa.assign(ok=ok).groupby("shock")["ok"].sum()
+for shock, nom, v in [("r_real_exante", "BADLAR", 24), ("r_real_documentos", "documentos", 23), ("r_real_adelantos", "adelantos", 24)]:
+    anotar("H2", f"Tasa activa: negativas con p<0,05, {nom} (de 24)", cuenta_ta[shock], v, NOTA_TA + ", última columna")
+anotar("H2", "Tasa activa: negativas con p<0,05, las dos activas (de 48)", cuenta_ta[["r_real_documentos", "r_real_adelantos"]].sum(), 47,
+       "Apéndice, Robustez: '47 de 48 combinaciones'")
+exc = tasa_activa[(tasa_activa["shock"] == "r_real_documentos") & (tasa_activa["especificacion"] == "sin 2020") & (tasa_activa["muestra"] == "2019–2024")].iloc[0]
+anotar("H2", "Tasa activa: excepción (documentos, sin 2020, 2019–2024), p", exc["p_nw"], 0.14, NOTA_TA + ", nota")
+anotar("H2", "Tasa activa: excepción, n", exc["n"], 18, NOTA_TA + ", nota")
 fallas = tasa_activa[~ok]
 print(f"Negativas y significativas al 5 %: {int(ok.sum())} de {len(tasa_activa)}")
 print("Las que no:", fallas[["tasa", "especificacion", "muestra", "efecto_%media", "p_nw"]].round(3).to_string(index=False))

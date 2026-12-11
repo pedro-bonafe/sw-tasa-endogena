@@ -33,6 +33,18 @@ H2,Correlación FBKF IPC empalmado vs. FBKF INDEC,0.2345052729799944,0.2,"§5.2:
 H2,"Tabla de deflactores: stock, FBKF INDEC, Agrupada (% media)",-0.6711634690206516,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
 H2,"Tabla de deflactores: stock, FBKF INDEC, 2006–2019 (% media)",0.2269779597161669,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
 H2,"Tabla de deflactores: stock, FBKF INDEC, 2019–2024 (% media)",5.609727995341779,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
+H2,"Tasa activa (documentos), base, Agrupada (% media)",-3.6123029059497953,-3.6,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa (documentos), base, 2006–2019 (% media)",-5.510468668780468,-5.5,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa (documentos), base, 2019–2024 (% media)",-5.7275443999450815,-5.7,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa (adelantos), base, Agrupada (% media)",-4.322972631516442,-4.3,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa (adelantos), base, 2006–2019 (% media)",-6.209360935858067,-6.2,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa (adelantos), base, 2019–2024 (% media)",-6.294314748086342,-6.3,"Apéndice, tabla de la tasa activa",coincide
+H2,"Tasa activa: negativas con p<0,05, BADLAR (de 24)",24.0,24.0,"Apéndice, tabla de la tasa activa, última columna",coincide
+H2,"Tasa activa: negativas con p<0,05, documentos (de 24)",23.0,23.0,"Apéndice, tabla de la tasa activa, última columna",coincide
+H2,"Tasa activa: negativas con p<0,05, adelantos (de 24)",24.0,24.0,"Apéndice, tabla de la tasa activa, última columna",coincide
+H2,"Tasa activa: negativas con p<0,05, las dos activas (de 48)",47.0,47.0,"Apéndice, Robustez: '47 de 48 combinaciones'",coincide
+H2,"Tasa activa: excepción (documentos, sin 2020, 2019–2024), p",0.13697028208442286,0.14,"Apéndice, tabla de la tasa activa, nota",coincide
+H2,"Tasa activa: excepción, n",18.0,18.0,"Apéndice, tabla de la tasa activa, nota",coincide
 H9 agregado,ITS (1): salto de nivel en jul-24 (puntos log),39.76325639234911,40.0,§5.3,≈
 H9 agregado,ITS (3): salto de nivel en jul-24 (puntos log),30.43831961150963,30.0,§5.3,≈
 H9 agregado,ITS (3): p del salto de jul-24,0.04805406249060309,0.048,"§5.3: p=0,048",coincide
@@ -62,3 +74,52 @@ H9 bancos,"DiD: depósitos, jul-25 a ago-26 (pp)",-11.687083848644843,-11.7,"§5
 H9 bancos,"Traspaso máximo a crédito (IC 95 % sup. / balance liberado), jul-24 a jun-25",0.20792635550118413,0.2,§5.4: 'descarta que más de una quinta parte',coincide
 H9 bancos,"Exposición 2022: crédito (pp), jul-25 a ago-26",-11.771169404108973,-11.8,"§5.4: −11,8",coincide
 H9 bancos,"Exposición 2022: crédito, p jul-25 a ago-26",0.0033576313609023434,0.003,"§5.4: p=0,003",coincide
+H9 bancos,Placebo de fecha: coeficientes significativos al 10 % (de 52),0.0,0.0,"Apéndice, nota de la tabla de inferencia: 'ninguno de los 52'",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), dic-23 a jun-24, coef.",-0.1663435261049457,-0.2,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), dic-23 a jun-24, p agrupado",0.8652183947434748,0.865,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), dic-23 a jun-24, p permutación",0.882,0.882,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), dic-23 a jun-24, p wild",0.8614307153576788,0.861,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-24 a jun-25, coef.",-1.8193381009458514,-1.8,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-24 a jun-25, p agrupado",0.2910598553179322,0.291,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-24 a jun-25, p permutación",0.266,0.266,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-24 a jun-25, p wild",0.288144072036018,0.288,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-25 a ago-26, coef.",-1.705299125063483,-1.7,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-25 a ago-26, p agrupado",0.5723837486696655,0.572,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-25 a ago-26, p permutación",0.692,0.692,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado (pp), jul-25 a ago-26, p wild",0.5592796398199099,0.559,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), dic-23 a jun-24, coef.",-4.702087956239421,-4.7,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), dic-23 a jun-24, p agrupado",0.24792452474831173,0.248,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), dic-23 a jun-24, p permutación",0.131,0.131,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), dic-23 a jun-24, p wild",0.26113056528264134,0.261,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-24 a jun-25, coef.",-7.7125524690267415,-7.7,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-24 a jun-25, p agrupado",0.099840651059385,0.1,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-24 a jun-25, p permutación",0.051,0.051,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-24 a jun-25, p wild",0.1295647823911956,0.13,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-25 a ago-26, coef.",-7.2040304444704715,-7.2,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-25 a ago-26, p agrupado",0.22789345210605183,0.228,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-25 a ago-26, p permutación",0.274,0.274,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Crédito privado real (100·log), jul-25 a ago-26, p wild",0.2161080540270135,0.216,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), dic-23 a jun-24, coef.",-1.4066378757537317,-1.4,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), dic-23 a jun-24, p agrupado",0.7166818521763387,0.717,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), dic-23 a jun-24, p permutación",0.459,0.459,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), dic-23 a jun-24, p wild",0.7073536768384192,0.707,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-24 a jun-25, coef.",-6.276025712933666,-6.3,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-24 a jun-25, p agrupado",0.18142404107056498,0.181,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-24 a jun-25, p permutación",0.082,0.082,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-24 a jun-25, p wild",0.18459229614807404,0.185,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-25 a ago-26, coef.",-11.687083848644804,-11.7,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-25 a ago-26, p agrupado",0.030191782231835385,0.03,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-25 a ago-26, p permutación",0.032,0.032,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Depósitos (pp), jul-25 a ago-26, p wild",0.02501250625312656,0.025,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), dic-23 a jun-24, coef.",-0.9488110683674691,-0.9,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), dic-23 a jun-24, p agrupado",0.8412529904688206,0.841,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), dic-23 a jun-24, p permutación",0.73,0.73,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), dic-23 a jun-24, p wild",0.8349174587293647,0.835,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-24 a jun-25, coef.",-7.493543279546329,-7.5,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-24 a jun-25, p agrupado",0.013865646983122204,0.014,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-24 a jun-25, p permutación",0.005,0.005,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-24 a jun-25, p wild",0.01900950475237619,0.019,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-25 a ago-26, coef.",-9.868490202714007,-9.9,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-25 a ago-26, p agrupado",3.4476640862202146e-06,,"Apéndice, tabla de inferencia",cualitativa
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-25 a ago-26, p permutación",0.001,0.001,"Apéndice, tabla de inferencia",coincide
+H9 bancos,"Inferencia: Deuda pública total (pp), jul-25 a ago-26, p wild",0.0,,"Apéndice, tabla de inferencia",cualitativa

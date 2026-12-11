@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering\small
+\caption{Tabla 6.15. Tabla 2 del paper con tres formas de inferencia}
+\label{tab:t6_15_inferencia}
+\begin{tabular}{llrrrr}
+\toprule
+Dependiente & Tramo & Coef. & p agrupado & p permutación & p wild \\
+\midrule
+Crédito privado (pp) & dic-23 a jun-24 & $-$0,17 & 0,865 & 0,882 & 0,861 \\
+ & jul-24 a jun-25 & $-$1,82 & 0,291 & 0,266 & 0,288 \\
+ & jul-25 a ago-26 & $-$1,71 & 0,572 & 0,692 & 0,559 \\
+\midrule
+Crédito privado real (100$\cdot$log) & dic-23 a jun-24 & $-$4,70 & 0,248 & 0,131 & 0,261 \\
+ & jul-24 a jun-25 & $-$7,71$^{*}$ & 0,100 & 0,051 & 0,130 \\
+ & jul-25 a ago-26 & $-$7,20 & 0,228 & 0,274 & 0,216 \\
+\midrule
+Depósitos (pp) & dic-23 a jun-24 & $-$1,41 & 0,717 & 0,459 & 0,707 \\
+ & jul-24 a jun-25 & $-$6,28 & 0,181 & 0,082 & 0,185 \\
+ & jul-25 a ago-26 & $-$11,69$^{**}$ & 0,030 & 0,032 & 0,025 \\
+\midrule
+Deuda pública total (pp) & dic-23 a jun-24 & $-$0,95 & 0,841 & 0,730 & 0,835 \\
+ & jul-24 a jun-25 & $-$7,49$^{**}$ & 0,014 & 0,005 & 0,019 \\
+ & jul-25 a ago-26 & $-$9,87$^{***}$ & $<$ 0,001 & 0,001 & $<$ 0,001 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Ponderado por activo. p agrupado: error agrupado por banco, aproximación normal (el de la Tabla 6.8). p permutación: 999 reasignaciones aleatorias de la exposición entre bancos. p wild: wild cluster bootstrap restringido, Rademacher, 1.999 repeticiones. Estrellas con el p agrupado.
+\end{table}

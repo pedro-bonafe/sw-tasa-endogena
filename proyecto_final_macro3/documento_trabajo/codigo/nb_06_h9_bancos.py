@@ -585,3 +585,290 @@ ese grupo de bancos ganó participación. La 6.13 es una regresión de corte tra
 banco por cada punto de depósitos que ganó, y si la exposición agrega algo una vez que se conoce el cambio de depósitos.
 """)
 analisis("H9B_REASIGNACION")
+
+md(r"""
+## 6.9 Inferencia con pocos bancos: placebo de fecha, permutación y *wild cluster bootstrap*
+
+La Tabla 2 del paper (Tabla 6.8) usa errores agrupados por banco con 61 grupos. Con pocos grupos y ponderación por
+activo (unos pocos bancos grandes pesan mucho), el error agrupado puede **subestimar la incertidumbre**. Tres chequeos
+sobre las cuatro dependientes principales de la Tabla 2, ponderadas por activo:
+
+1. **Placebo de fecha.** Solo con datos previos al desarme (enero de 2022 a noviembre de 2023), se finge que el
+   tratamiento empezó en cada mes entre junio de 2022 y junio de 2023, y se estima
+   $E_b\times\mathbf 1\{t>\text{fecha falsa}\}$ con los mismos efectos fijos y controles. Si el diseño es sano, no
+   debería aparecer nada.
+2. **Inferencia por permutación.** Se reasigna la exposición $E_b$ al azar entre los bancos (999 veces) y se reestiman
+   los tres coeficientes por tramo. El $p$-valor es la fracción de permutaciones con un coeficiente al menos tan grande
+   (en valor absoluto) como el observado:
+   $$p_{\text{perm}} = \frac{1 + \#\{r : |\hat\beta^{(r)}| \ge |\hat\beta|\}}{999 + 1}.$$
+   No depende de ninguna aproximación asintótica.
+3. **Wild cluster bootstrap restringido** (pesos de Rademacher por banco, 1.999 repeticiones, con la nula
+   $\beta_p=0$ impuesta), sobre el estadístico $t$ agrupado. Es la corrección estándar con pocos grupos (Cameron,
+   Gelbach y Miller, 2008).
+
+Para que las 999 + 1.999 reestimaciones sean rápidas se usa **Frisch-Waugh-Lovell**: los efectos fijos y los
+controles × mes se proyectan una sola vez (descomposición QR con pivoteo) y cada repetición solo reestima los tres
+coeficientes de tratamiento. El primer bloque verifica que, con la muestra completa, esa estimación coincide con la de
+la Tabla 6.8.
+""")
+
+code(r"""
+from scipy.linalg import qr as qr_pivot
+
+def proyector_fijos(datos, controles=CONTROLES, ponderar=True):
+    # Base ortonormal de [constante, controles × mes, efectos fijos de banco y de mes], ponderada por activo.
+    x = datos.reset_index(drop=True)
+    meses = sorted(x["mes"].unique())
+    ctrl = [(x[c] * (x["mes"] == m)).to_numpy(float) for m in meses[1:] for c in controles]
+    F = np.column_stack([np.ones(len(x)), *ctrl,
+                         pd.get_dummies(x["entidad"], drop_first=True, dtype=float).to_numpy(),
+                         pd.get_dummies(x["mes"], drop_first=True, dtype=float).to_numpy()])
+    w = x["entidad"].map(muestra_b["activo"]).to_numpy(float) if ponderar else np.ones(len(x))
+    sw = np.sqrt(w / w.mean())
+    Q, R, _ = qr_pivot(F * sw[:, None], mode="economic", pivoting=True)
+    rango = int((np.abs(np.diag(R)) > 1e-8 * np.abs(R[0, 0])).sum())
+    return Q[:, :rango], sw, rango
+
+def residualizar(Q, v):
+    return v - Q @ (Q.T @ v)
+
+def tratamientos(datos, Ez_b, tramos):
+    x = datos.reset_index(drop=True)
+    ez = x["entidad"].map(Ez_b).to_numpy(float)
+    return np.column_stack([ez * x["fecha"].between(a, b).to_numpy() for a, b in tramos.values()])
+
+def ols_cluster(T, y, grupos, k_total):
+    # Coeficientes y errores agrupados con la misma corrección de muestra chica que statsmodels.
+    # y puede ser un vector o una matriz n × B (una columna por repetición del bootstrap).
+    Y = y[:, None] if y.ndim == 1 else y
+    bread = np.linalg.inv(T.T @ T)
+    b = bread @ (T.T @ Y)
+    e = Y - T @ b
+    G = grupos.max() + 1
+    Gm = np.zeros((G, len(Y)))
+    Gm[grupos, np.arange(len(Y))] = 1.0
+    S = np.stack([Gm @ (T[:, [k]] * e) for k in range(T.shape[1])], axis=1)   # G × K × B
+    n = len(Y)
+    c = G / (G - 1) * (n - 1) / (n - k_total)
+    meat = np.einsum("gkb,glb->bkl", S, S)
+    V = c * np.einsum("kl,blm,mn->bkn", bread, meat, bread)
+    ee = np.sqrt(np.einsum("bkk->bk", V)).T
+    return (b[:, 0], ee[:, 0]) if y.ndim == 1 else (b, ee)
+
+DEP_INF = {"Crédito privado (pp)": "pp_prestamos_spnf", "Crédito privado real (100·log)": "y_prestamos_spnf",
+           "Depósitos (pp)": "pp_depositos", "Deuda pública total (pp)": "pp_deuda_publica"}
+Ez_banco = (muestra_b["E"] - muestra_b["E"].mean()) / muestra_b["E"].std()
+
+Q, sw, rango = proyector_fijos(d)
+grupos = pd.factorize(d.reset_index(drop=True)["entidad"])[0]
+T0 = residualizar(Q, tratamientos(d, Ez_banco, TRAMOS) * sw[:, None])
+b_fwl, ee_fwl = ols_cluster(T0, residualizar(Q, d["pp_prestamos_spnf"].to_numpy(float) * sw), grupos, rango + 3)
+ref_did = did_tramos(d, "pp_prestamos_spnf", ponderar=True)
+print("Crédito (pp), coeficientes  FWL:", np.round(b_fwl, 4), "  Tabla 6.8:", np.round([v[0] for v in ref_did.values()], 4))
+print("Crédito (pp), errores       FWL:", np.round(ee_fwl, 4), "  Tabla 6.8:", np.round([v[2] for v in ref_did.values()], 4))
+""")
+
+code(r"""
+# 6.9.1 Placebo de fecha: solo meses previos al desarme; tratamiento ficticio en cada mes de jun-22 a jun-23
+pre = d[d["fecha"] <= REF].reset_index(drop=True)
+Qp, swp, rangop = proyector_fijos(pre)
+gp = pd.factorize(pre["entidad"])[0]
+filas = []
+for falsa in pd.date_range("2022-06-30", "2023-06-30", freq="ME"):
+    Tp = residualizar(Qp, tratamientos(pre, Ez_banco, {"post": (falsa + pd.offsets.MonthEnd(1), REF)}) * swp[:, None])
+    for etiqueta, y in DEP_INF.items():
+        b_, e_ = ols_cluster(Tp, residualizar(Qp, pre[y].to_numpy(float) * swp), gp, rangop + 1)
+        filas.append({"fecha_falsa": f"{falsa:%Y-%m}", "dependiente": etiqueta, "coef": b_[0], "ee": e_[0],
+                      "p": 2 * (1 - stats.norm.cdf(abs(b_[0] / e_[0])))})
+placebo = pd.DataFrame(filas)
+placebo.to_csv(RES / "h9_bancos_placebo_fecha.csv", index=False)
+res_pl = placebo.assign(sig=placebo["p"] < 0.05).groupby("dependiente", sort=False).agg(
+    sig=("sig", "sum"), cmin=("coef", "min"), cmax=("coef", "max"), pmin=("p", "min"))
+T614 = pd.DataFrame({"Significativos (p < 0,05)": [f"{int(s)} de 13" for s in res_pl["sig"]],
+                     "Coef. mínimo": [ar(v, 2) for v in res_pl["cmin"]], "Coef. máximo": [ar(v, 2) for v in res_pl["cmax"]],
+                     "p mínimo": [pv(v) for v in res_pl["pmin"]]}, index=pd.Index(res_pl.index, name="Dependiente"))
+tabla_latex(T614, "Tabla 6.14. Placebo de fecha: tratamiento ficticio en cada mes de jun-22 a jun-23", "t6_14_placebo_fecha",
+            alinear="rrrr", nota="Solo datos de ene-22 a nov-23. Mismo diseño que la Tabla 6.8 (ponderado por activo, efectos "
+                                  "fijos de banco y de mes, controles × mes); errores agrupados por banco.")
+print(f"Placebos significativos al 5 %: {int((placebo['p'] < 0.05).sum())} de {len(placebo)}")
+
+fig, ax = plt.subplots(figsize=(6.5, 2.8))
+for (etiqueta, _), color in zip(DEP_INF.items(), [ROJO, INK, AZUL, VERDE]):
+    x = placebo[placebo["dependiente"] == etiqueta]
+    f = pd.to_datetime(x["fecha_falsa"]) + pd.offsets.MonthEnd(0)
+    ax.fill_between(f, x["coef"] - 1.96 * x["ee"], x["coef"] + 1.96 * x["ee"], color=color, alpha=0.08, lw=0)
+    ax.plot(f, x["coef"], color=color, lw=1.6, marker="o", ms=3, label=etiqueta)
+ax.axhline(0, color=MUTED, lw=0.8)
+ax.set_xlabel("fecha falsa de inicio del tratamiento"); ax.set_ylabel("coeficiente placebo")
+ax.set_title("Figura 6.4. Placebo de fecha: ningún efecto antes del desarme", loc="left", fontsize=9, color=INK)
+ax.xaxis.set_major_formatter(fmt_mes); limpiar(ax); ax.legend(frameon=False, fontsize=7, ncol=2, loc="upper left")
+fig.tight_layout(); guardar(fig, "fig6_4_placebo_fecha"); plt.show()
+""")
+
+code(r"""
+# 6.9.2 Permutación de la exposición entre bancos y 6.9.3 wild cluster bootstrap restringido
+gen = np.random.default_rng(20261210)
+N_PERM, N_BOOT = 999, 1999
+x_full = d.reset_index(drop=True)
+perms = [pd.Series(gen.permutation(Ez_banco.to_numpy()), index=Ez_banco.index) for _ in range(N_PERM)]
+T_perm = [residualizar(Q, tratamientos(x_full, p_, TRAMOS) * sw[:, None]) for p_ in perms]
+G = grupos.max() + 1
+filas = []
+for etiqueta, yname in DEP_INF.items():
+    y = residualizar(Q, x_full[yname].to_numpy(float) * sw)
+    b_, e_ = ols_cluster(T0, y, grupos, rango + 3)
+    b_perm = np.array([np.linalg.lstsq(Tp, y, rcond=None)[0] for Tp in T_perm])     # N_PERM × 3
+    for k, tramo in enumerate(TRAMOS):
+        otros = [j for j in range(3) if j != k]                                       # nula impuesta: beta_k = 0
+        ajuste0 = T0[:, otros] @ np.linalg.lstsq(T0[:, otros], y, rcond=None)[0]
+        u0 = y - ajuste0
+        v = gen.choice([-1.0, 1.0], size=(G, N_BOOT))
+        bb, eeb = ols_cluster(T0, ajuste0[:, None] + u0[:, None] * v[grupos], grupos, rango + 3)
+        t_obs = b_[k] / e_[k]
+        filas.append({"dependiente": etiqueta, "tramo": tramo, "coef": b_[k], "ee_cluster": e_[k],
+                      "p_cluster": 2 * (1 - stats.norm.cdf(abs(t_obs))),
+                      "p_permutacion": (1 + (np.abs(b_perm[:, k]) >= abs(b_[k])).sum()) / (N_PERM + 1),
+                      "p_wild": (np.abs(bb[k] / eeb[k]) >= abs(t_obs)).mean()})
+inferencia = pd.DataFrame(filas)
+inferencia.to_csv(RES / "h9_bancos_inferencia.csv", index=False)
+T615 = sin_repetir(pd.DataFrame({
+    "Dependiente": inferencia["dependiente"], "Tramo": inferencia["tramo"],
+    "Coef.": [cel(c, p, 2) for c, p in zip(inferencia["coef"], inferencia["p_cluster"])],
+    "p agrupado": [pv(v) for v in inferencia["p_cluster"]], "p permutación": [pv(v) for v in inferencia["p_permutacion"]],
+    "p wild": [pv(v) for v in inferencia["p_wild"]]}).set_index("Dependiente"))
+tabla_latex(T615, "Tabla 6.15. Tabla 2 del paper con tres formas de inferencia", "t6_15_inferencia", alinear="lrrrr",
+            lineas_antes=tuple(list(DEP_INF)[1:]),
+            nota="Ponderado por activo. p agrupado: error agrupado por banco, aproximación normal (el de la Tabla 6.8). "
+                 "p permutación: 999 reasignaciones aleatorias de la exposición entre bancos. p wild: wild cluster bootstrap "
+                 "restringido, Rademacher, 1.999 repeticiones. Estrellas con el p agrupado.")
+dif = (inferencia[["p_permutacion", "p_wild"]].sub(inferencia["p_cluster"], axis=0)).abs()
+print(f"Máxima diferencia con el p agrupado: permutación {ar(dif['p_permutacion'].max(), 3)}, wild {ar(dif['p_wild'].max(), 3)}")
+cambia = inferencia[((inferencia["p_cluster"] < 0.05) != (inferencia["p_wild"] < 0.05)) |
+                    ((inferencia["p_cluster"] < 0.05) != (inferencia["p_permutacion"] < 0.05))]
+print("Celdas que cambian de lado del 5 %:", "ninguna" if cambia.empty else cambia[["dependiente", "tramo"]].values.tolist())
+""")
+
+md(r"""
+**Cómo leer la tabla y la figura.** En la Tabla 6.14, cada fila es una dependiente y resume 13 regresiones placebo,
+una por fecha falsa: cuántas dan $p<0{,}05$ (con un test al 5 % se esperaría, por azar, alrededor de uno de cada
+veinte) y entre qué valores se mueve el coeficiente. La Figura 6.4 muestra esos coeficientes, con su IC al 95 %, por
+fecha falsa. En la Tabla 6.15, cada fila es un coeficiente de la Tabla 2 con tres $p$-valores: el agrupado del paper,
+el de permutación y el del *wild bootstrap*. Si los tres cuentan la misma historia, los errores agrupados con 61
+bancos no están engañando.
+""")
+analisis("H9B_INFERENCIA")
+
+md(r"""
+## 6.10 ¿Qué depósitos a la vista perdieron los bancos expuestos?
+
+La sección 6.7 mostró que los bancos expuestos perdieron depósitos **a la vista** en pesos y del **sector público**,
+no plazo fijo. El plan de cuentas permite abrir la vista privada en **cuentas corrientes** (sobre todo empresas),
+**caja de ahorros** (sobre todo familias), **cuenta sueldo y previsional** y otras. Los datos salen de
+`empirico/datos/bcra/descargar_depositos_detalle.py`, que baja cinco meses (nov-22, nov-23, jun-24, jun-25 y ago-26) y
+no toca el panel versionado.
+
+Como hay cinco meses y no la serie completa, se usa la **diferencia larga entre bancos**: el cambio de cada componente
+desde noviembre de 2023, en puntos del activo real de noviembre de 2023, sobre la exposición estandarizada y los mismos
+controles de noviembre de 2023,
+$$\Delta y_b = \alpha + \beta\, E^z_b + Z_b'\theta + u_b ,$$
+ponderado por activo y con errores HC1. La diferencia **nov-22 → nov-23** es el placebo: antes del desarme no debería
+haber nada.
+""")
+
+code(r"""
+det = pd.read_csv(RAIZ / "empirico" / "datos" / "bcra" / "depositos_detalle_entidades.csv", parse_dates=["fecha"], dtype={"entidad": str})
+det = det[det["entidad"].isin(muestra_b.index)].copy()
+IPC_M = pm["ipc_oficial"].dropna()
+det["ipc"] = det["fecha"].map(IPC_M)
+COMP = {"cc_priv": "cuentas corrientes privadas", "ca_priv": "caja de ahorros privada",
+        "sueldo_priv": "cuenta sueldo y previsional", "otras_vista_priv": "otras a la vista privadas",
+        "plazo_priv": "plazo fijo privado", "vista_pub": "vista sector público", "plazo_pub": "plazo sector público"}
+VISTA = ["cc_priv", "ca_priv", "sueldo_priv", "otras_vista_priv"]
+cob = det.groupby("fecha")["entidad"].nunique()
+print("Bancos de la muestra con dato en cada mes:", ", ".join(f"{MESES[f.month - 1]}-{f:%y}: {n}" for f, n in cob.items()))
+
+chk = det.merge(pb[["entidad", "fecha", "dep_vista_pesos_priv", "dep_plazo_pesos_priv"]], on=["entidad", "fecha"])
+print("Chequeo de escala. Vista privada, detalle / panel =", ar(chk[VISTA].sum().sum() / chk["dep_vista_pesos_priv"].sum(), 4),
+      "| plazo fijo privado, detalle / panel =", ar(chk["plazo_priv"].sum() / chk["dep_plazo_pesos_priv"].sum(), 4))
+
+act_real = muestra_b["activo"] / IPC_M[REF]
+for c in COMP:
+    det[f"pp_{c}"] = 100 * (det[c] / det["ipc"]) / det["entidad"].map(act_real)
+ancho = det.pivot(index="entidad", columns="fecha", values=[f"pp_{c}" for c in COMP])
+
+ini_det = det[det["fecha"] == REF].set_index("entidad")
+ini_det["tercil"] = muestra_b["tercil"]
+comp_ini = ini_det.groupby("tercil", observed=True)[VISTA].sum()
+T616 = 100 * comp_ini.div(comp_ini.sum(axis=1), axis=0)
+T616.columns = [COMP[c] for c in VISTA]
+T616.index = [f"Tercil {t}" for t in T616.index]; T616.index.name = "Exposición en nov-23"
+tabla_latex(T616, "Tabla 6.16. Composición de la vista privada en pesos en nov-23, por tercil de exposición (%)",
+            "t6_16_composicion_vista", dec=1, nota="Suma de los bancos de cada tercil; cada fila suma 100.")
+""")
+
+code(r"""
+CTRL_X = ["log_activo", "capital", "depositos_activo", "credito_activo", "publico"]
+VENTANAS = {"placebo nov-22→nov-23": ("2022-11-30", "2023-11-30"), "nov-23→jun-24": ("2023-11-30", "2024-06-30"),
+            "nov-23→jun-25": ("2023-11-30", "2025-06-30"), "nov-23→ago-26": ("2023-11-30", "2026-08-31")}
+
+def dif_larga(dy):
+    z = pd.concat([dy.rename("dy"), Ez_banco.rename("Ez"), muestra_b[CTRL_X + ["activo"]]], axis=1).dropna()
+    return sm.WLS(z["dy"], sm.add_constant(z[["Ez"] + CTRL_X]), weights=z["activo"]).fit(cov_type="HC1"), z
+
+filas = []
+for c, nombre in COMP.items():
+    for ventana, (a, b) in VENTANAS.items():
+        m, z = dif_larga(ancho[(f"pp_{c}", pd.Timestamp(b))] - ancho[(f"pp_{c}", pd.Timestamp(a))])
+        filas.append({"componente": nombre, "ventana": ventana, "coef": m.params["Ez"], "ee": m.bse["Ez"],
+                      "p": m.pvalues["Ez"], "n": int(m.nobs), "cambio_medio_pond": np.average(z["dy"], weights=z["activo"])})
+vista = pd.DataFrame(filas)
+vista.to_csv(RES / "h9_bancos_depositos_vista.csv", index=False)
+
+sumas = {}
+for nombre, pz in {"Vista privada (suma)": VISTA, "Sector público (vista + plazo)": ["vista_pub", "plazo_pub"]}.items():
+    sumas[nombre] = {}
+    for ventana, (a, b) in VENTANAS.items():
+        m, _ = dif_larga(sum(ancho[(f"pp_{c}", pd.Timestamp(b))] - ancho[(f"pp_{c}", pd.Timestamp(a))] for c in pz))
+        sumas[nombre][ventana] = (m.params["Ez"], m.pvalues["Ez"])
+
+out = {}
+for nombre in COMP.values():
+    x = vista[vista["componente"] == nombre].set_index("ventana")
+    out[nombre[0].upper() + nombre[1:]] = [f"{cel(x.loc[v, 'coef'], x.loc[v, 'p'], 2)} ({pv(x.loc[v, 'p'])})" for v in VENTANAS]
+for nombre, s in sumas.items():
+    out[nombre] = [f"{cel(s[v][0], s[v][1], 2)} ({pv(s[v][1])})" for v in VENTANAS]
+T617 = pd.DataFrame(out, index=list(VENTANAS)).T
+T617.index.name = "Componente (pp del activo nov-23)"
+tabla_latex(T617, "Tabla 6.17. Cambio de cada tipo de depósito por un desvío más de exposición: diferencias largas entre bancos",
+            "t6_17_depositos_vista", alinear="rrrr", lineas_antes=("Vista privada (suma)",),
+            negrita=pd.DataFrame({c: [i == "Cuentas corrientes privadas" and c == "nov-23→ago-26" for i in T617.index] for c in T617.columns}, index=T617.index),
+            nota="Coeficiente de la exposición estandarizada (p-valor HC1 entre paréntesis), ponderado por activo, con los "
+                 "controles de nov-23. La primera columna es el placebo.")
+
+x = vista[vista["ventana"] == "nov-23→ago-26"].set_index("componente")
+fig, ax = plt.subplots(figsize=(6.5, 2.9))
+orden = list(COMP.values())[::-1]
+for i, nombre in enumerate(orden):
+    r = x.loc[nombre]
+    color = ROJO if nombre in [COMP[c] for c in VISTA] else AZUL
+    ax.plot([r["coef"] - 1.96 * r["ee"], r["coef"] + 1.96 * r["ee"]], [i, i], color=color, lw=2)
+    ax.plot(r["coef"], i, "o", color=color, ms=6, mec="white", mew=1.2)
+ax.axvline(0, color=MUTED, lw=0.8)
+ax.set_yticks(range(len(orden))); ax.set_yticklabels(orden, fontsize=8)
+ax.set_xlabel("pp del activo de nov-23, por 1 desvío de exposición")
+ax.set_title("Figura 6.5. Cambio nov-23 → ago-26 de cada depósito (IC 95 %, HC1)", loc="left", fontsize=9, color=INK)
+limpiar(ax, ("top", "right", "left")); ax.tick_params(axis="y", length=0)
+fig.tight_layout(); guardar(fig, "fig6_5_depositos_vista"); plt.show()
+v_tot = sumas["Vista privada (suma)"]["nov-23→ago-26"][0]
+print(f"Vista privada, nov-23→ago-26: {ar(v_tot, 2)} pp; de eso, cuentas corrientes: {ar(x.loc['cuentas corrientes privadas', 'coef'], 2)} pp")
+""")
+
+md(r"""
+**Cómo leer las tablas y la figura.** La Tabla 6.16 dice cómo estaba compuesta la vista privada de cada tercil antes
+del desarme. En la Tabla 6.17, cada celda es el $\hat\beta$ de una regresión entre bancos: cuántos puntos del activo
+de noviembre de 2023 cambió ese depósito, desde noviembre de 2023 hasta el mes de la columna, en un banco con un desvío
+más de exposición (con el $p$-valor entre paréntesis). La primera columna es el placebo; las dos últimas filas suman
+componentes. En negrita, la celda clave. La figura muestra la última columna con su IC al 95 %: en rojo la vista
+privada y en azul el resto.
+""")
+analisis("H9B_VISTA")

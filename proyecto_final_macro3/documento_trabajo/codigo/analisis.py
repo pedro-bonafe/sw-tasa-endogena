@@ -366,4 +366,98 @@ los CSV de `empirico/` de los que salen las tablas del paper: 526 celdas en seis
 locales, crédito, series interrumpidas, estudio de eventos y DiD). La máxima diferencia es de $10^{-15}$, error de
 redondeo de punto flotante: el notebook reproduce exactamente los cálculos del paper a partir de los paneles
 versionados.
+
+Las ocho filas con asterisco suman 193 celdas de los análisis posteriores al paper (tasa activa, descomposición del
+crédito, placebo de fecha, permutación, *wild bootstrap* y depósitos a la vista por tipo) y también coinciden, con
+diferencias de $10^{-15}$ o menos. Los $p$-valores de permutación y del *wild bootstrap* son idénticos porque las dos
+versiones usan la misma semilla y sacan los números aleatorios en el mismo orden.
+"""
+
+
+H2_TASA_ACTIVA = r"""
+**Análisis.** Las dos tasas activas se mueven casi igual que la BADLAR: la correlación trimestral es de 0,93 con
+cada una y de 0,95 entre ellas. Lo que cambia es el nivel: la tasa real ex ante media es 2,4 % anual con la BADLAR,
+6,6 % con documentos y 14,2 % con adelantos (el margen del banco más, en adelantos, una prima por plazo corto y
+riesgo). Como la regresión estandariza el regresor, el nivel no importa; importa el movimiento conjunto.
+
+El efecto sobre la FBKF en cantidades se mantiene. En la especificación base, un desvío más de tasa reduce la FBKF
+entre 3,6 % y 5,7 % de su media con documentos y entre 4,3 % y 6,3 % con adelantos, contra 4,6 % a 6,5 % con la
+BADLAR, siempre con $p<0{,}01$. En las ocho especificaciones por combinación, el efecto es negativo y significativo
+al 5 % en **71 de 72** regresiones. La única excepción es documentos, sin 2020, en 2019–2024 (−2,3 %, p = 0,14), una
+muestra de 18 trimestres. La prueba más exigente, las proyecciones locales con la tasa en diferencias, da el
+mismo patrón que con la BADLAR: un efecto negativo en $h=0,\dots,6$ antes de 2019 y nada robusto en la muestra
+agrupada ni en el segundo cepo. Los "+ en h = 8" de 2019–2024 son un solo horizonte, con 14 trimestres.
+
+**Implicancia.** El canal de precio no depende de usar una tasa pasiva administrada: aparece igual con la tasa que
+paga quien invierte. Este análisis es posterior al paper y el paper no lo cita; sería una línea de robustez natural
+para el Apéndice C.
+"""
+
+H9A_DESCOMP = r"""
+**Análisis.** La identidad separa dos etapas. Entre noviembre de 2023 y el piso de febrero de 2024, el crédito real
+cae 24,8 puntos log y casi todo es **intermediación** (−22,4): con la devaluación y el salto inflacionario, el crédito
+se licúa más rápido que los depósitos, y el cociente crédito/depósitos baja de 44,7 % a 35,7 %. Desde el piso hasta
+agosto de 2026 el crédito sube 92,1 puntos: 25,0 por **remonetización** (los depósitos reales crecen) y 67,1 por
+**intermediación** (el cociente casi se duplica, a 69,8 %). Solo alrededor de un cuarto de la recuperación es
+remonetización.
+
+La Tabla 5.5 muestra que la remonetización no vino de la vista en pesos, que cayó 1,8 billones de pesos de
+noviembre de 2023 en todo el período. Vino de los depósitos en moneda extranjera (+9,6) y, desde el piso, de los
+plazos fijos en pesos (+6,2, después de perder 3,2 en el primer trimestre).
+
+**Implicancia para el paper.** La frase de la conclusión ("más compatible con la desinflación") necesita un matiz.
+La desinflación explica la remonetización, pero la mayor parte de la suba es más crédito por peso depositado, que es
+justamente el margen por el que podría haber operado el balance liberado. La identidad no dice por qué subió la
+intermediación: puede ser demanda de crédito (desinflación, expectativas) o un efecto común a todo el sistema. Lo
+que sí dice el diseño por banco (sección 6) es que no subió **más** en los bancos liberados. Por eso esto es una
+cota superior del canal de cantidad a nivel agregado, no una estimación. El paper todavía no incorpora este
+resultado.
+"""
+
+H9B_INFERENCIA = r"""
+**Análisis.** El atajo de Frisch-Waugh-Lovell reproduce exactamente la Tabla 6.8 (coeficientes y errores
+agrupados), así que las miles de reestimaciones de permutación y bootstrap son las del mismo modelo.
+
+**Placebo de fecha.** Ninguna de las 52 regresiones placebo (13 fechas falsas por 4 dependientes) es significativa
+al 5 %; por puro azar se esperarían 2 o 3. El crédito placebo es chico y positivo (0,5 a 0,9 pp del activo; el
+signo contrario al que tendría un *crowding in* adelantado). La deuda pública total es la única con coeficientes de
+cierto tamaño (2,5 a 4,5 pp, p mínimo 0,105): los bancos que en noviembre de 2023 estaban más expuestos ya venían
+acumulando algo más de deuda pública, que es lo que mide la exposición.
+
+**Permutación y wild bootstrap.** Ninguna celda de la Tabla 2 cambia de lado del 5 %. El *wild bootstrap*
+restringido da $p$-valores casi iguales a los agrupados (diferencia máxima 0,03). La permutación difiere más en
+algunas celdas (depósitos del primer tramo: 0,46 contra 0,72), pero en ambas direcciones y sin cambiar ninguna
+conclusión. Los tres resultados del paper sobreviven:
+
+- la **primera etapa** (la deuda pública total cae 7,5 y 9,9 pp; p de permutación 0,005 y 0,001);
+- la **pérdida de depósitos** en el último tramo (−11,7 pp; p de 0,025 a 0,032);
+- la **ausencia de efecto sobre el crédito** en puntos del activo (p ≥ 0,27 con los tres métodos).
+
+El crédito en logaritmos del segundo tramo queda cerca del 5 % con la permutación (p = 0,051), con signo
+**negativo**: si algo, los bancos liberados prestaron menos, no más.
+
+**Implicancia.** Con 61 bancos y ponderación por activo, los errores agrupados no están subestimando la
+incertidumbre: la conclusión de la Tabla 2 no es un artefacto de la inferencia. Una nota al pie en la Tabla 2 del
+paper podría citarlo.
+"""
+
+H9B_VISTA = r"""
+**Análisis.** El detalle cubre entre 57 y 60 de los 61 bancos en cada uno de los cinco meses y suma exactamente lo
+mismo que el panel (cociente 1,0000 en vista y en plazo fijo privado), así que es el mismo dato abierto en más
+partes. Antes del desarme, la vista privada de todos los terciles era mayoritariamente **cuenta corriente** (52 % a
+68 %). El tercil más expuesto tiene una porción grande de **cuenta sueldo y previsional** (30 %), típica de los
+bancos públicos que pagan sueldos y jubilaciones.
+
+Entre noviembre de 2023 y agosto de 2026, un banco con un desvío más de exposición pierde 4,1 pp del activo en
+vista privada, y **3,7 de esos 4,1 son cuentas corrientes**, sobre todo de empresas. La caja de ahorros (−0,4) y la
+cuenta sueldo (≈ 0) casi no cambian, y el plazo fijo privado tampoco (+0,1). El placebo de noviembre de 2022 a
+noviembre de 2023 da coeficientes chicos y no significativos en todas las filas.
+
+**Cautela.** Con cinco meses y diferencias largas entre unos 57 bancos, ningún coeficiente es significativo por sí
+solo (cuentas corrientes: p = 0,19). La tabla vale por la **composición**, no por la significatividad: la pérdida de
+fondeo que la sección 6.7 encuentra con la serie mensual completa se concentra en las cuentas operativas de
+empresas, no en los ahorristas ni en los plazos fijos. Esto refuerza que los bancos expuestos no fondeaban las LELIQ
+con plazos fijos remunerados que se fueron con el desarme. Es más compatible con que las empresas movieran sus
+cuentas operativas a otros bancos (en la línea de la sección 6.8). Este análisis es posterior al paper y el paper
+no lo cita.
 """

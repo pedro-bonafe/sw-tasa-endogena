@@ -214,3 +214,92 @@ el crédito está significativamente por encima de lo esperado. Las líneas punt
 el fin de los pases pasivos.
 """)
 analisis("H9A_FIG")
+
+md(r"""
+## 5.4 ¿De dónde salió la recuperación del crédito? Remonetización e intermediación
+
+El paper dice que la recuperación del crédito de 2024–2026 es "más compatible con la desinflación" que con el balance
+liberado. Esta sección lo pone en números con una **identidad contable** sobre el agregado de los bancos (la suma de los
+balances de todas las entidades del panel de bancos, en pesos de noviembre de 2023 con el IPC):
+$$\Delta\log C = \underbrace{\Delta\log D}_{\text{remonetización}} + \underbrace{\Delta\log (C/D)}_{\text{intermediación}}$$
+$C$ es el crédito al sector privado no financiero (pesos y moneda extranjera) y $D$ los depósitos totales. La
+**remonetización** es cuánto creció el fondeo en términos reales: con la desinflación, el público vuelve a tener pesos en
+el banco. La **intermediación** es cuánto más crédito dio cada peso depositado. El balance que liberó el desarme solo
+puede haber operado por el segundo término, así que ese término es una **cota superior** de lo que el canal de cantidad
+podría explicar en el agregado (también entra ahí la demanda de crédito). Es una identidad, no una estimación causal.
+""")
+
+code(r"""
+sis_a = pb.groupby("fecha")[["prestamos_spnf", "depositos", "depositos_spnf", "dep_vista_pesos_priv",
+                             "dep_plazo_pesos_priv", "dep_me_priv", "activo"]].sum()
+ipc_a = pm["ipc_oficial"].reindex(sis_a.index)
+sis_a = sis_a[ipc_a.notna()]
+real_a = sis_a.div(ipc_a.dropna(), axis=0) * ipc_a.loc["2023-11-30"] / 1e9     # billones de pesos de nov-23
+real_a["dep_publico_fin"] = real_a["depositos"] - real_a["depositos_spnf"]
+LA = pd.DataFrame({"credito": 100 * np.log(real_a["prestamos_spnf"]), "depositos": 100 * np.log(real_a["depositos"])})
+LA["intermediacion"] = LA["credito"] - LA["depositos"]
+
+piso = real_a.loc["2023-11-30":, "prestamos_spnf"].idxmin()
+fin_a = real_a.index.max()
+VENT = {"nov-23 → piso del crédito": ("2023-11-30", piso), "piso → fin": (piso, fin_a),
+        "nov-23 → fin": ("2023-11-30", fin_a), "jul-24 → fin": ("2024-06-30", fin_a)}
+filas = []
+for nombre, (a, b) in VENT.items():
+    dL = LA.loc[b] - LA.loc[a]
+    filas.append({"ventana": f"{nombre} ({pd.Timestamp(a):%Y-%m} a {pd.Timestamp(b):%Y-%m})",
+                  "Δ log crédito real": dL["credito"], "remonetización (Δ log depósitos)": dL["depositos"],
+                  "intermediación (Δ log crédito/depósitos)": dL["intermediacion"],
+                  "% por remonetización": 100 * dL["depositos"] / dL["credito"],
+                  "crédito/depósitos inicial (%)": 100 * real_a.loc[a, "prestamos_spnf"] / real_a.loc[a, "depositos"],
+                  "crédito/depósitos final (%)": 100 * real_a.loc[b, "prestamos_spnf"] / real_a.loc[b, "depositos"]})
+descomp = pd.DataFrame(filas)
+descomp.to_csv(RES / "h9_descomposicion_credito.csv", index=False)
+print(f"Piso del crédito real después de nov-23: {piso:%Y-%m}")
+T54 = pd.DataFrame({"Δ crédito": [ar(v, 1, signo=True) for v in descomp["Δ log crédito real"]],
+                    "Remonetización": [ar(v, 1, signo=True) for v in descomp["remonetización (Δ log depósitos)"]],
+                    "Intermediación": [ar(v, 1, signo=True) for v in descomp["intermediación (Δ log crédito/depósitos)"]],
+                    "% remonet.": [ar(v, 0) for v in descomp["% por remonetización"]],
+                    "C/D inicial (%)": [ar(v, 1) for v in descomp["crédito/depósitos inicial (%)"]],
+                    "C/D final (%)": [ar(v, 1) for v in descomp["crédito/depósitos final (%)"]]},
+                   index=pd.Index(descomp["ventana"], name="Ventana"))
+tabla_latex(T54, "Tabla 5.4. Crédito real de los bancos: remonetización e intermediación (puntos de 100 × log)",
+            "t5_4_descomposicion", alinear="rrrrrr",
+            nota="Suma de los balances de todas las entidades, deflactada por el IPC. Δ crédito = remonetización + "
+                 "intermediación. '% remonet.' es la parte del cambio del crédito que explica el cambio de los depósitos. "
+                 "'jul-24 → fin' parte del saldo de fin de junio de 2024.")
+
+piezas = {"vista privada en pesos": "dep_vista_pesos_priv", "plazo fijo privado en pesos": "dep_plazo_pesos_priv",
+          "moneda extranjera privada": "dep_me_priv", "sector público y financiero": "dep_publico_fin"}
+VD = [("2023-11-30", piso), (piso, fin_a), ("2023-11-30", fin_a)]
+T55 = pd.DataFrame({f"{pd.Timestamp(a):%Y-%m} → {pd.Timestamp(b):%Y-%m}": [real_a.loc[b, v] - real_a.loc[a, v] for v in piezas.values()]
+                    for a, b in VD}, index=list(piezas))
+T55.loc["depósitos totales"] = T55.sum()
+T55.index.name = "Depósitos (billones de $ de nov-23)"
+tabla_latex(T55, "Tabla 5.5. Qué depósitos explican la remonetización: variación real por tipo", "t5_5_depositos_tipo",
+            dec=1, lineas_antes=("depósitos totales",), nota="Billones de pesos de noviembre de 2023.")
+
+fig, ax = plt.subplots(figsize=(6.5, 3.0))
+z = LA.loc["2023-11-30":] - LA.loc["2023-11-30"]
+ax.plot(z.index, z["credito"], color=INK, lw=2.2, label="Crédito real (total)")
+ax.plot(z.index, z["depositos"], color=AZUL, lw=1.6, label="Remonetización: depósitos reales")
+ax.plot(z.index, z["intermediacion"], color=ROJO, lw=1.6, ls="--", label="Intermediación: crédito / depósitos")
+ax.axhline(0, color=MUTED, lw=0.8)
+for f in QUIEBRES.values():
+    ax.axvline(pd.Timestamp(f), color=MUTED, lw=0.8, ls=":")
+ax.set_ylabel("cambio desde nov-23 (100·log)")
+ax.set_title("Figura 5.2. Crédito real de los bancos: remonetización e intermediación", loc="left", fontsize=9, color=INK)
+ax.legend(loc="upper left", fontsize=7.5, frameon=False)
+ax.xaxis.set_major_formatter(fmt_mes); limpiar(ax)
+fig.text(0.01, -0.03, "Suma de los balances de todas las entidades (BCRA), deflactada por IPC. Las dos líneas finas suman la gruesa.",
+         fontsize=7, color=MUTED)
+fig.tight_layout(); guardar(fig, "fig5_2_descomposicion_credito"); plt.show()
+""")
+
+md(r"""
+**Cómo leer las tablas y la figura.** En la Tabla 5.4, cada fila es una ventana y las tres primeras columnas suman:
+el cambio del crédito real (en puntos de $100\times\log$, ≈ %) es el cambio de los depósitos reales más el cambio del
+cociente crédito/depósitos. Las dos últimas columnas muestran ese cociente al principio y al final de la ventana. La
+Tabla 5.5 abre la remonetización por tipo de depósito, en billones de pesos de noviembre de 2023. En la figura, la
+línea negra es el crédito y las dos finas son sus componentes; en cada mes, azul más rojo da negro.
+""")
+analisis("H9A_DESCOMP")

@@ -122,11 +122,12 @@ cuerpo_nb, toc_nb = render(nb)
 # ---------------------------------------------------------------- pestaña Datos
 FUENTES = [
     ("BCRA, API de Estadísticas Monetarias v4.0", "https://api.bcra.gob.ar/estadisticas/v4.0/monetarias",
-     "deuda remunerada (LEBAC/NOBAC, LELIQ/NOTALIQ, pases), BADLAR, pases a 1 día, préstamos, tipo de cambio mayorista, REM, inflación"),
+     "deuda remunerada (LEBAC/NOBAC, LELIQ/NOTALIQ, pases), BADLAR, pases a 1 día, préstamos, tipo de cambio mayorista, REM, inflación; "
+     "tasas activas de documentos a sola firma (1216) y adelantos (1199), sección 4.8"),
     ("BCRA, planillas Excel (ITCRM e IPMP)", "https://www.bcra.gob.ar/PublicacionesEstadisticas/Indices_tipo_cambio_multilateral.asp",
      "tipo de cambio real multilateral e índice de precios de materias primas"),
     ("BCRA, información de entidades financieras (balances, .7z)", "https://www.bcra.gob.ar/SistemasFinancierosYdePagos/Entidades_financieras.asp",
-     "balances mensuales por banco: panel de bancos (sección 6)"),
+     "balances mensuales por banco: panel de bancos (sección 6) y detalle de depósitos por tipo de cuenta en cinco meses (sección 6.10)"),
     ("Series de Tiempo de la Argentina (datos.gob.ar)", "https://apis.datos.gob.ar/series/api/",
      "FBKF trimestral y su deflactor, EMAE, población, IPC (INDEC)"),
     ("FRED, Reserva Federal de St. Louis", "https://fred.stlouisfed.org/", "tasa de fondos federales (DFF) y VIX (VIXCLS)"),
@@ -164,6 +165,26 @@ for nombre, desc in PANEL_DESC.items():
                      f"<td class='n'>{tam(p)}</td><td>{desc_btn} <a class='btn-s sec' href='{rel}'>Copia local</a></td></tr>")
 paneles_html = "".join(filas_pan)
 
+BCRA_AUX = PANELES.parent / "bcra"
+AUX_DESC = {
+    "tasas_activas_mensual.csv": ("descargar_tasas_activas.py",
+                                  "TNA mensual de documentos a sola firma (1216) y adelantos en cuenta corriente (1199), sección 4.8."),
+    "depositos_detalle_entidades.csv": ("descargar_depositos_detalle.py",
+                                        "Depósitos por tipo de cuenta y banco en nov-22, nov-23, jun-24, jun-25 y ago-26, sección 6.10."),
+}
+filas_aux = []
+for nombre, (script, desc) in AUX_DESC.items():
+    p_ = BCRA_AUX / nombre
+    if not p_.exists():
+        continue
+    n_filas = len(pd.read_csv(p_, usecols=[0]))
+    n_cols = len(pd.read_csv(p_, nrows=0).columns)
+    filas_aux.append(f"<tr><td><code>{nombre}</code></td><td>{html.escape(desc)} Lo descarga <code>{script}</code>.</td>"
+                     f"<td class='n'>{ar(n_filas, 0)} × {n_cols}</td><td class='n'>{tam(p_)}</td>"
+                     f"<td><a class='btn-s' href='{data_uri(p_)}' download='{nombre}'>Descargar</a> "
+                     f"<a class='btn-s sec' href='../../empirico/datos/bcra/{nombre}'>Copia local</a></td></tr>")
+aux_html = "".join(filas_aux)
+
 dic = pd.read_csv(PANELES / "diccionario_variables_panel.csv", encoding="utf-8-sig")
 dic_html = dic.fillna("").to_html(index=False, classes="dic", border=0, escape=True)
 
@@ -187,6 +208,12 @@ RES_DESC = {
     "h9_bancos_reasignacion_did.csv": "Cocientes de fondeo (Tabla 6.11).",
     "h9_bancos_reasignacion_terciles.csv": "Participación por tercil de exposición (Tabla 6.12).",
     "h9_bancos_reasignacion_regresion.csv": "Regresión de corte transversal (Tabla 6.13).",
+    "h2_tasa_activa.csv": "FBKF ante la tasa real con BADLAR, documentos y adelantos: 72 regresiones (Tablas 4.10 y 4.11).",
+    "h2_tasa_activa_lp.csv": "Proyecciones locales con las tres tasas (Tabla 4.12).",
+    "h9_descomposicion_credito.csv": "Crédito real: remonetización e intermediación (Tabla 5.4, Figura 5.2).",
+    "h9_bancos_placebo_fecha.csv": "Placebo de fecha, 13 fechas falsas × 4 dependientes (Tabla 6.14, Figura 6.4).",
+    "h9_bancos_inferencia.csv": "Tabla 2 con p agrupado, de permutación y wild bootstrap (Tabla 6.15).",
+    "h9_bancos_depositos_vista.csv": "Depósitos por tipo de cuenta, diferencias largas entre bancos (Tabla 6.17, Figura 6.5).",
 }
 filas_res = []
 for nombre, desc in RES_DESC.items():
@@ -384,6 +411,11 @@ contenido = f"""<title>Documento de trabajo — Deuda remunerada del BCRA y cré
   <h3>Paneles</h3>
   <table class="lista"><thead><tr><th>Archivo</th><th>Contenido</th><th>Filas × columnas</th><th>Tamaño</th><th></th></tr></thead>
   <tbody>{paneles_html}</tbody></table>
+  <h3>Datos auxiliares (fuera de los paneles)</h3>
+  <p>Dos análisis posteriores al paper usan series del BCRA que no forman parte de los paneles versionados. Las bajan
+  scripts propios de <code>empirico/datos/bcra/</code>, que no modifican los paneles.</p>
+  <table class="lista"><thead><tr><th>Archivo</th><th>Contenido</th><th>Filas × columnas</th><th>Tamaño</th><th></th></tr></thead>
+  <tbody>{aux_html}</tbody></table>
   <h3>Fuentes</h3>
   <table class="lista"><thead><tr><th>Fuente</th><th>Qué se toma</th></tr></thead><tbody>{fuentes_html}</tbody></table>
   <p class="nota">La descarga y la armonización están en <code>empirico/datos/</code>; la metodología, en

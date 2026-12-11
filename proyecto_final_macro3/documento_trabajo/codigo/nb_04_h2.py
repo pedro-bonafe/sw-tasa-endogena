@@ -452,3 +452,136 @@ md(r"""
 muestra cortada en dos fechas distintas. Si el efecto fuera un rasgo estable del segundo cepo, debería verse en las dos.
 """)
 analisis("H2_DESARME")
+
+md(r"""
+## 4.8 ¿Y con una tasa activa? Documentos a sola firma y adelantos en cuenta corriente
+
+La BADLAR es una tasa **pasiva** (lo que los bancos pagan por depósitos grandes), y en buena parte de la muestra la
+administró el BCRA. Quien invierte enfrenta una tasa **activa**. Si el canal de precio es real, el efecto tiene que
+mantenerse con la tasa que efectivamente paga quien invierte. Se repite el ejercicio con dos tasas activas de la API del
+BCRA (descargadas por `empirico/datos/bcra/descargar_tasas_activas.py`, que no toca los paneles):
+
+- **Documentos a sola firma a tasa fija** (serie 1216): la línea típica de capital de trabajo e inversión de empresas.
+- **Adelantos en cuenta corriente a tasa fija** (serie 1199): crédito de corto plazo a empresas.
+
+La tasa real *ex ante* se construye igual que en la sección 1.4: la TNA se capitaliza a 30 días, se descuenta la
+inflación esperada del REM a 12 meses y se promedia por trimestre solo si están los tres meses:
+$$r^{\,j}_t = \left[\frac{\left(1 + \tfrac{i^{\,j}_t}{100}\cdot\tfrac{30}{365}\right)^{365/30}}{1 + \pi^e_{t,12}/100} - 1\right]\cdot 100,
+\qquad j \in \{\text{BADLAR},\ \text{documentos},\ \text{adelantos}\}.$$
+La dependiente es la **FBKF en cantidades** (deflactor de Cuentas Nacionales). Para cada tasa y cada muestra hay ocho
+especificaciones: la base, los cinco confusores de la sección 4.2, sin 2020 y la regresión de Huber. Son 3 tasas × 3
+muestras × 8 = 72 regresiones.
+""")
+
+code(r"""
+ta = pd.read_csv(RAIZ / "empirico" / "datos" / "bcra" / "tasas_activas_mensual.csv", parse_dates=["fecha"], index_col="fecha")
+TASAS = {"r_real_exante": "BADLAR (pasiva)", "r_real_documentos": "Documentos a sola firma",
+         "r_real_adelantos": "Adelantos en cuenta corriente"}
+for nombre, col in [("r_real_documentos", "tasa_documentos_tna"), ("r_real_adelantos", "tasa_adelantos_tna")]:
+    tea_a = (1 + ta[col].reindex(pm.index) / 100 * 30 / 365) ** (365 / 30) - 1
+    pm[nombre] = ((1 + tea_a) / (1 + pm["rem_ipc_mediana_12m"] / 100) - 1) * 100
+    g = pm[nombre].resample("QE")
+    pt[nombre] = g.mean().where(g.count() == 3).reindex(pt.index)
+    pt[f"{nombre}_lag1"] = pt[nombre].shift(1)
+muestra = pt[pt["regimen"] != "convertibilidad"].copy()     # se rearma con las columnas nuevas
+
+corr_ta = muestra[list(TASAS)].rename(columns=TASAS).corr()
+T48a = corr_ta.map(lambda v: ar(v, 3))
+T48a.loc["Media (% anual)"] = [ar(v, 1) for v in muestra[list(TASAS)].mean()]
+T48a.loc["Trimestres con dato"] = [str(int(v)) for v in muestra[list(TASAS)].notna().sum()]
+T48a.index.name = "Tasa real ex ante"
+tabla_latex(T48a, "Tabla 4.9. Las tres tasas reales ex ante: correlaciones y medias (trimestral, sin convertibilidad)",
+            "t4_9_tasas_activas_corr", alinear="rrr", lineas_antes=("Media (% anual)",),
+            nota="Las tres primeras filas son la matriz de correlaciones; las dos últimas, la media y la cantidad de trimestres.")
+
+fig, ax = plt.subplots(figsize=(6.5, 2.8))
+for (col, nom), color in zip(TASAS.items(), [INK, AZUL, ROJO]):
+    s = pt.loc["2003":, col]
+    ax.plot(s.index, s, color=color, lw=1.8 if col == "r_real_exante" else 1.4, label=nom)
+ax.axhline(0, color=MUTED, lw=0.8)
+ax.set_ylabel("% anual")
+ax.set_title("Figura 4.3. Tasa real ex ante: la pasiva (BADLAR) y dos activas", loc="left", fontsize=9, color=INK)
+ax.legend(frameon=False, fontsize=8, loc="lower left"); limpiar(ax)
+fig.tight_layout(); guardar(fig, "fig4_3_tasas_activas"); plt.show()
+""")
+
+md(r"""
+**Cómo leer la tabla y la figura.** La tabla es una matriz de correlaciones entre las tres tasas reales (1 en la
+diagonal) con dos filas debajo: la media de cada tasa y cuántos trimestres tienen dato. La figura muestra las tres
+series. Las activas están por encima de la pasiva (el diferencial es el margen del banco), pero lo que importa para la
+regresión, que estandariza el regresor, es si **se mueven juntas**.
+""")
+
+code(r"""
+ESP_I = {**ESPECIFICACIONES}
+filas = []
+for shock in TASAS:
+    for etiqueta, extra in ESP_I.items():
+        for m, r in MUESTRAS.items():
+            filas.append(fila(FBI, shock, etiqueta, m, extra=extra, regimenes=r))
+    for m, r in MUESTRAS.items():
+        filas.append(fila(FBI, shock, "sin 2020", m, regimenes=r, quitar=sin2020))
+        d_, X, ols, nw = estimar(FBI, shock, regimenes=r)
+        k = f"{shock}_lag1"
+        rlm_ = sm.RLM(d_[FBI], X, M=sm.robust.norms.HuberT()).fit()
+        filas.append({"dep": FBI, "shock": shock, "especificacion": "RLM (Huber)", "muestra": m, "n": int(ols.nobs),
+                      "coef": rlm_.params[k], "p_ols": rlm_.pvalues[k], "p_nw": rlm_.pvalues[k], "dw": np.nan,
+                      "efecto_%media": 100 * rlm_.params[k] / d_[FBI].mean(), "ic95_%media": 100 * 1.96 * rlm_.bse[k] / d_[FBI].mean()})
+tasa_activa = pd.DataFrame(filas)
+tasa_activa["tasa"] = tasa_activa["shock"].map(TASAS)
+tasa_activa.to_csv(RES / "h2_tasa_activa.csv", index=False)
+
+base_ta = tasa_activa[tasa_activa["especificacion"] == "base"]
+out = {}
+for shock, nom in TASAS.items():
+    x = base_ta[base_ta["shock"] == shock].set_index("muestra")
+    out[nom] = [cel(x.loc[m, "efecto_%media"], x.loc[m, "p_nw"]) for m in MUESTRAS]
+    out[f"  IC 95 % ({nom.split()[0].lower()})"] = [f"±{ar(x.loc[m, 'ic95_%media'])}" for m in MUESTRAS]
+    out[f"  n ({nom.split()[0].lower()})"] = [str(int(x.loc[m, "n"])) for m in MUESTRAS]
+T49 = pd.DataFrame(out, index=list(MUESTRAS)).T
+T49.index.name = "Tasa real ex ante"
+tabla_latex(T49, "Tabla 4.10. FBKF en cantidades ante la tasa real: pasiva contra activas (especificación base)",
+            "t4_10_tasas_activas_base", alinear="rrr",
+            nota="Efecto en % de la media de la FBKF (deflactor INDEC) por un desvío estándar de la tasa; estrellas con "
+                 "Newey-West (4 rezagos).")
+
+ok = (tasa_activa["coef"] < 0) & (tasa_activa["p_nw"] < 0.05)
+res_ta = (tasa_activa.assign(ok=ok).groupby(["tasa", "muestra"], sort=False)
+          .agg(neg=("ok", "sum"), tot=("ok", "size"), emin=("efecto_%media", "min"), emax=("efecto_%media", "max"),
+               pmax=("p_nw", "max")))
+T410 = pd.DataFrame({"Negativas con p < 0,05": [f"{int(a)} de {int(b)}" for a, b in zip(res_ta["neg"], res_ta["tot"])],
+                     "Efecto mínimo": [ar(v, 1) for v in res_ta["emin"]], "Efecto máximo": [ar(v, 1) for v in res_ta["emax"]],
+                     "p máximo": [pv(v) for v in res_ta["pmax"]]},
+                    index=[f"{a}: {b}" for a, b in res_ta.index])
+T410.index.name = "Tasa: muestra"
+tabla_latex(T410, "Tabla 4.11. Las ocho especificaciones por tasa y muestra: cuántas dan un efecto negativo y significativo",
+            "t4_11_tasas_activas_resumen", alinear="rrrr",
+            lineas_antes=("Documentos a sola firma: Agrupada", "Adelantos en cuenta corriente: Agrupada"),
+            nota="Ocho especificaciones: base, cinco confusores (sección 4.2), sin 2020 y Huber. Efectos en % de la media "
+                 "por un desvío estándar; p de Newey-West (de Huber en la regresión robusta).")
+fallas = tasa_activa[~ok]
+print(f"Negativas y significativas al 5 %: {int(ok.sum())} de {len(tasa_activa)}")
+print("Las que no:", fallas[["tasa", "especificacion", "muestra", "efecto_%media", "p_nw"]].round(3).to_string(index=False))
+
+filas = []
+for shock, nom in TASAS.items():
+    for m, r in MUESTRAS.items():
+        t = proyeccion_local(FBI, shock, regimenes=r)
+        filas.append({"tasa": nom, "muestra": m, "horizontes": resumen(t), "efecto medio h=0..8": t["efecto_%media"].mean(),
+                      "n (h=0→8)": f"{t['n'].iloc[0]}→{t['n'].iloc[-1]}"})
+lp_ta = pd.DataFrame(filas)
+lp_ta.to_csv(RES / "h2_tasa_activa_lp.csv", index=False)
+T411 = lp_ta.pivot(index="tasa", columns="muestra", values="horizontes").loc[list(TASAS.values()), list(MUESTRAS)]
+T411.index.name = "FBKF ← Δ tasa real"
+tabla_latex(T411, "Tabla 4.12. Proyecciones locales con la tasa en diferencias: horizontes con efecto significativo",
+            "t4_12_tasas_activas_lp", alinear="lll",
+            nota="Como la Tabla 4.7: signo de los efectos con p < 0,05 y horizontes (trimestres) en que lo son. FBKF deflactor INDEC.")
+""")
+
+md(r"""
+**Cómo leer las tablas.** La 4.10 es la Tabla 1 del paper (fila de la tasa) repetida con cada tasa: si las filas de
+las activas se parecen a la de la BADLAR, el resultado no depende de usar una tasa pasiva. La 4.11 resume las ocho
+especificaciones de cada combinación: cuántas dan un efecto negativo con $p<0{,}05$ y entre qué valores se mueve el
+efecto. La 4.12 repite el test de horizontes de la sección 4.6, que es el más exigente.
+""")
+analisis("H2_TASA_ACTIVA")

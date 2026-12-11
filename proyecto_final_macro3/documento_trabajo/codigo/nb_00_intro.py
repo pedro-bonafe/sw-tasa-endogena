@@ -14,9 +14,9 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 | 1. Datos | acceso a los datos, paneles, diccionario de variables, regímenes, variables construidas, Figura 1 | §3, Apéndice A, Fig. 1 |
 | 2. El modelo | ecuaciones del modelo S&W con tasa endógena, techo de deuda y trampa de la esterilización | §2, Apéndice D |
 | 3. Eslabón 1 ($\phi$) | deuda remunerada → tasa de interés, panel diario | §5.1, Tabla A2 |
-| 4. Eslabón 2 | tasa real *ex ante* → inversión (FBKF) y crédito, panel trimestral | §5.2, Tabla 1, Tabla A4, Fig. A1 |
-| 5. Desarme agregado | series de tiempo interrumpidas y contrafactuales, crédito mensual | §5.3, Tabla A3, Fig. A2 |
-| 6. Desarme banco por banco | composición del activo, exposición, estudio de eventos, DiD por tramo, fondeo, reasignación | §5.3–5.4, Tabla 2, Tabla A5, Fig. A3–A4 |
+| 4. Eslabón 2 | tasa real *ex ante* → inversión (FBKF) y crédito, panel trimestral; robustez con tasas activas (4.8) | §5.2, Tabla 1, Tabla A4, Fig. A1 |
+| 5. Desarme agregado | series de tiempo interrumpidas y contrafactuales, crédito mensual; remonetización e intermediación (5.4) | §5.3, Tabla A3, Fig. A2 |
+| 6. Desarme banco por banco | composición del activo, exposición, estudio de eventos, DiD por tramo, fondeo, reasignación; inferencia con pocos bancos (6.9) y depósitos a la vista por tipo (6.10) | §5.3–5.4, Tabla 2, Tabla A5, Fig. A3–A4 |
 | 7. Conciliación y síntesis | los números de este notebook contra los del paper, y las respuestas | §6 |
 
 **Convenciones.**

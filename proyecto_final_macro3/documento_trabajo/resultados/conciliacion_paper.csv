@@ -38,6 +38,11 @@ H9 agregado,ITS (3): salto de nivel en jul-24 (puntos log),30.43831961150963,30.
 H9 agregado,ITS (3): p del salto de jul-24,0.04805406249060309,0.048,"§5.3: p=0,048",coincide
 H9 agregado,"Desvío a may-26, contrafactual sin tendencia (puntos log)",37.606629494243805,38.0,§5.3: 'entre 38 y 119',≈
 H9 agregado,"Desvío a may-26, contrafactual con tendencia (puntos log)",118.84183981620885,119.0,§5.3: 'entre 38 y 119',≈
+H9 agregado,"Crédito real, feb-24 → ago-26 (puntos log)",92.07743343218442,92.0,"Apéndice, nota de la figura de descomposición del crédito: 'sube 92 puntos'",≈
+H9 agregado,"Crédito real, feb-24 → ago-26: parte por depósitos",24.96771455244283,25.0,"Apéndice, nota de la figura de descomposición del crédito: '25 por depósitos'",coincide
+H9 agregado,"Crédito real, feb-24 → ago-26: parte por intermediación",67.10971887974159,67.0,"Apéndice, nota de la figura de descomposición del crédito: '67 por crédito por peso depositado'",≈
+H9 agregado,Crédito/depósitos en feb-24 (%),35.701047661970975,36.0,"Apéndice, nota de la figura de descomposición del crédito: 'de 36 %'",≈
+H9 agregado,Crédito/depósitos en ago-26 (%),69.84491075537068,70.0,"Apéndice, nota de la figura de descomposición del crédito: 'a 70 %'",≈
 H9 bancos,"LELIQ+NOTALIQ nov-23, suma de bancos (billones)",6.709310758,6.7,"§3: 6,7 billones",coincide
 H9 bancos,"LELIQ+NOTALIQ nov-23, serie BCRA (billones)",6.834515,6.8,"§3: 6,8 billones",coincide
 H9 bancos,"Deuda del BCRA, nov-23 (% del activo)",22.20689066463763,22.0,§5.3,≈

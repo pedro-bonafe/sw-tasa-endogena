@@ -54,8 +54,8 @@ md(r"""
 Las tablas del paper se generan (`codigo/tablas_paper.py`) desde los CSV que escriben los notebooks de
 `empirico/H2` y `empirico/H9`. Este notebook reescribió esos mismos cálculos de forma independiente y guardó sus propios
 CSV en `documento_trabajo/resultados/`. El bloque compara, para cada tabla, el máximo desvío absoluto entre las dos
-versiones de los coeficientes. Las filas con asterisco son los análisis que se agregaron después del paper (secciones
-4.8, 5.4, 6.9 y 6.10): el paper todavía no los cita, pero también se verifican contra `empirico/`.
+versiones de los coeficientes. Las filas con asterisco son análisis que el paper todavía no cita (secciones 4.8, 6.9
+y 6.10), pero también se verifican contra `empirico/`.
 """)
 
 code(r"""
@@ -100,8 +100,8 @@ filas.append(comparar("H2: tasa activa, 72 regresiones (§4.8)*", tasa_activa, s
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_tasa_activa_lp.csv").replace({"muestra": MAPA_M})
 filas.append(comparar("H2: tasa activa, proyecciones locales (§4.8)*", lp_ta, suyo, ["tasa", "muestra"], "efecto medio h=0..8"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_descomposicion_credito.csv")
-filas.append(comparar("H9: descomposición del crédito (§5.4)*", descomp, suyo, ["ventana"], "Δ log crédito real"))
-filas.append(comparar("H9: descomposición, intermediación (§5.4)*", descomp, suyo, ["ventana"], "intermediación (Δ log crédito/depósitos)"))
+filas.append(comparar("H9: descomposición del crédito (§5.4, figura del apéndice)", descomp, suyo, ["ventana"], "Δ log crédito real"))
+filas.append(comparar("H9: descomposición, intermediación (§5.4)", descomp, suyo, ["ventana"], "intermediación (Δ log crédito/depósitos)"))
 MAPA_INF = {"crédito privado (pp del activo nov-23)": "Crédito privado (pp)", "100·log crédito privado real": "Crédito privado real (100·log)",
             "depósitos (pp)": "Depósitos (pp)", "deuda pública total (pp)": "Deuda pública total (pp)"}
 MAPA_TR = dict(zip(["dic-23..jun-24", "jul-24..jun-25", "jul-25..fin"], TRAMOS))
@@ -116,7 +116,7 @@ T72 = pd.DataFrame(filas).set_index("Tabla")
 T72["Máx. |diferencia|"] = [f"{x:.1e}".replace(".", ",") for x in T72["Máx. |diferencia|"]]
 tabla_latex(T72, "Tabla 7.2. Resultados de este notebook contra los CSV de empirico/ que usa el paper", "t7_2_csv", dec=0, alinear="rrl",
             nota="Diferencias del orden de 1e-10 o menores son errores de redondeo de punto flotante: los cálculos son idénticos. "
-                 "*: análisis posteriores al paper, que el paper todavía no cita.")
+                 "*: análisis que el paper todavía no cita.")
 """)
 
 md(r"""
@@ -133,7 +133,7 @@ md(r"""
 | ¿La deuda remunerada sube la tasa ($\phi>0$)? | **No se puede identificar.** El efecto agrupado es una diferencia de nivel entre regímenes; dentro de cada régimen, en diferencias o controlando por la brecha cambiaria, desaparece. Deuda y tasa responden juntas a la presión cambiaria. | Tablas 3.1 a 3.5, Figura 3.1 |
 | ¿La tasa real deprime la inversión? | **Sí.** Un desvío estándar más de tasa real (≈ 8 pp) reduce la FBKF real entre 4,6 % y 6,5 % de su media; robusto a confusores, deflactores, outliers, a usar una tasa activa (documentos, adelantos) en vez de la BADLAR y, antes de 2019, al test de horizontes en diferencias. | Tablas 4.1 a 4.12, Figuras 4.1 a 4.3 |
 | ¿El stock de deuda deprime la inversión? | **No.** El signo positivo de la versión inicial era un efecto del deflactor: con la FBKF en cantidades desaparece salvo en el segundo cepo. | Tablas 4.1, 4.5, 4.6 |
-| ¿El crédito cambió con el desarme, en el agregado? | Sí, cambió de tendencia desde mediados de 2024, pero la serie agregada no separa el desarme de la desinflación y la remonetización. El tamaño depende del contrafactual (38 a 119 puntos log). Desde el piso de feb-24, cerca de un cuarto de la suba es remonetización y el resto, más crédito por peso depositado. | Tablas 5.1 a 5.5, Figuras 5.1 y 5.2 |
+| ¿El crédito cambió con el desarme, en el agregado? | Sí, cambió de tendencia desde mediados de 2024, pero la serie agregada no separa el desarme de la desinflación y la remonetización. El tamaño depende del contrafactual (38 a 119 puntos log). Desde el piso de feb-24, cerca de un cuarto de la suba es remonetización y el resto, más crédito por peso depositado, común a todo el sistema. | Tablas 5.1 a 5.5, Figuras 5.1 y 5.2 |
 | ¿Los bancos liberados prestaron más? | **No.** La primera etapa funciona (pierden deuda pública), pero el crédito no aumenta más que en el resto con ninguna definición de exposición; los expuestos pierden depósitos (a la vista, casi todo cuentas corrientes, y del sector público, no plazos fijos). Placebo de fecha, permutación y *wild bootstrap* confirman la inferencia. | Tablas 6.8 a 6.10 y 6.14 a 6.17, Figuras 6.2, 6.4 y 6.5 |
 | ¿Hubo reasignación hacia otros bancos que esconda un canal de cantidad? | No hacia los bancos liberados: el fondeo se fue de ellos y el crédito siguió a los depósitos. El diseño no descarta un efecto común a todo el sistema. | Tablas 6.11 a 6.13, Figura 6.3 |
 

@@ -367,8 +367,9 @@ locales, crédito, series interrumpidas, estudio de eventos y DiD). La máxima d
 redondeo de punto flotante: el notebook reproduce exactamente los cálculos del paper a partir de los paneles
 versionados.
 
-Las ocho filas con asterisco suman 193 celdas de los análisis posteriores al paper (tasa activa, descomposición del
-crédito, placebo de fecha, permutación, *wild bootstrap* y depósitos a la vista por tipo) y también coinciden, con
+La descomposición del crédito (sección 5.4), que el paper sumó a su apéndice, también coincide. Las seis filas con
+asterisco suman 185 celdas de los análisis que el paper todavía no cita (tasa activa, placebo de fecha, permutación,
+*wild bootstrap* y depósitos a la vista por tipo) y también coinciden, con
 diferencias de $10^{-15}$ o menos. Los $p$-valores de permutación y del *wild bootstrap* son idénticos porque las dos
 versiones usan la misma semilla y sacan los números aleatorios en el mismo orden.
 """
@@ -405,13 +406,14 @@ La Tabla 5.5 muestra que la remonetización no vino de la vista en pesos, que ca
 noviembre de 2023 en todo el período. Vino de los depósitos en moneda extranjera (+9,6) y, desde el piso, de los
 plazos fijos en pesos (+6,2, después de perder 3,2 en el primer trimestre).
 
-**Implicancia para el paper.** La frase de la conclusión ("más compatible con la desinflación") necesita un matiz.
-La desinflación explica la remonetización, pero la mayor parte de la suba es más crédito por peso depositado, que es
-justamente el margen por el que podría haber operado el balance liberado. La identidad no dice por qué subió la
-intermediación: puede ser demanda de crédito (desinflación, expectativas) o un efecto común a todo el sistema. Lo
-que sí dice el diseño por banco (sección 6) es que no subió **más** en los bancos liberados. Por eso esto es una
-cota superior del canal de cantidad a nivel agregado, no una estimación. El paper todavía no incorpora este
-resultado.
+**En el paper.** El paper incorpora este resultado en una figura del apéndice (cuya nota cita 92 = 25 + 67 y el
+cociente de 36 % a 70 %) y reformula la conclusión: la recuperación del crédito fue común a todo el sistema y vino
+sobre todo de prestar más por peso depositado, no de más depósitos. La desinflación explica la remonetización, pero
+la mayor parte de la suba es intermediación, que es justamente el margen por el que podría haber operado el balance
+liberado. La identidad no dice por qué subió la intermediación: puede ser demanda de crédito (desinflación,
+expectativas) o un efecto del desarme común a todo el sistema. Lo que sí dice el diseño por banco (sección 6) es que
+no subió **más** en los bancos liberados. Por eso este término es una cota superior del canal de cantidad a nivel
+agregado, no una estimación. Las cinco cifras de la nota del paper están en la conciliación de la sección 7.1.
 """
 
 H9B_INFERENCIA = r"""

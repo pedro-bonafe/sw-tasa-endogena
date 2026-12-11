@@ -216,7 +216,7 @@ el fin de los pases pasivos.
 analisis("H9A_FIG")
 
 md(r"""
-## 5.4 ¿De dónde salió la recuperación del crédito? Remonetización e intermediación
+## 5.4 ¿De dónde salió la recuperación del crédito? Remonetización e intermediación (figura del apéndice del paper)
 
 El paper dice que la recuperación del crédito de 2024–2026 es "más compatible con la desinflación" que con el balance
 liberado. Esta sección lo pone en números con una **identidad contable** sobre el agregado de los bancos (la suma de los
@@ -267,6 +267,13 @@ tabla_latex(T54, "Tabla 5.4. Crédito real de los bancos: remonetización e inte
             nota="Suma de los balances de todas las entidades, deflactada por el IPC. Δ crédito = remonetización + "
                  "intermediación. '% remonet.' es la parte del cambio del crédito que explica el cambio de los depósitos. "
                  "'jul-24 → fin' parte del saldo de fin de junio de 2024.")
+NOTA_FIG = "Apéndice, nota de la figura de descomposición del crédito"
+r_ = descomp.iloc[1]                                   # piso (feb-24) → fin (ago-26)
+anotar("H9 agregado", "Crédito real, feb-24 → ago-26 (puntos log)", r_["Δ log crédito real"], 92, NOTA_FIG + ": 'sube 92 puntos'")
+anotar("H9 agregado", "Crédito real, feb-24 → ago-26: parte por depósitos", r_["remonetización (Δ log depósitos)"], 25, NOTA_FIG + ": '25 por depósitos'")
+anotar("H9 agregado", "Crédito real, feb-24 → ago-26: parte por intermediación", r_["intermediación (Δ log crédito/depósitos)"], 67, NOTA_FIG + ": '67 por crédito por peso depositado'")
+anotar("H9 agregado", "Crédito/depósitos en feb-24 (%)", r_["crédito/depósitos inicial (%)"], 36, NOTA_FIG + ": 'de 36 %'")
+anotar("H9 agregado", "Crédito/depósitos en ago-26 (%)", r_["crédito/depósitos final (%)"], 70, NOTA_FIG + ": 'a 70 %'")
 
 piezas = {"vista privada en pesos": "dep_vista_pesos_priv", "plazo fijo privado en pesos": "dep_plazo_pesos_priv",
           "moneda extranjera privada": "dep_me_priv", "sector público y financiero": "dep_publico_fin"}

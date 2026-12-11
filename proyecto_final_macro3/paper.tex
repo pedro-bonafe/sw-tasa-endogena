@@ -185,11 +185,11 @@ Queda una objeción: los depósitos que perdieron los expuestos fueron a otros b
 % ------------------------------------------------------------------
 \section{Conclusión}\label{sec:conclusion}
 
-¿Desplazó la deuda remunerada del BCRA al crédito privado? No encuentro evidencia de que lo haya hecho banco por banco. Cuando el desarme liberó el balance de los bancos más cargados de LELIQ y pases, esos bancos no prestaron más que los demás; perdieron depósitos, y el crédito de cada banco siguió a su fondeo, no al balance que liberó. La recuperación del crédito de 2024--2026 fue común a todo el sistema y es más compatible con la desinflación y la remonetización que con la liberación de balances. El canal que sí aparece en los datos es el de precio: la tasa real deprime la inversión, con un efecto robusto y persistente. Lo que los datos no muestran es que el stock de deuda del BCRA determine esa tasa.
+¿Desplazó la deuda remunerada del BCRA al crédito privado? No encuentro evidencia de que lo haya hecho banco por banco. Cuando el desarme liberó el balance de los bancos más cargados de LELIQ y pases, esos bancos no prestaron más que los demás; perdieron depósitos, y el crédito de cada banco siguió a su fondeo, no al balance que liberó. La recuperación del crédito de 2024--2026 fue común a todo el sistema y vino sobre todo de prestar más por peso depositado, no de más depósitos (Figura~\ref{fig:descomposicion}); el diseño descarta que la impulsara el balance liberado de cada banco, pero no distingue la demanda de un efecto del desarme común a todos. El canal que sí aparece es el de precio: la tasa real deprime la inversión, de forma robusta y persistente. Lo que los datos no muestran es que el stock de deuda del BCRA determine esa tasa.
 
-Para el modelo que motiva el trabajo, el resultado ordena el mecanismo. El eslabón entre la tasa y la actividad, que hace endógeno el déficit, tiene apoyo empírico. El eslabón entre la deuda y la tasa no se puede identificar con tasas administradas: en Argentina, $\phi$ funcionó más como una regla de reacción de la política monetaria que como una prima de mercado. Y la deuda relevante es la consolidada: el desarme trasladó buena parte de la deuda del balance del BCRA al del Tesoro antes de reducirla.
+Para el modelo que motiva el trabajo, el eslabón entre la tasa y la actividad, que hace endógeno el déficit, tiene apoyo empírico. El eslabón entre la deuda y la tasa no se puede identificar con tasas administradas: en Argentina, $\phi$ funcionó más como una regla de reacción de la política monetaria que como una prima de mercado. Y la deuda relevante es la consolidada: el desarme trasladó buena parte de la deuda del balance del BCRA al del Tesoro antes de reducirla.
 
-Las limitaciones son claras: la muestra posterior al desarme es corta; la FBKF termina en 2024, antes de que el desarme pudiera reflejarse en la inversión; el diseño por banco no capta un efecto común a todos los bancos; y la exposición es en parte una elección. Quedan como extensiones medir $\gamma$ en unidades de déficit, un modelo de umbral para $\phi$ y datos de crédito por deudor para separar oferta y demanda.
+Las limitaciones son claras: la muestra posterior al desarme es corta, la FBKF termina en 2024 y la exposición es en parte una elección. Quedan como extensiones medir $\gamma$ en unidades de déficit, un modelo de umbral para $\phi$ y datos de crédito por deudor para separar oferta y demanda.
 
 % ------------------------------------------------------------------
 \bibliographystyle{apalike}
@@ -260,6 +260,15 @@ Balances por entidad financiera & BCRA, Información de Entidades Financieras (d
   \caption{Composición del activo del sistema bancario, 2021--2026}\label{fig:composicion}
   \begin{minipage}{0.92\textwidth}\footnotesize
   \emph{Notas:} Suma de las entidades del panel por banco, en \% del activo total. Las LEFI se registran mayormente en las cuentas genéricas de títulos públicos.
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figuras/fig_h9_descomposicion_credito.png}
+  \caption{Crédito real de los bancos: remonetización e intermediación, 2023--2026}\label{fig:descomposicion}
+  \begin{minipage}{0.92\textwidth}\footnotesize
+  \emph{Notas:} Identidad $\Delta\log C=\Delta\log D+\Delta\log(C/D)$, con $C$ el crédito al sector privado no financiero y $D$ los depósitos totales (pesos y moneda extranjera) de todas las entidades, deflactados por IPC; $100\times\log$, relativo a noviembre de 2023. Del piso de febrero de 2024 a agosto de 2026 el crédito real sube 92 puntos: 25 por depósitos y 67 por crédito por peso depositado, que pasa de 36\% a 70\%. Buena parte del aumento real de los depósitos es en moneda extranjera. Es una identidad contable, no una estimación causal.
   \end{minipage}
 \end{figure}
 

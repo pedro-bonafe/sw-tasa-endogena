@@ -155,6 +155,10 @@ python proyecto_final_macro3/documento_trabajo/codigo/construir_notebook.py   # 
 python proyecto_final_macro3/documento_trabajo/codigo/armar_html.py           # HTML autocontenido
 ```
 
+El HTML está publicado en GitHub Pages (rama `main`, raíz del repo; `index.html` redirige a él y
+`.nojekyll` evita el procesamiento con Jekyll): <https://pedro-bonafe.github.io/sw-tasa-endogena/>. Se
+actualiza solo al hacer push de un `documento_trabajo_macro3.html` nuevo.
+
 | Salida (`proyecto_final_macro3/documento_trabajo/`) | Contenido |
 |---|---|
 | `documento_trabajo_macro3.ipynb` | Notebook ejecutado; lo arman las partes `codigo/nb_00_intro.py` … `nb_08_conclusion.py` y los textos de análisis de `codigo/analisis.py` |

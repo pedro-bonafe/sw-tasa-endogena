@@ -61,7 +61,7 @@ billones de pesos. Si el mapeo es correcto, los pares tienen que ser parecidos.
 analisis("H9B_ESCALA")
 
 md(r"""
-## 6.2 ¿La deuda pública en los bancos bajó o solo cambió de emisor? (Figura A3 del paper)
+## 6.2 ¿La deuda pública en los bancos bajó o solo cambió de emisor? (figura de composición del activo del apéndice del paper)
 
 El desarme sacó la deuda del BCRA del activo de los bancos. La pregunta previa es si **la deuda pública total** bajó, o
 si los bancos solo cambiaron LELIQ por títulos del Tesoro. Se suman todos los bancos y se expresa cada rubro en % del
@@ -93,7 +93,7 @@ for nombre, f in QUIEBRES_B.items():
     ax.axvline(pd.Timestamp(f), color=MUTED, lw=0.8, ls="--")
     ax.text(pd.Timestamp(f), 1, f" {nombre}", fontsize=7.5, color=MUTED, va="bottom")
 ax.set_ylabel("% del activo del sistema")
-ax.set_title("Figura 6.1 (Figura A3). Composición del activo bancario: deuda pública en pesos y crédito privado", loc="left", fontsize=9, color=INK)
+ax.set_title("Figura 6.1 (composición del activo, apéndice del paper). Composición del activo bancario: deuda pública en pesos y crédito privado", loc="left", fontsize=9, color=INK)
 ax.xaxis.set_major_formatter(fmt_mes); limpiar(ax)
 ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12), fontsize=7.5, frameon=False, ncol=2)
 ax.set_ylim(0, part[["deuda_publica", "prestamos_spnf"]].max().max() * 1.08)
@@ -174,7 +174,7 @@ todos los efectos de esta sección. La 6.5 lista los más expuestos.
 analisis("H9B_MUESTRA")
 
 md(r"""
-## 6.4 Estudio de eventos mes a mes (Figura A4 del paper)
+## 6.4 Estudio de eventos mes a mes (figura del estudio de eventos por banco del apéndice del paper)
 
 Para cada mes $k$ distinto de noviembre de 2023:
 $$y_{b,t} = \alpha_b + \delta_t + \sum_{k \neq \text{nov-23}} \beta_k\, E_b\, \mathbf{1}\{t=k\} + \sum_{k} \mathbf{1}\{t=k\}\, Z_b'\theta_k + \varepsilon_{b,t},$$
@@ -247,7 +247,7 @@ for nombre, f in QUIEBRES_B.items():
     ax.axvline(pd.Timestamp(f), color=MUTED, lw=0.8, ls="--")
     ax.text(pd.Timestamp(f), 0.02, f" {nombre}", transform=ax.get_xaxis_transform(), fontsize=7.5, color=MUTED)
 ax.set_ylabel("Δ log crédito real vs. nov-23 (×100)\npor 1 desvío de exposición")
-ax.set_title("Figura 6.2 (Figura A4). Crédito real de los bancos más expuestos a LELIQ y pases en nov-2023", loc="left", fontsize=9, color=INK)
+ax.set_title("Figura 6.2 (estudio de eventos por banco, apéndice del paper). Crédito real de los bancos más expuestos a LELIQ y pases en nov-2023", loc="left", fontsize=9, color=INK)
 ax.xaxis.set_major_formatter(fmt_mes); limpiar(ax); ax.legend(loc="lower left", fontsize=8, frameon=False)
 fig.tight_layout(); guardar(fig, "fig6_2_bancos_estudio_eventos"); plt.show()
 """)
@@ -468,7 +468,7 @@ for _, r in alt.iterrows():
     out[f"{r['dependiente']}, exposición {NOM_E[r['exposicion']]}"] = [cel(r[f"coef {t}"], r[f"p {t}"]) for t in TRAMOS]
 TA5 = pd.DataFrame(out, index=list(TRAMOS)).T
 TA5.index.name = "Dependiente"
-tabla_latex(TA5, "Tabla 6.10 (Tabla A5 del paper). Fondeo y exposición alternativa", "t6_10_fondeo", alinear="rrr",
+tabla_latex(TA5, "Tabla 6.10 (tabla de fondeo del apéndice del paper). Fondeo y exposición alternativa", "t6_10_fondeo", alinear="rrr",
             lineas_antes=("B. Exposición medida antes del tratamiento",),
             nota="Mismo diseño que la Tabla 6.8 (ponderado por activo, errores agrupados por banco). Correlación de la "
                  f"exposición de nov-23 con la de 2023: {ar(corr_E.loc['E', 'E_2023'], 2)}; con la de 2022: {ar(corr_E.loc['E', 'E_2022'], 2)}.")

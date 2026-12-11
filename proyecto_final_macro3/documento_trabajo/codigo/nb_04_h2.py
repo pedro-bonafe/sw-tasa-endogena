@@ -291,13 +291,13 @@ for shock in ["r_real_exante", "ell_t_percapita"]:
 filas["B. Crédito privado real, hasta 2026-T2"] = celdas
 TA4 = pd.DataFrame(filas, index=["Tasa: Agrup.", "Tasa: 2006–19", "Tasa: 2019–24", "Stock: Agrup.", "Stock: 2006–19", "Stock: 2019–24"]).T
 TA4.index.name = "Dependiente"
-tabla_latex(TA4, "Tabla 4.6 (Tabla A4 del paper). Deflactores de la inversión y crédito como dependiente", "t4_6_deflactores",
+tabla_latex(TA4, "Tabla 4.6 (tabla de deflactores del apéndice del paper). Deflactores de la inversión y crédito como dependiente", "t4_6_deflactores",
             alinear="rrrrrr", lineas_antes=("B. Crédito privado real, hasta 2026-T2",),
             negrita=pd.DataFrame({c: [i == "A. FBKF, Deflactor FBKF (INDEC)" and c.startswith("Stock") for i in TA4.index] for c in TA4.columns}, index=TA4.index),
             nota="Especificación base; efecto en % de la media por un desvío estándar del shock; Newey-West. En el bloque "
                  "B las sub-muestras llegan hasta 2019 y hasta 2026, y el stock es la versión v1.")
 for m in MUESTRAS:
-    anotar("H2", f"Tabla A4: stock, FBKF INDEC, {m} (% media)",
+    anotar("H2", f"Tabla de deflactores: stock, FBKF INDEC, {m} (% media)",
            tdefl[(tdefl.deflactor == "Deflactor FBKF (INDEC)") & (tdefl.shock == "ell_t_pc") & (tdefl.muestra == m)]["efecto_%media"].iloc[0],
            None, "§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo")
 """)
@@ -407,7 +407,7 @@ for ax, (titulo, dep, shock) in zip(axes, PANELES_LP):
 axes[0].set_ylabel("% de la media, por 1 desvío del shock")
 h, l = axes[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.53, 1.07), fontsize=8.5)
-fig.text(0.01, -0.05, "Figura 4.2 (Figura A1 del paper). Bandas: IC 95 % Newey-West. Marcadores: p < 0,05. Shock en primeras diferencias.",
+fig.text(0.01, -0.05, "Figura 4.2 (figura de respuestas por horizonte del apéndice del paper). Bandas: IC 95 % Newey-West. Marcadores: p < 0,05. Shock en primeras diferencias.",
          fontsize=7.5, color=MUTED)
 fig.tight_layout(); guardar(fig, "fig4_2_proyecciones_locales"); plt.show()
 x = lp_tasa["2006–2019"]

@@ -95,7 +95,7 @@ tabla_latex(tab, "Tabla 3.1. BADLAR sobre deuda remunerada del día anterior: es
             negrita=pd.DataFrame({c: [False, c == "Durbin-Watson", c == "Durbin-Watson"] for c in tab.columns}, index=tab.index),
             nota="Panel diario, días hábiles, sin convertibilidad. Controles: tasa de la Fed, precios de materias primas "
                  "y EMBI. N° de condición de la matriz de regresores (con constante).")
-anotar("H1", "BADLAR, stock en nivel, agrupada: coeficiente", modelos["(3) + rezago de la BADLAR"].params["shock"], 0.059, "Tabla A (H1)")
+anotar("H1", "BADLAR, stock en nivel, agrupada: coeficiente", modelos["(3) + rezago de la BADLAR"].params["shock"], 0.059, "tabla de φ del apéndice")
 """)
 
 md(r"""
@@ -149,12 +149,12 @@ tabla_latex(t33, "Tabla 3.2. BADLAR: el efecto de la deuda por régimen, en dife
             nota="Controles: un rezago de la BADLAR, tasa de la Fed, materias primas y EMBI; regresores estandarizados. "
                  "p de MCO (con el rezago de la dependiente el DW del panel diario está cerca de 2). "
                  "2002–2019: posdefault, primer cepo y flotación; 2019–2026: segundo cepo y bandas.")
-for k, v, ref in [(("Stock en nivel, diaria", "2002–2019"), 0.38, "Tabla A (H1): n.s. (p=0,38)"),
-                  (("Stock en nivel, diaria", "2019–2026"), 0.26, "Tabla A (H1): n.s. (p=0,26)"),
-                  (("Stock en diferencias, diaria", "2002–2019"), 0.29, "Tabla A (H1): p=0,29"),
-                  (("Stock en diferencias, diaria", "2019–2026"), 0.24, "Tabla A (H1): p=0,24"),
-                  (("Stock en nivel, mensual", "2002–2019"), 0.31, "Tabla A (H1): p=0,31"),
-                  (("Stock en nivel, mensual", "2019–2026"), 0.13, "Tabla A (H1): p=0,13")]:
+for k, v, ref in [(("Stock en nivel, diaria", "2002–2019"), 0.38, "tabla de φ del apéndice: n.s. (p=0,38)"),
+                  (("Stock en nivel, diaria", "2019–2026"), 0.26, "tabla de φ del apéndice: n.s. (p=0,26)"),
+                  (("Stock en diferencias, diaria", "2002–2019"), 0.29, "tabla de φ del apéndice: p=0,29"),
+                  (("Stock en diferencias, diaria", "2019–2026"), 0.24, "tabla de φ del apéndice: p=0,24"),
+                  (("Stock en nivel, mensual", "2002–2019"), 0.31, "tabla de φ del apéndice: p=0,31"),
+                  (("Stock en nivel, mensual", "2019–2026"), 0.13, "tabla de φ del apéndice: p=0,13")]:
     anotar("H1", f"p, {k[0]}, {k[1]}", P_H1[k], v, ref)
 """)
 
@@ -195,14 +195,14 @@ for esp, mnom, mask, ctr in casos:
     filas.append({"Especificación": esp, "Muestra": mnom, "Coef.": cel(m.params["shock"], m.pvalues["shock"], 3),
                   "p": pv(m.pvalues["shock"]), "n": ar(m.nobs, 0)})
     if esp == "Sin EMBI" and mnom == "2019–2026":
-        anotar("H1", "Sin EMBI, 2019–2026: coeficiente", m.params["shock"], 0.19, "Tabla A (H1): 0,19**")
+        anotar("H1", "Sin EMBI, 2019–2026: coeficiente", m.params["shock"], 0.19, "tabla de φ del apéndice: 0,19**")
         anotar("H1", "Sin EMBI, 2019–2026: p", m.pvalues["shock"], 0.021, "§5.1: p=0,021")
     if esp == "Sin EMBI + brecha CCL":
-        anotar("H1", "Sin EMBI + brecha CCL, 2019–2026: p", m.pvalues["shock"], 0.19, "§5.1 y Tabla A (H1): p=0,19")
+        anotar("H1", "Sin EMBI + brecha CCL, 2019–2026: p", m.pvalues["shock"], 0.19, "§5.1 y tabla de φ del apéndice: p=0,19")
 t34 = sin_repetir(pd.DataFrame(filas).set_index("Especificación"))
 idx_b = dl.index[GB & dl["brecha_ccl_lag1"].notna()]
 corr_b = dl.loc[idx_b, "shock"].corr(dl.loc[idx_b, "brecha_ccl_lag1"])
-anotar("H1", "Correlación deuda–brecha CCL en 2019–2026", corr_b, 0.80, "§5.1 y nota de la Tabla A (H1)")
+anotar("H1", "Correlación deuda–brecha CCL en 2019–2026", corr_b, 0.80, "§5.1 y nota de la tabla de φ del apéndice")
 tabla_latex(t34, "Tabla 3.3. BADLAR en el segundo cepo: el EMBI como control malo y la brecha cambiaria", "t3_3_confusor",
             alinear="lrrr", lineas_antes=("Sin EMBI", "Sin EMBI + brecha CCL"),
             negrita=pd.DataFrame({c: [c == "p" and e in ("Sin EMBI + brecha CCL",) for e in t34.index] for c in t34.columns}, index=t34.index),
@@ -257,10 +257,10 @@ for nom, y in DEPS_H1.items():
                       "p Newey-West": pv(nw.pvalues["shock"]), "DW": ar(dw(m), 2), "n": ar(m.nobs, 0)})
         if nom == "EMBI" and mnom == "2019–2026":
             anotar("H1", "EMBI, 2019–2026, brecha informal: p Newey-West (L=7)", nw.pvalues["shock"], 0.0275,
-                   "Tabla A (H1): p=0,026–0,039 (NW)")
+                   "tabla de φ del apéndice: p=0,026–0,039 (NW)")
         if nom == "Pases 1 día":
             anotar("H1", f"Pases 1 día, {mnom}: p Newey-West (L=7)", nw.pvalues["shock"],
-                   {"Agrupada": 0.022, "2002–2019": 0.68, "2019–2026": 0.37}[mnom], "Tabla A (H1), brecha informal")
+                   {"Agrupada": 0.022, "2002–2019": 0.68, "2019–2026": 0.37}[mnom], "tabla de φ del apéndice, brecha informal")
 t35_full = pd.DataFrame(filas).set_index("Dependiente")
 t35 = sin_repetir(t35_full)
 tabla_latex(t35, "Tabla 3.4. Tres medidas de la tasa, controlando por la brecha del dólar informal", "t3_4_dependientes",
@@ -331,9 +331,9 @@ t36 = pd.DataFrame({"Nivel: coef.": [cel(sel.loc[h, ("coef", "nivel")], sel.loc[
 tabla_latex(t36, "Tabla 3.5. Proyección local del EMBI, horizontes seleccionados", "t3_5_lp_embi",
             nota="Puntos básicos de EMBI por un desvío estándar del shock. Newey-West con max(7, h+2) rezagos.")
 n_sig_dif = int((lp_h1.query("shock == 'diferencias'")["p"] < 0.05).sum())
-anotar("H1", "Proyección local EMBI, nivel: coeficiente en h=1", sel.loc[1, ("coef", "nivel")], 8, "Tabla A (H1): crece de 8 (h=1)")
-anotar("H1", "Proyección local EMBI, nivel: coeficiente en h=20", sel.loc[20, ("coef", "nivel")], 154, "Tabla A (H1): a 154 (h=20)")
-anotar("H1", "Proyección local EMBI, diferencias: horizontes con p<0,05", n_sig_dif, 0, "Tabla A (H1): n.s. en h=1,...,20")
+anotar("H1", "Proyección local EMBI, nivel: coeficiente en h=1", sel.loc[1, ("coef", "nivel")], 8, "tabla de φ del apéndice: crece de 8 (h=1)")
+anotar("H1", "Proyección local EMBI, nivel: coeficiente en h=20", sel.loc[20, ("coef", "nivel")], 154, "tabla de φ del apéndice: a 154 (h=20)")
+anotar("H1", "Proyección local EMBI, diferencias: horizontes con p<0,05", n_sig_dif, 0, "tabla de φ del apéndice: n.s. en h=1,...,20")
 """)
 
 md(r"""
@@ -454,11 +454,11 @@ pd.DataFrame([{"dependiente": k[0], "shock": k[1], "muestra": k[2], "coef": v[0]
 cor = mr.loc[MUES_M["2019–2026"], ["badlar_bancos_privados_tna", "rem_ipc_mediana_12m", "ell_t_percapita"]].corr()
 print(f"2019–2026: corr(BADLAR, REM) = {ar(cor.iloc[0, 1], 2)}; corr(deuda real, REM) = {ar(cor.iloc[2, 1], 2)}")
 anotar("H1", "Mensual, Δ deuda, BADLAR nominal + inflación, 2019–2026: p NW",
-       REAL[("BADLAR nominal + inflación", "diferencias", "2019–2026")][1], 0.012, "§5.1 y Tabla A (H1)")
+       REAL[("BADLAR nominal + inflación", "diferencias", "2019–2026")][1], 0.012, "§5.1 y tabla de φ del apéndice")
 anotar("H1", "Mensual, Δ deuda, tasa real ex ante, 2019–2026: p NW",
-       REAL[("Tasa real ex ante", "diferencias", "2019–2026")][1], 0.52, "§5.1 y Tabla A (H1)")
+       REAL[("Tasa real ex ante", "diferencias", "2019–2026")][1], 0.52, "§5.1 y tabla de φ del apéndice")
 anotar("H1", "Mensual, deuda en nivel, tasa real ex ante, 2019–2026: coeficiente",
-       REAL[("Tasa real ex ante", "nivel", "2019–2026")][0], -2.37, "Tabla A (H1)")
+       REAL[("Tasa real ex ante", "nivel", "2019–2026")][0], -2.37, "tabla de φ del apéndice")
 """)
 
 md(r"""
@@ -470,7 +470,7 @@ La Tabla 3.7 somete ese caso a dos chequeos.
 analisis("H1_TASA_REAL")
 
 md(r"""
-## 3.8 Tabla A2 del paper, reconstruida
+## 3.8 La tabla de $\phi$ del apéndice del paper, reconstruida
 
 En el paper, la tabla del eslabón 1 está **transcripta** de la bitácora de H1 (`empirico/H1/hallazgos.md`), porque el
 notebook original no exporta resultados. Acá se arma **desde los cálculos de esta sección**, con la misma estructura,
@@ -516,7 +516,7 @@ pases = t35_full.loc["Pases 1 día"]
 rows += [fila_tab("Con brecha del dólar informal", "Pases 1 día", "Agrupada", pases["Coef."].iloc[0] + " (NW)"),
          fila_tab("", "", "2002–2019 / 2019–2024", f"n.s. (p = {pp[1]} / {pp[2]}, NW)")]
 tA_h1 = pd.DataFrame(rows).set_index("Especificación")
-tabla_latex(tA_h1, "Tabla A2 (reconstruida). La deuda remunerada y la tasa de interés (φ)", "tA2_h1", alinear="lll",
+tabla_latex(tA_h1, "Tabla 3.8 (tabla de φ del apéndice del paper, reconstruida). La deuda remunerada y la tasa de interés (φ)", "tA2_h1", alinear="lll",
             nota="Coeficientes estandarizados en h = 1. Estrellas con p de MCO salvo indicación (NW: Newey-West). "
                  "n.s.: no significativo al 10 %.")
 """)

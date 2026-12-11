@@ -70,16 +70,16 @@ filas = []
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_fbkf_deflactores.csv").replace({"muestra": MAPA_M})
 filas.append(comparar("H2: FBKF con cuatro deflactores (Tabla 1 y A4)", tdefl, suyo, ["deflactor", "shock", "muestra"], "efecto_%media"))
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_proyecciones_locales.csv").replace({"muestra": MAPA_M})
-filas.append(comparar("H2: proyecciones locales (Fig. A1)", lp, suyo, ["dependiente", "shock", "shock_def", "muestra", "h"], "efecto_%media"))
+filas.append(comparar("H2: proyecciones locales (figura de respuestas por horizonte)", lp, suyo, ["dependiente", "shock", "shock_def", "muestra", "h"], "efecto_%media"))
 suyo = pd.read_csv(RES_PAPER["H2"] / "h2_credito_dos_shocks.csv").replace({"muestra": {"Post-default+Cepo I+Flotación": "2006–2019", "Cepo II+Bandas": "2019–2026"},
                                                                          "ventana": {"hasta 2024-Q4": "hasta 2024-T4", "hasta 2026-Q2": "hasta 2026-T2"},
                                                                          "especificacion": {"(c') + VIX + Fed funds": "(c') + VIX + Fed"}})
-filas.append(comparar("H2: crédito como dependiente (Tabla A4, panel B)", tcred, suyo, ["shock", "especificacion", "muestra", "ventana"], "efecto_%media"))
+filas.append(comparar("H2: crédito como dependiente (tabla de deflactores, panel B)", tcred, suyo, ["shock", "especificacion", "muestra", "ventana"], "efecto_%media"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_its_quiebres.csv")
 suyo["especificacion"] = suyo["especificacion"].str[:3]
-filas.append(comparar("H9: series de tiempo interrumpidas (Tabla A3)", its, suyo, ["especificacion", "regresor"], "coef"))
+filas.append(comparar("H9: series de tiempo interrumpidas (tabla del apéndice)", its, suyo, ["especificacion", "regresor"], "coef"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_bancos_estudio_eventos.csv")
-filas.append(comparar("H9: estudio de eventos por banco (Fig. A4)", es_con[["mes", "beta"]], suyo[["mes", "beta"]], ["mes"], "beta"))
+filas.append(comparar("H9: estudio de eventos por banco (figura del apéndice)", es_con[["mes", "beta"]], suyo[["mes", "beta"]], ["mes"], "beta"))
 suyo = pd.read_csv(RES_PAPER["H9"] / "h9_bancos_did_tramos.csv")
 MAPA_DID = {"deuda BCRA (pp del activo nov-23)": "Deuda del BCRA (pp)", "títulos del Tesoro (pp del activo nov-23)": "Títulos del Tesoro (pp)",
             "deuda pública total (pp del activo nov-23)": "Deuda pública total (pp)", "crédito privado (pp del activo nov-23)": "Crédito privado (pp)",

@@ -2,27 +2,27 @@ seccion,cifra,notebook,paper,fuente_paper,estado
 Datos,Desvío estándar de la tasa real ex ante (pp),8.28264190309824,8.0,"§5.2: 'un desvío estándar más de tasa real, unos 8 puntos porcentuales'",≈
 Datos,Pico del ratio deuda remunerada / crédito privado (%),138.71575909385348,140.0,§1: 'cerca de 140% en 2023',≈
 Datos,Crédito real 2023-T4 / máximo 2018 (%),44.05346303979608,44.0,§1: 'menos de la mitad (44%) de su máximo de 2018',≈
-H1,"BADLAR, stock en nivel, agrupada: coeficiente",0.05881186820158586,0.059,Tabla A (H1),coincide
-H1,"p, Stock en nivel, diaria, 2002–2019",0.3823970801418046,0.38,"Tabla A (H1): n.s. (p=0,38)",coincide
-H1,"p, Stock en nivel, diaria, 2019–2026",0.2638901862672901,0.26,"Tabla A (H1): n.s. (p=0,26)",coincide
-H1,"p, Stock en diferencias, diaria, 2002–2019",0.2895431465550587,0.29,"Tabla A (H1): p=0,29",coincide
-H1,"p, Stock en diferencias, diaria, 2019–2026",0.2359010040996775,0.24,"Tabla A (H1): p=0,24",coincide
-H1,"p, Stock en nivel, mensual, 2002–2019",0.31094955072886143,0.31,"Tabla A (H1): p=0,31",coincide
-H1,"p, Stock en nivel, mensual, 2019–2026",0.13257519034300894,0.13,"Tabla A (H1): p=0,13",coincide
-H1,"Sin EMBI, 2019–2026: coeficiente",0.18817568044981575,0.19,"Tabla A (H1): 0,19**",coincide
+H1,"BADLAR, stock en nivel, agrupada: coeficiente",0.05881186820158586,0.059,tabla de φ del apéndice,coincide
+H1,"p, Stock en nivel, diaria, 2002–2019",0.3823970801418046,0.38,"tabla de φ del apéndice: n.s. (p=0,38)",coincide
+H1,"p, Stock en nivel, diaria, 2019–2026",0.2638901862672901,0.26,"tabla de φ del apéndice: n.s. (p=0,26)",coincide
+H1,"p, Stock en diferencias, diaria, 2002–2019",0.2895431465550587,0.29,"tabla de φ del apéndice: p=0,29",coincide
+H1,"p, Stock en diferencias, diaria, 2019–2026",0.2359010040996775,0.24,"tabla de φ del apéndice: p=0,24",coincide
+H1,"p, Stock en nivel, mensual, 2002–2019",0.31094955072886143,0.31,"tabla de φ del apéndice: p=0,31",coincide
+H1,"p, Stock en nivel, mensual, 2019–2026",0.13257519034300894,0.13,"tabla de φ del apéndice: p=0,13",coincide
+H1,"Sin EMBI, 2019–2026: coeficiente",0.18817568044981575,0.19,"tabla de φ del apéndice: 0,19**",coincide
 H1,"Sin EMBI, 2019–2026: p",0.021287579479581275,0.021,"§5.1: p=0,021",coincide
-H1,"Sin EMBI + brecha CCL, 2019–2026: p",0.18954398580523915,0.19,"§5.1 y Tabla A (H1): p=0,19",coincide
-H1,Correlación deuda–brecha CCL en 2019–2026,0.7953476683187549,0.8,§5.1 y nota de la Tabla A (H1),coincide
-H1,"EMBI, 2019–2026, brecha informal: p Newey-West (L=7)",0.027524913723493277,0.0275,"Tabla A (H1): p=0,026–0,039 (NW)",coincide
-H1,"Pases 1 día, Agrupada: p Newey-West (L=7)",0.02171296805516128,0.022,"Tabla A (H1), brecha informal",coincide
-H1,"Pases 1 día, 2002–2019: p Newey-West (L=7)",0.6747675415644967,0.68,"Tabla A (H1), brecha informal",≈
-H1,"Pases 1 día, 2019–2026: p Newey-West (L=7)",0.36832799365533053,0.37,"Tabla A (H1), brecha informal",coincide
-H1,"Proyección local EMBI, nivel: coeficiente en h=1",8.25450038997619,8.0,Tabla A (H1): crece de 8 (h=1),≈
-H1,"Proyección local EMBI, nivel: coeficiente en h=20",154.4062504767962,154.0,Tabla A (H1): a 154 (h=20),≈
-H1,"Proyección local EMBI, diferencias: horizontes con p<0,05",0.0,0.0,"Tabla A (H1): n.s. en h=1,...,20",coincide
-H1,"Mensual, Δ deuda, BADLAR nominal + inflación, 2019–2026: p NW",0.012405313307671703,0.012,§5.1 y Tabla A (H1),coincide
-H1,"Mensual, Δ deuda, tasa real ex ante, 2019–2026: p NW",0.516795265071072,0.52,§5.1 y Tabla A (H1),coincide
-H1,"Mensual, deuda en nivel, tasa real ex ante, 2019–2026: coeficiente",-2.3735133321141935,-2.37,Tabla A (H1),coincide
+H1,"Sin EMBI + brecha CCL, 2019–2026: p",0.18954398580523915,0.19,"§5.1 y tabla de φ del apéndice: p=0,19",coincide
+H1,Correlación deuda–brecha CCL en 2019–2026,0.7953476683187549,0.8,§5.1 y nota de la tabla de φ del apéndice,coincide
+H1,"EMBI, 2019–2026, brecha informal: p Newey-West (L=7)",0.027524913723493277,0.0275,"tabla de φ del apéndice: p=0,026–0,039 (NW)",coincide
+H1,"Pases 1 día, Agrupada: p Newey-West (L=7)",0.02171296805516128,0.022,"tabla de φ del apéndice, brecha informal",coincide
+H1,"Pases 1 día, 2002–2019: p Newey-West (L=7)",0.6747675415644967,0.68,"tabla de φ del apéndice, brecha informal",≈
+H1,"Pases 1 día, 2019–2026: p Newey-West (L=7)",0.36832799365533053,0.37,"tabla de φ del apéndice, brecha informal",coincide
+H1,"Proyección local EMBI, nivel: coeficiente en h=1",8.25450038997619,8.0,tabla de φ del apéndice: crece de 8 (h=1),≈
+H1,"Proyección local EMBI, nivel: coeficiente en h=20",154.4062504767962,154.0,tabla de φ del apéndice: a 154 (h=20),≈
+H1,"Proyección local EMBI, diferencias: horizontes con p<0,05",0.0,0.0,"tabla de φ del apéndice: n.s. en h=1,...,20",coincide
+H1,"Mensual, Δ deuda, BADLAR nominal + inflación, 2019–2026: p NW",0.012405313307671703,0.012,§5.1 y tabla de φ del apéndice,coincide
+H1,"Mensual, Δ deuda, tasa real ex ante, 2019–2026: p NW",0.516795265071072,0.52,§5.1 y tabla de φ del apéndice,coincide
+H1,"Mensual, deuda en nivel, tasa real ex ante, 2019–2026: coeficiente",-2.3735133321141935,-2.37,tabla de φ del apéndice,coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, Agrupada (% media)",-4.638072089425483,-4.6,Tabla 1 / §5.2,coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, 2006–2019 (% media)",-6.018611074291193,-6.0,Tabla 1 / §5.2,coincide
 H2,"Tabla 1: tasa real, FBKF INDEC, 2019–2024 (% media)",-6.466911334231272,-6.5,Tabla 1 / §5.2,coincide
@@ -30,9 +30,9 @@ H2,"Tabla 1: horizontes con efecto negativo, 2006–2019",8.0,8.0,§5.2: '8 de l
 H2,Tasa real con confusores: combinaciones negativas y significativas (de 18),16.0,16.0,Apéndice C: '16 de 18 combinaciones',coincide
 H2,Correlación entre deuda y tasa real (trimestral),-0.23965523260409116,-0.24,"Apéndice C: −0,24",coincide
 H2,Correlación FBKF IPC empalmado vs. FBKF INDEC,0.2345052729799944,0.2,"§5.2: 'apenas 0,2'",coincide
-H2,"Tabla A4: stock, FBKF INDEC, Agrupada (% media)",-0.6711634690206516,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
-H2,"Tabla A4: stock, FBKF INDEC, 2006–2019 (% media)",0.2269779597161669,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
-H2,"Tabla A4: stock, FBKF INDEC, 2019–2024 (% media)",5.609727995341779,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
+H2,"Tabla de deflactores: stock, FBKF INDEC, Agrupada (% media)",-0.6711634690206516,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
+H2,"Tabla de deflactores: stock, FBKF INDEC, 2006–2019 (% media)",0.2269779597161669,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
+H2,"Tabla de deflactores: stock, FBKF INDEC, 2019–2024 (% media)",5.609727995341779,,§5.2: sin efecto agrupada ni antes de 2019; positivo en el segundo cepo,cualitativa
 H9 agregado,ITS (1): salto de nivel en jul-24 (puntos log),39.76325639234911,40.0,§5.3,≈
 H9 agregado,ITS (3): salto de nivel en jul-24 (puntos log),30.43831961150963,30.0,§5.3,≈
 H9 agregado,ITS (3): p del salto de jul-24,0.04805406249060309,0.048,"§5.3: p=0,048",coincide

@@ -74,7 +74,7 @@ T51["Rezago de la dependiente"] = ["", "", "", "✓"]
 T51["Durbin-Watson"] = [ar(its[its["especificacion"] == e]["dw"].iloc[0], 2) for e in ESPEC9]
 T51 = pd.DataFrame(T51, index=list(ESPEC9)).T
 T51.index.name = "Regresor"
-tabla_latex(T51, "Tabla 5.1 (Tabla A3 del paper). Series de tiempo interrumpidas", "t5_1_its", alinear="rrrr",
+tabla_latex(T51, "Tabla 5.1 (tabla de series interrumpidas del apéndice del paper). Series de tiempo interrumpidas", "t5_1_its", alinear="rrrr",
             lineas_antes=("Inflación mensual",),
             negrita=pd.DataFrame({c: [i == "Nivel, jul-24" for i in T51.index] for c in T51.columns}, index=T51.index),
             nota="Dependiente: 100 × log del crédito privado real per cápita, enero de 2022 a mayo de 2026 (n = 53). "
@@ -130,7 +130,7 @@ trayectoria que habría seguido sin los quiebres, según el modelo (3).
 analisis("H9A_TOTAL")
 
 md(r"""
-## 5.3 Estudio de eventos contra dos contrafactuales (Figura A2 del paper)
+## 5.3 Estudio de eventos contra dos contrafactuales (figura de contrafactuales del apéndice del paper)
 
 Una serie agregada no tiene efectos fijos de tiempo, así que el estudio de eventos se arma contra un **contrafactual**:
 se estima $y_t$ en una ventana de referencia (enero de 2022 a mayo de 2023) y se proyecta hacia adelante con los
@@ -202,7 +202,7 @@ for et, f in [("Fin LELIQ", "2023-12-15"), ("Fin pases\npasivos", "2024-07-22")]
     axes[0].text(pd.Timestamp(f), ymax, " " + et, fontsize=7.5, color=MUTED, va="top")
 axes[0].text(pd.Timestamp("2022-09-15"), ymax, "ventana de\nreferencia", fontsize=7.5, color=MUTED, va="top", ha="center")
 axes[1].xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 7])); axes[1].xaxis.set_major_formatter(fmt_mes)
-fig.suptitle("Figura 5.1 (Figura A2 del paper). Crédito privado real contra dos contrafactuales", x=0.01, ha="left", fontsize=9.5, color=INK)
+fig.suptitle("Figura 5.1 (figura de contrafactuales del apéndice del paper). Crédito privado real contra dos contrafactuales", x=0.01, ha="left", fontsize=9.5, color=INK)
 fig.tight_layout(); guardar(fig, "fig5_1_estudio_eventos"); plt.show()
 """)
 

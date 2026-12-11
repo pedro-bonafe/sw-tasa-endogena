@@ -13,14 +13,18 @@ agrega los pasos intermedios que en el paper no aparecen: los callejones sin sal
 | 0. Configuración | rutas, funciones para tablas LaTeX y estilo de gráficos | — |
 | 1. Datos | acceso a los datos, paneles, diccionario de variables, regímenes, variables construidas, Figura 1 | §3, Apéndice A, Fig. 1 |
 | 2. El modelo | ecuaciones del modelo S&W con tasa endógena, techo de deuda y trampa de la esterilización | §2, Apéndice D |
-| 3. Eslabón 1 ($\phi$) | deuda remunerada → tasa de interés, panel diario | §5.1, Tabla A2 |
-| 4. Eslabón 2 | tasa real *ex ante* → inversión (FBKF) y crédito, panel trimestral; robustez con tasas activas (4.8) | §5.2, Tabla 1, Tabla A4, Fig. A1 |
-| 5. Desarme agregado | series de tiempo interrumpidas y contrafactuales, crédito mensual; remonetización e intermediación (5.4) | §5.3, Tabla A3, Fig. A2 |
-| 6. Desarme banco por banco | composición del activo, exposición, estudio de eventos, DiD por tramo, fondeo, reasignación; inferencia con pocos bancos (6.9) y depósitos a la vista por tipo (6.10) | §5.3–5.4, Tabla 2, Tabla A5, Fig. A3–A4 |
+| 3. Eslabón 1 ($\phi$) | deuda remunerada → tasa de interés, panel diario | §5.1, apéndice: tabla de $\phi$ |
+| 4. Eslabón 2 | tasa real *ex ante* → inversión (FBKF) y crédito, panel trimestral; robustez con tasas activas (4.8) | §5.2, Tabla 1; apéndice: tabla de deflactores y figura de respuestas por horizonte |
+| 5. Desarme agregado | series de tiempo interrumpidas y contrafactuales, crédito mensual; remonetización e intermediación (5.4) | §5.3; apéndice: tabla de series interrumpidas, figuras de contrafactuales y de descomposición del crédito |
+| 6. Desarme banco por banco | composición del activo, exposición, estudio de eventos, DiD por tramo, fondeo, reasignación; inferencia con pocos bancos (6.9) y depósitos a la vista por tipo (6.10) | §5.3–5.4, Tabla 2; apéndice: tabla de fondeo, figuras de composición del activo, estudio de eventos por banco y reasignación |
 | 7. Conciliación y síntesis | los números de este notebook contra los del paper, y las respuestas | §6 |
 
 **Convenciones.**
 
+- **Referencias al paper.** La Figura 1 y las Tablas 1 y 2 se citan por número porque están en el cuerpo. Las figuras y
+  tablas del apéndice se citan por su contenido (por ejemplo, "la tabla de deflactores del apéndice"), porque su
+  número cambia entre `paper.pdf` y `paper_did_figura.pdf`: en la segunda, el DiD por banco es la Figura 2 y la
+  Tabla 2 pasa al apéndice.
 - Cada bloque de código va precedido de una explicación de **qué hace y por qué**, y seguido de **cómo leer** su
   salida y del **análisis** de los resultados (los recuadros con borde de color).
 - **Tablas en LaTeX.** Todas las tablas de resultados se muestran renderizadas en LaTeX, con **punto de miles y coma

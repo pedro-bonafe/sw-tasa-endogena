@@ -59,7 +59,7 @@ identifica $\varphi$.
 
 Las otras dos especificaciones apuntan igual. En diferencias, el coeficiente agrupado es negativo (−0,023, p = 0,065)
 y ninguna parte es significativa (p = 0,29 y 0,24). En el panel mensual la agrupada vuelve a dar fuerte (1,20,
-p < 0,001) con un DW de 0,99, y las partes no (p = 0,31 y 0,13). La Tabla A (H1) del paper decía p = 0,12 para
+p < 0,001) con un DW de 0,99, y las partes no (p = 0,31 y 0,13). La tabla de φ del apéndice del paper decía p = 0,12 para
 esta última celda (de una corrida anterior); se corrigió a 0,13 el 10-dic-2026. No cambia la conclusión.
 """
 
@@ -76,7 +76,7 @@ no un efecto de la deuda sobre la tasa. La deuda del Tesoro, en cambio, no expli
 
 **Corrección en el paper.** El análisis original (`empirico/H1`, septiembre de 2026) obtuvo p = 0,40 con 1.428
 días; con el panel versionado son 1.108 días y p = 0,19, porque la serie del dólar CCL no tiene datos en 2025. La
-conclusión (no significativo, cambio de signo) es la misma. El 10-dic-2026 el §5.1 y la Tabla A (H1) pasaron a
+conclusión (no significativo, cambio de signo) es la misma. El 10-dic-2026 el §5.1 y la tabla de φ del apéndice pasaron a
 p = 0,19 y correlación 0,80, con una nota sobre la muestra.
 """
 
@@ -92,7 +92,7 @@ muestra. Con ese control:
 - **Pases a 1 día**: la agrupada es significativa (0,059, p MCO = 0,002, p NW = 0,022) y las partes no
   (p NW = 0,68 y 0,37). Es el mismo patrón espurio "entre regímenes" de la BADLAR.
 
-**Corrección en el paper.** La Tabla A (H1) resumía la fila de pases como "todas n.s. (p ≥ 0,054)", un número que
+**Corrección en el paper.** La tabla de φ del apéndice resumía la fila de pases como "todas n.s. (p ≥ 0,054)", un número que
 venía de la especificación con brecha CCL (hallazgos de H1). Con la brecha del dólar informal, la agrupada sí es
 significativa (p NW = 0,022) y las sub-muestras no. El 10-dic-2026 la fila se reemplazó por esos dos resultados, con
 una nota que explica que el efecto agrupado es la diferencia de nivel entre regímenes. El mensaje del paper no
@@ -134,7 +134,7 @@ pide el modelo, la deuda remunerada no eleva el costo real del financiamiento en
 """
 
 H1_TABLA = r"""
-**Análisis.** Esta tabla reconstruye la Tabla A (H1) del apéndice del paper desde cero, con el panel actual, y
+**Análisis.** Esta tabla reconstruye la tabla de φ del apéndice del paper desde cero, con el panel actual, y
 coincide celda por celda con la versión corregida el 10-dic-2026, incluidas las tres filas de la tasa real (sección 3.7). Antes de esa corrección había tres diferencias: el
 p mensual del segundo cepo (0,12 en el paper), el p con brecha CCL (0,40, de una muestra más larga) y la fila de
 pases ("todas n.s."). Ninguna cambiaba la conclusión del paper: el efecto de la deuda sobre la tasa aparece solo entre regímenes
@@ -350,11 +350,11 @@ el paper se corrigió ese mismo día:
 
 1. §1, **"apenas un tercio de su máximo de 2018"**: el crédito real de 2023-T4 es el 44 % del máximo. Ahora dice
    "menos de la mitad (44 %)".
-2. Tabla A (H1), **p mensual del segundo cepo**: decía 0,12 (de una corrida anterior); ahora 0,13.
-3. §5.1 y Tabla A (H1), **p con brecha CCL**: decía 0,40, estimado con 1.428 días cuando el panel tenía datos del
+2. Tabla de φ del apéndice, **p mensual del segundo cepo**: decía 0,12 (de una corrida anterior); ahora 0,13.
+3. §5.1 y tabla de φ del apéndice, **p con brecha CCL**: decía 0,40, estimado con 1.428 días cuando el panel tenía datos del
    CCL en 2025; con el panel versionado son 1.108 días y p = 0,19. La correlación deuda–brecha pasa de 0,79 a 0,80.
    La conclusión (no significativo, cambia de signo) es la misma, y la nota de la tabla aclara la muestra.
-4. Tabla A (H1), **fila de pases**: decía "todas n.s. (p ≥ 0,054)", pero con la brecha del dólar informal la
+4. Tabla de φ del apéndice, **fila de pases**: decía "todas n.s. (p ≥ 0,054)", pero con la brecha del dólar informal la
    agrupada es significativa (p NW = 0,022). Ahora informa la agrupada y las sub-muestras por separado.
 
 Ninguna corrección cambia las conclusiones del paper.

@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering\small
+\caption{El desarme banco por banco: inferencia con pocos bancos}\label{tab:inferencia}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & & \multicolumn{3}{c}{Valor $p$} \\
+\cmidrule(lr){3-5}
+ & Coef. & Agrupado & Permutación & Wild bootstrap \\
+\midrule
+\multicolumn{5}{l}{\emph{Crédito privado (pp)}} \\
+\quad dic-23 a jun-24 & $-$0,2 & 0,865 & 0,882 & 0,861 \\
+\quad jul-24 a jun-25 & $-$1,8 & 0,291 & 0,266 & 0,288 \\
+\quad jul-25 a ago-26 & $-$1,7 & 0,572 & 0,692 & 0,559 \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Crédito privado real ($100\cdot\log$)}} \\
+\quad dic-23 a jun-24 & $-$4,7 & 0,248 & 0,131 & 0,261 \\
+\quad jul-24 a jun-25 & $-$7,7 & 0,100 & 0,051 & 0,130 \\
+\quad jul-25 a ago-26 & $-$7,2 & 0,228 & 0,274 & 0,216 \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Depósitos (pp)}} \\
+\quad dic-23 a jun-24 & $-$1,4 & 0,717 & 0,459 & 0,707 \\
+\quad jul-24 a jun-25 & $-$6,3 & 0,181 & 0,082 & 0,185 \\
+\quad jul-25 a ago-26 & $-$11,7 & 0,030 & 0,032 & 0,025 \\
+\addlinespace[2pt]
+\multicolumn{5}{l}{\emph{Deuda pública total (pp)}} \\
+\quad dic-23 a jun-24 & $-$0,9 & 0,841 & 0,730 & 0,835 \\
+\quad jul-24 a jun-25 & $-$7,5 & 0,014 & 0,005 & 0,019 \\
+\quad jul-25 a ago-26 & $-$9,9 & $<$0,001 & 0,001 & $<$0,001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Coeficientes de la Tabla~\ref{tab:did} (un desvío estándar de exposición, 61 entidades). Agrupado: errores agrupados por banco. Permutación: 999 reasignaciones aleatorias de la exposición entre bancos. Wild bootstrap: restringido bajo la nula, agrupado por banco, pesos de Rademacher, 1.999 réplicas. Placebo de fecha: con 13 fechas falsas de tratamiento anteriores al desarme y las mismas cuatro variables, ninguno de los 52 coeficientes es significativo al 10\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

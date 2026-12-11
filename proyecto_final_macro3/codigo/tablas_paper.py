@@ -391,7 +391,83 @@ def tabla_reasignacion():
 """)
 
 
+# ------------------------------------------------------------------ Apéndice: H2 con tasas activas
+def tabla_tasa_activa():
+    f = pd.read_csv(R2 / "h2_tasa_activa.csv")
+    filas = []
+    for tasa, nom in [("BADLAR (pasiva)", "BADLAR (depósitos a plazo)"),
+                      ("Documentos a sola firma", "Documentos a sola firma"),
+                      ("Adelantos en cuenta corriente", "Adelantos en cuenta corriente")]:
+        g = f[f["tasa"] == tasa]
+        x = g[g["especificacion"] == "base"].set_index("muestra")
+        coef = " & ".join(cel(x.loc[m, "efecto_%media"], x.loc[m, "p_nw"]) for m in MUESTRAS)
+        ic = " & ".join(rf"\footnotesize($\pm${num(x.loc[m, 'ic95_%media'])})" for m in MUESTRAS)
+        k = int(((g["coef"] < 0) & (g["p_nw"] < 0.05)).sum())
+        filas += [rf"{nom} & {coef} & {k} de {len(g)} \\", rf" & {ic} & \\[2pt]"]
+    guardar("tabA_tasa_activa.tex", r"""\begin{table}[htbp]
+\centering\small
+\caption{H2 con la tasa que pagan las empresas: tasa real ex ante y FBKF}\label{tab:tasa_activa}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{Especificación base} & Negativo y \\
+\cmidrule(lr){2-4}
+Tasa nominal & Agrup. & 2006--19 & 2019--24 & $p<0{,}05$ \\
+\midrule
+""" + "\n".join(filas) + r"""
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Notas:} Misma especificación que el panel superior de la Tabla~\ref{tab:precio}, cambiando la tasa nominal con la que se construye la tasa real ex ante (TNA a 30 días deflactada por la inflación esperada a 12 meses del REM). Documentos a sola firma y adelantos en cuenta corriente: préstamos a tasa fija (BCRA). Efecto en \% de la media de la FBKF real por un desvío estándar del shock; entre paréntesis, la mitad del intervalo de confianza del 95\%. La última columna cuenta las combinaciones de ocho especificaciones (las de la Tabla~\ref{tab:robustez_h2} salvo la de ambos shocks) y tres muestras. La única excepción es documentos sin 2020 en 2019--24 ($n=18$, $p=0{,}14$). $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$, Newey-West (4 rezagos).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+""")
+
+
+# ------------------------------------------------------------------ Apéndice: inferencia con pocos bancos
+def tabla_inferencia():
+    f = pd.read_csv(R9 / "h9_bancos_inferencia.csv")
+    pl = pd.read_csv(R9 / "h9_bancos_placebo_fecha.csv")
+    nombres = {"crédito privado (pp del activo nov-23)": "Crédito privado (pp)",
+               "100·log crédito privado real": r"Crédito privado real ($100\cdot\log$)",
+               "depósitos (pp)": "Depósitos (pp)",
+               "deuda pública total (pp)": "Deuda pública total (pp)"}
+    etq_tramo = dict(zip(TRAMOS, ["dic-23 a jun-24", "jul-24 a jun-25", "jul-25 a ago-26"]))
+    filas = []
+    for dep, nom in nombres.items():
+        filas.append(rf"\multicolumn{{5}}{{l}}{{\emph{{{nom}}}}} \\")
+        for t in TRAMOS:
+            x = f[(f["dependiente"] == dep) & (f["tramo"] == t)].iloc[0]
+            p = [num(max(x[c], 0.001), 3) if x[c] >= 0.001 else "$<$0,001" for c in ["p_cluster", "p_permutacion", "p_wild"]]
+            filas.append(rf"\quad {etq_tramo[t]} & {num(x['coef'])} & {' & '.join(p)} \\")
+        filas.append(r"\addlinespace[2pt]")
+    n_pl, fechas = len(pl), pl["fecha_falsa"].nunique()
+    sig = int((pl["p"] < 0.1).sum())
+    guardar("tabA_inferencia.tex", r"""\begin{table}[htbp]
+\centering\small
+\caption{El desarme banco por banco: inferencia con pocos bancos}\label{tab:inferencia}
+\begin{threeparttable}
+\begin{tabular}{lcccc}
+\toprule
+ & & \multicolumn{3}{c}{Valor $p$} \\
+\cmidrule(lr){3-5}
+ & Coef. & Agrupado & Permutación & Wild bootstrap \\
+\midrule
+""" + "\n".join(filas[:-1]) + rf"""
+\bottomrule
+\end{{tabular}}
+\begin{{tablenotes}}\footnotesize
+\item \emph{{Notas:}} Coeficientes de la Tabla~\ref{{tab:did}} (un desvío estándar de exposición, 61 entidades). Agrupado: errores agrupados por banco. Permutación: 999 reasignaciones aleatorias de la exposición entre bancos. Wild bootstrap: restringido bajo la nula, agrupado por banco, pesos de Rademacher, 1.999 réplicas. Placebo de fecha: con {fechas} fechas falsas de tratamiento anteriores al desarme y las mismas cuatro variables, ninguno de los {n_pl} coeficientes es significativo al 10\%.
+\end{{tablenotes}}
+\end{{threeparttable}}
+\end{{table}}
+""")
+
+
 if __name__ == "__main__":
+    tabla_tasa_activa()
+    tabla_inferencia()
     tabla_precio_cantidad()
     tabla_did()
     tabla_h1()

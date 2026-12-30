@@ -738,16 +738,23 @@ b^*_{\max} = \frac{\dfrac{n-\overline{r}}{1+n} - z\gamma\phi + \sqrt{\left(\dfra
 Si analizamos cómo se comporta $b^*_{\max}$ al variar $z$ (factor de esterilización):
 \begin{equation*}
 \small
-\frac{\partial b^*_{\max}}{\partial z} = \frac{- \gamma\phi}{2\frac{\phi}{1+n}} + \frac{1}{2}\left(\left(\frac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - 4\frac{\phi}{1+n}z(\overline{d}+\gamma\overline{r})\right)^{-1/2} \cdot \left(-2\gamma\phi\left(\frac{n-\overline{r}}{1+n}-z\gamma\phi\right) - \frac{4\phi(\overline{d}+\gamma\overline{r})}{1+n}\right)
+\begin{split}
+\frac{\partial b^*_{\max}}{\partial z} = \frac{1}{2\frac{\phi}{1+n}}\Bigg[ &- \gamma\phi + \frac{1}{2}\left(\left(\frac{n-\overline{r}}{1+n} - z\gamma\phi\right)^2 - 4\frac{\phi}{1+n}z(\overline{d}+\gamma\overline{r})\right)^{-1/2} \\
+&\cdot \left(-2\gamma\phi\left(\frac{n-\overline{r}}{1+n}-z\gamma\phi\right) - \frac{4\phi(\overline{d}+\gamma\overline{r})}{1+n}\right)\Bigg]
+\end{split}
+\end{equation*}
+que, simplificando y llamando $\Delta(z)$ al discriminante (el radicando de la expresión anterior), queda
+\begin{equation*}
+\frac{\partial b^*_{\max}}{\partial z} = -\frac{(1+n)\,\gamma}{2} \;-\; \frac{1+n}{2\sqrt{\Delta(z)}}\left[\gamma\left(\frac{n-\overline{r}}{1+n}-z\gamma\phi\right) + \frac{2(\overline{d}+\gamma\overline{r})}{1+n}\right]
 \end{equation*}
 
-lo cual es claramente negativo $\rightarrow \dfrac{\partial b^*_{\max}}{\partial z} < 0$
+El primer término es negativo. Con un déficit base positivo, $\overline{d}+\gamma\overline{r}>0$, el segundo también lo es siempre que $\frac{n-\overline{r}}{1+n} - z\gamma\phi > 0$, que es justamente la condición para que $b^*_{\max}>0$: como $C=z(\overline{d}+\gamma\overline{r})>0$, se tiene $\sqrt{\Delta(z)}<\left|\frac{n-\overline{r}}{1+n} - z\gamma\phi\right|$ y ambas raíces tienen el signo de $\frac{n-\overline{r}}{1+n} - z\gamma\phi$. En la región económicamente relevante, entonces, $\dfrac{\partial b^*_{\max}}{\partial z} < 0$. Fuera de ella (ambas raíces no positivas, sin techo de deuda positivo) la derivada puede ser positiva, pero ese caso carece de interpretación económica.
 
 \begin{proposicion}[La Trampa de la Esterilización]
-El techo de deuda sostenible $b^*_{\max}(z)$ es estrictamente decreciente en el grado de esterilización: $\partial b^*_{\max}/\partial z < 0$ para todo $z\in(0,1)$.
+Sea $\overline{d}+\gamma\overline{r}>0$. El techo de deuda sostenible $b^*_{\max}(z)$ es estrictamente decreciente en el grado de esterilización, $\partial b^*_{\max}/\partial z < 0$, para todo $z\in(0,1)$ con $\Delta(z)>0$ y $b^*_{\max}(z)>0$ (equivalentemente, $\frac{n-\overline{r}}{1+n}>z\gamma\phi$).
 \end{proposicion}
 \begin{proof}
-Se sigue directamente de derivar $b^*_{\max}(z)$ respecto de $z$, como se muestra en la ecuación anterior.
+En la expresión simplificada de $\partial b^*_{\max}/\partial z$, el primer término es $-(1+n)\gamma/2<0$ y, bajo las condiciones del enunciado, el corchete del segundo término es estrictamente positivo, de modo que ese término también es negativo.
 \end{proof}
 En consecuencia, un banco central que eleva $z$ para contener la inflación de corto plazo reduce, como efecto colateral, el espacio fiscal disponible y acelera la llegada a una crisis de deuda.
 
@@ -793,20 +800,20 @@ Dado que estamos en la zona válida de existencia de solución $\Delta(z) > 0$, 
 &\Rightarrow 4A^2 b_t^2 - 4A b_t(1-B) + \cancel{(1-B)^2} < \cancel{(1-B)^2} - 4Azw\footnotemark \\
 &\Rightarrow A b_t^2 - b_t(1-B) < -zw \quad \Rightarrow \quad A b_t^2 - b_t(k - z\gamma\phi) < -zw \\
 &A b_t^2 - b_t k + b_t z \gamma \phi < -zw \\
-&z(w + b_t \gamma \phi) < A b_t^2 - b_t k \\
-&\Rightarrow \boxed{z^* < \frac{b_t(A b_t - k)}{(w + b_t \gamma \phi)}}
+&z(w + b_t \gamma \phi) < b_t k - A b_t^2 \\
+&\Rightarrow \boxed{z < z^*(b_t) \equiv \frac{b_t(k - A b_t)}{w + b_t \gamma \phi} = \frac{b_t\,\left(n - (\overline{r}+\phi b_t)\right)}{(1+n)\left(w + b_t \gamma \phi\right)}}
 \end{align*}
 \footnotetext{Cancelo términos y divido por $4A > 0$.}
 Este es el umbral de esterilización, con $k = \dfrac{n-\overline{r}}{1+n}$ representando la capacidad de crecimiento estructural de la economía, y $w = \overline{d} + \gamma\overline{r}$ el déficit e intereses base.
 
 
 
-Por el lado del numerador (Para que el término sea positivo dado que $z \ge 0$):
+Por el lado del numerador (para que el umbral sea positivo, dado que $z \ge 0$):
 \begin{equation*}
-A b_t > k \;\Leftrightarrow\; \frac{\phi}{1+n}b_t > \frac{n-\overline{r}}{1+n} \;\Rightarrow\; n < \overline{r} + \phi b_t = r_t \;\longrightarrow\; \textbf{Condición de S\&W } n > r
+k > A b_t \;\Leftrightarrow\; \frac{n-\overline{r}}{1+n} > \frac{\phi}{1+n}b_t \;\Leftrightarrow\; \overline{r} + \phi b_t = r_{t+1} < n \;\longrightarrow\; \textbf{Condición de S\&W } n > r
 \end{equation*}
 
-La tasa actual (tasa base más el riesgo por la deuda actual) supera a la tasa de crecimiento poblacional; el margen para esterilizar es cero. Por lo tanto no existe ningún $z > 0$ que sea sostenible.
+El margen para esterilizar existe solo si la tasa que implica la deuda actual (tasa base más el riesgo por la deuda actual) es menor que la tasa de crecimiento poblacional. Si en cambio $r_{t+1}\ge n$, el numerador es no positivo y el margen para esterilizar es cero: no existe ningún $z > 0$ que sea sostenible.
 Cualquier intento de emitir más deuda aún cuando $n > r$ no solo genera inflación futura y por ende presente como plantean S\&W sino que desencadena la dinámica de crisis inmediatamente.
 
 Pero además el denominador $w + b_t \gamma \phi$ muestra que cuanto mayor sea la fragilidad de la economía ($\gamma$) y mayor es la deuda $b_t$, menor es el margen de esterilización.

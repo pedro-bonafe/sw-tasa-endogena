@@ -33,6 +33,9 @@ touching a section, not all at once unless asked.
 
 ## Directory reference
 
+- `verificacion/` — `verificacion_simbolica_SW.ipynb`: sympy re-derivation of the model in
+  `manuscrito_v2 (citas).tex` and the record (with LaTeX) of the corrections applied on 2026-12-11.
+  Re-run it after changing any equation of the model.
 - `referencias.bib` — the bibliography database (biblatex/biber). Referenced by the two
   current manuscripts as `../referencias.bib`, so it must stay one level above `manuscritos/`.
 - `bibliografia a citar/` — source PDFs for citations, with `resumenes/` for summaries.

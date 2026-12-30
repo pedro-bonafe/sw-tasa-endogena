@@ -19,12 +19,11 @@ DATOS_FIG1 = r"""
 **Análisis.** La Figura 1 motiva la pregunta del paper. Entre 2004 y 2019 el stock de deuda remunerada osciló entre
 24 % y 77 % del crédito privado; desde 2020 se disparó hasta un pico de 138,7 % en el tercer trimestre de 2023 (el
 paper redondea a "cerca de 140 %"). En el mismo período el crédito real per cápita cayó de su máximo de 2018 (índice
-623) a 275 a fines de 2023: el 44 % del máximo. El paper decía "apenas un tercio de su máximo de 2018"; esta
-conciliación mostró que con el panel la caída es de 56 %, no de dos tercios, y el 10-dic-2026 el texto se corrigió a
-"menos de la mitad (44 %)".
+611) a 255 a fines de 2023: el 42 % del máximo. El paper dijo primero "apenas un tercio" y, desde el 10-dic-2026, "menos
+de la mitad (44 %)"; el 22-dic-2026 pasó a 42 %, al corregir el deflactor del panel (sección 7.1).
 
 El panel (b) muestra el desarme: desde mediados de 2024 la deuda remunerada prácticamente desaparece (el promedio
-del ratio desde 2024-T4 es 0,2 %) y el crédito se recupera hasta 493 en 2026-T2, el 79 % del máximo de 2018. La
+del ratio desde 2024-T4 es 0,2 %) y el crédito se recupera hasta 491 en 2026-T2, el 80 % del máximo de 2018. La
 correlación negativa a simple vista es la hipótesis de desplazamiento; las secciones 3 a 6 prueban si es causal y
 por qué canal.
 """
@@ -187,8 +186,8 @@ En la Tabla 4.6, la tasa real es negativa y significativa con los cuatro deflact
 a la medición. El stock cambia de signo según el deflactor: positivo con los tres IPC, nulo o positivo solo en el
 segundo cepo con INDEC. Por eso el paper apoya el resultado de cantidad en la medida INDEC y en el panel de bancos.
 
-El bloque B usa el crédito privado como dependiente. La tasa lo reduce antes de 2019 (−4,1 %) y no después; el stock
-tiene signo positivo antes de 2019 y negativo en 2019–2026 (−6,0 %). Ese −6,0 % es el que la sección 4.8 muestra que
+El bloque B usa el crédito privado como dependiente. La tasa lo reduce antes de 2019 (−4,2 %) y no después; el stock
+tiene signo positivo antes de 2019 y negativo en 2019–2026 (−6,6 %). Ese −6,6 % es el que la sección 4.8 muestra que
 viene del desarme de 2024, no del período de acumulación.
 """
 
@@ -208,13 +207,13 @@ es muy ruidosa.
 
 El stock en diferencias es positivo en los primeros horizontes antes de 2019 (con ambos deflactores) y negativo en
 2019–2024 con INDEC (h = 5, 6): de nuevo, ningún patrón estable de desplazamiento. Sobre el crédito, la variación
-de la deuda es negativa en todos los horizontes en el segundo cepo, lo que lleva a la pregunta de la sección 4.8.
+de la deuda es negativa en todos los horizontes en el segundo cepo (significativa hasta h = 7), lo que lleva a la pregunta de la sección 4.8.
 """
 
 H2_DESARME = r"""
-**Análisis.** El efecto negativo de la variación de la deuda sobre el crédito en el segundo cepo (−2,7 % en h = 0,
-hasta −15,7 % en h = 4) desaparece si la muestra termina en 2023-T4, antes del desarme: los coeficientes quedan
-entre −3,4 % y +3,9 %, con signos mezclados y casi ninguno significativo. Todo el efecto viene de los trimestres de
+**Análisis.** El efecto negativo de la variación de la deuda sobre el crédito en el segundo cepo (−4,1 % en h = 0,
+hasta −17,7 % en h = 4) desaparece si la muestra termina en 2023-T4, antes del desarme: los coeficientes quedan
+entre −2,5 % y +0,9 %, con signos mezclados y solo uno significativo al 5 % (h = 5). Todo el efecto viene de los trimestres de
 2024 a 2026, cuando la deuda del BCRA cayó a cero y el crédito real casi se duplicó.
 
 Esto no prueba que el desarme *causara* el crecimiento del crédito: en esos mismos trimestres bajó la inflación,
@@ -225,31 +224,33 @@ diseños de las secciones 5 (contrafactual agregado) y 6 (bancos más y menos ex
 H9A_ITS = r"""
 **Análisis.** La serie interrumpida tiene dos quiebres: diciembre de 2023 (cambio de gobierno y paso de LELIQ a
 pases) y julio de 2024 (fin de los pases y traspaso de la deuda al Tesoro). En diciembre de 2023 el nivel del
-crédito cae entre 14 y 25 puntos log según la especificación: es la licuación por la devaluación y el salto
-inflacionario. En julio de 2024 el nivel sube 39,8 puntos sin controles y 30,4 con inflación y actividad (p = 0,048);
-el paper redondea a "40 y 30 puntos".
+crédito cae entre 14 y 23 puntos log en las especificaciones sin rezago: es la licuación por la devaluación y el salto
+inflacionario. En julio de 2024 el nivel sube 36,5 puntos sin controles y 31,5 con inflación y actividad (p = 0,021);
+el paper redondea a 32.
 
-La especificación (4), con rezago de la dependiente, absorbe el salto (5,8, n.s.): con una serie tan persistente el
-rezago captura casi todo el cambio de nivel y el salto se reparte en meses siguientes. Los DW de 1,25–1,28 en
-(1)–(3) indican autocorrelación positiva, por eso los errores son de Newey-West.
+La especificación (4), con rezago de la dependiente, absorbe el salto (−1,4, n.s.): con una serie tan persistente el
+rezago captura casi todo el cambio de nivel y el salto se reparte en meses siguientes. Los DW de 0,63–0,66 en
+(1)–(3) indican autocorrelación positiva fuerte, por eso los errores son de Newey-West. Con el deflactor sin corregir
+estaban en 1,25–1,28: el error de medición metía ruido de un mes a otro y disimulaba la persistencia.
 """
 
 H9A_TOTAL = r"""
 **Análisis.** Combinando salto y cambio de pendiente, el efecto total de la especificación (3) no es significativo
-hasta junio de 2024 (−17,8 y −7,9 puntos) y se vuelve positivo y creciente desde julio: 24 puntos en jul-24, 41 a fin
-de 2024, 62 a mediados de 2025 y 99 en mayo de 2026, todos significativos. El patrón coincide con el momento del
+al 5 % hasta julio de 2024 (−13,7 en dic-23, −15,1 en jun-24 y +16,2 en jul-24, p = 0,12) y después es positivo y
+creciente: 32 puntos a fin de 2024, 50 a mediados de 2025 y 84 en mayo de 2026, todos significativos. El patrón coincide con el momento del
 desarme y no con el del cambio de gobierno, lo que es consistente con un efecto del fin de la deuda remunerada,
 aunque no lo separa de la desinflación que ocurrió en esos mismos meses.
 """
 
 H9A_FIG = r"""
-**Análisis.** El contrafactual construido con la dinámica previa a noviembre de 2023 pasa el placebo: en los seis
-meses previos los desvíos son chicos (0,3 y 2,3 puntos) y ninguno sale de la banda. Después del desarme, el crédito
-observado queda por encima de los dos contrafactuales: 37,6 puntos en mayo de 2026 si se proyecta sin tendencia
-y 118,8 puntos si se proyecta con la tendencia de 2022–2023. El rango del paper ("entre 38 y 119") es este.
+**Análisis.** Solo uno de los dos contrafactuales pasa el placebo. Sin tendencia, ninguno de los seis meses previos sale
+de la banda (desvío medio de 2,0 puntos). **Con tendencia, salen tres de seis** (junio, julio y octubre de 2023; desvío
+medio de 3,7). Con el deflactor sin corregir pasaban los dos: el ruido de medición ensanchaba la banda. Después del
+desarme, el crédito observado queda por encima de los dos: 35,2 puntos en mayo de 2026 sin tendencia y 105,1 con la
+tendencia de 2022–2023. El rango del paper ("entre 35 y 105") es este, y el extremo alto viene del que falla el placebo.
 
 La amplitud del rango es la principal limitación: el resultado depende mucho de qué se suponga para el crédito sin
-desarme. El contrafactual sin tendencia es significativo recién desde marzo de 2025; el con tendencia, desde julio
+desarme. El contrafactual sin tendencia es significativo recién desde febrero de 2025; el con tendencia, desde julio
 de 2024. A nivel agregado el desarme coincide con la recuperación del crédito; el panel de bancos es el que prueba
 si hay un canal de cantidad.
 """
@@ -357,7 +358,14 @@ el paper se corrigió ese mismo día:
 4. Tabla de φ del apéndice, **fila de pases**: decía "todas n.s. (p ≥ 0,054)", pero con la brecha del dólar informal la
    agrupada es significativa (p NW = 0,022). Ahora informa la agrupada y las sub-muestras por separado.
 
-Ninguna corrección cambia las conclusiones del paper.
+El **22-dic-2026** hubo una segunda ronda, a partir de los comentarios del profesor. Se corrigió el deflactor de los stocks
+reales mensuales y trimestrales (`armonizar_datos.py` usaba el IPC del mes anterior cuando el último día hábil no era fin de
+mes: 94 de 270 meses del crédito). Cambian §1 (44 % → 42 %), §5.3 (30 → 32 puntos, p de 0,048 a 0,021; "38 a 119" → "35 a
+105"), la tabla de series interrumpidas y las filas con crédito de las tablas de robustez. No cambian la FBKF, el diseño por
+banco ni los pasivos remunerados. Además, §5.4 informa ahora qué pasa al consolidar las fusiones.
+
+Ninguna corrección cambia las conclusiones del paper, pero una sí cambia una prueba: el contrafactual con tendencia deja de
+pasar su placebo.
 """
 
 CSV = r"""
@@ -481,7 +489,7 @@ CONCLUSION_FINAL = r"""
    *wild bootstrap*.
 
 **Por qué los resultados son coherentes con un *crowding in*.** La recuperación del crédito empieza con el fin de la
-deuda remunerada y no con el cambio de gobierno. Es grande (de 38 a 119 puntos log por encima de los
+deuda remunerada y no con el cambio de gobierno. Es grande (de 35 a 105 puntos log por encima de los
 contrafactuales) y persistente. La mayor parte vino de prestar más por peso depositado: el cociente
 crédito/depósitos casi se duplicó, que es exactamente el margen por el que un balance liberado de LELIQ y pases
 tendría que convertirse en crédito. Además, el diseño por banco mide efectos **relativos**. Si el desarme liberó
@@ -505,7 +513,7 @@ suba:
   la inversión **hacia abajo**. Un *crowding in* vía tasas no explica la recuperación.
 
 La serie agregada es una sola historia con todos estos cambios superpuestos. El tamaño del efecto depende casi por
-completo de qué se suponga que habría pasado sin desarme (38 o 119 puntos). El único diseño que separa el desarme de
+completo de qué se suponga que habría pasado sin desarme (35 o 105 puntos). El único diseño que separa el desarme de
 lo demás, la comparación entre bancos, no encuentra el efecto de cantidad que predice el desplazamiento.
 
 **Dónde estamos.** La respuesta defendible hoy es la del paper: **canal de precio sí, canal de cantidad no a nivel

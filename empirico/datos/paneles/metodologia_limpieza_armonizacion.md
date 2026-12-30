@@ -118,6 +118,14 @@ El bug se detectó extendiendo `validar_datos.py` con un chequeo de que los tres
 
 ---
 
+### 8.2 Bug encontrado y corregido (2026-12-22): stocks reales con el IPC del mes anterior
+
+El índice de precios entra en el panel diario el último día calendario del mes. Al agregar con "último valor", un stock real cuyo
+último dato es del último día hábil llevaba el IPC del mes anterior si ese día no era fin de mes, y quedaba inflado en 1+π
+(95 meses y 36 trimestres del crédito al sector privado; 1 dato de la deuda del Tesoro). `agregar_a_periodo` recalcula ahora cada
+stock real con el IPC y la población del propio período, y conserva los faltantes. El panel diario no cambia. Los paneles mensual y
+trimestral se regeneraron desde el panel diario versionado (datos hasta el 25-sep-2026), sin sumar datos nuevos.
+
 ## 9. Qué NO resuelve este pipeline (para no repetir la lista completa de `analisis_fuentes_externas.md`)
 
 Denominador de $z_t$ (Necesidad de Financiamiento Total) — sigue siendo trabajo de las Etapas anteriores, no de la limpieza (Fed funds rate y VIX ya se resolvieron, ver §6.2; deuda del Tesoro y déficit primario 2007-2015 se resolvieron en §12, con el hueco residual jun-2010/sep-2012 documentado ahí). Además, `ipc_empalmado` heredó una limitación nueva y específica de este pipeline: no corrige el sub-tramo abril-2012/diciembre-2015 (§3.2).

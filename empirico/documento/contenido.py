@@ -33,7 +33,7 @@ R9 = EMP / "H9" / "resultados"
 INK, MUTED, GRID, SOMBRA = "#1B2233", "#5A6B8C", "#D9DEE7", "#EEF1F6"
 AZUL, ROJO = "#2F5FA7", "#B3261E"
 NOMBRES_REG = {"convertibilidad": "Convertibilidad", "post_default": "Post-default", "cepo_i": "Cepo I",
-               "flotacion": "Flotación", "cepo_ii": "Cepo II", "bandas": "Bandas"}
+               "flotacion": "Liberación cambiaria", "cepo_ii": "Cepo II", "bandas": "Bandas"}
 
 INTRO_NOTEBOOKS = {
     "H1": "El log de trabajo completo de H1, con todos los callejones sin salida a la vista: la escala mal "
@@ -247,7 +247,7 @@ lugar de emisión, el techo pasa a depender de $z$ y la proposición central del
 
 $$\frac{\partial\, b^*_{\max}(z)}{\partial z}<0 ,$$
 
-la **trampa de la esterilización**: esterilizar más para contener la inflación hoy acerca la crisis de deuda.
+siempre que $b^*_{\max}>0$ y el déficit base $\bar d+\gamma\bar r$ sea positivo. Es la **trampa de la esterilización**: esterilizar más para contener la inflación hoy acerca la crisis de deuda.
 """)
     D.caja("teoria", "Qué tiene que aportar la parte empírica", r"""
 - **El signo y el tamaño de $\phi$** (H1): sin $\phi>0$ no hay ecuación cuadrática ni techo $b^*_{\max}$.
@@ -283,7 +283,7 @@ Todo sale de tres paneles armonizados (diario, mensual y trimestral, 1996–2026
 fuentes originales con el pipeline de `empirico/datos/`: la API de estadísticas del BCRA (base monetaria, LELIQ,
 NOTALIQ, pases, BADLAR, préstamos, depósitos, REM), INDEC (FBKF, EMAE, IPC, población), Hacienda (resultado
 primario, deuda del Tesoro), el BCRA en Excel (ITCRM, precios de materias primas), FRED (tasa de la Fed y VIX) y
-el riesgo país EMBI. Un script de validación vuelve a consultar cada fuente y compara (231 chequeos).
+el riesgo país EMBI. Un script de validación vuelve a consultar cada fuente y compara (255 chequeos).
 
 Para H9 se agregó un **panel banco × mes** (enero de 2021 a agosto de 2026, 81 entidades) con el balance de
 saldos de cada entidad financiera que publica el BCRA en sus datos abiertos: LELIQ, NOTALIQ, pases con el BCRA,
@@ -307,12 +307,12 @@ LEFI, títulos públicos, préstamos por línea y depósitos por tipo.
         filas_r.append([NOMBRES_REG[d["regimen"].iloc[0]], f"{d.index.min():%m-%Y}", f"{d.index.max():%m-%Y}"])
     filas_r[-1][2] = "vigente"
     D.tabla("Tabla 2. Regímenes cambiarios y monetarios", ["Régimen", "Desde", "Hasta"], filas_r, alin="lrr",
-            nota="Las sub-muestras usadas en todo el documento son **A** = Post-default + Cepo I + Flotación "
+            nota="Las sub-muestras usadas en todo el documento son **A** = Post-default + Cepo I + Liberación cambiaria "
                  "(2002–2019) y **B** = Cepo II + Bandas (tasa administrada y represión financiera, 2019–2026). "
                  "La convertibilidad se excluye: la deuda remunerada del BCRA casi no existía como instrumento.")
     D.lectura(r"""Cada fila es un tramo continuo de la columna `regimen` del panel mensual, con su primer y
 último mes.""",
-              r"""Los regímenes no son intercambiables para estimar: en Post-default y Flotación las tasas eran
+              r"""Los regímenes no son intercambiables para estimar: en Post-default y en la liberación cambiaria las tasas eran
 más de mercado, y en Cepo I, Cepo II y Bandas convivieron controles cambiarios con tasas fijadas por el BCRA. Por eso
 cada resultado se reporta agrupado y en las dos sub-muestras A y B: la lección central de H1 es que un resultado
 agrupado puede ser solo la diferencia de nivel entre regímenes.""")
@@ -402,7 +402,7 @@ identificar $\phi$, y no alcanza.""")
             ["Especificación", "Dependiente", "Muestra", "n", "Coef.", "p"], filas_h1, alin="lllrrr",
             sep_filas=(2, 5, 7, 10, 12),
             nota="Panel diario salvo indicación. Controles: un rezago de la dependiente, tasa de la Fed, términos de "
-                 "intercambio y (según la fila) EMBI y brecha cambiaria. A = Post-default + Cepo I + Flotación; "
+                 "intercambio y (según la fila) EMBI y brecha cambiaria. A = Post-default + Cepo I + Liberación cambiaria; "
                  "B = Cepo II + Bandas. La serie del CCL no tiene datos en 2025 (de ahí n = 1.108). Fuente: `H1/analisis_datos_completo.ipynb`, §3–§8 (números de "
                  "`H1/hallazgos.md`). $^{***}$ p<0,01; $^{**}$ p<0,05; $^{*}$ p<0,1.")
     D.lectura(r"""Cada fila es una especificación probada en H1, con la dependiente, la muestra y el coeficiente
@@ -451,7 +451,7 @@ la dependiente por un desvío estándar del shock**, para poder comparar inversi
     D.lectura(r"""La línea es la tasa real ex ante mensual en % anual: lo que rinde un plazo fijo a 30 días en
 BADLAR una vez descontada la inflación que espera el mercado para los próximos 12 meses. Arriba de cero, el ahorro
 en pesos le gana a la inflación esperada; abajo, pierde.""",
-              r"""La tasa real fue moderada y positiva hasta 2011, saltó a 25–30 % en la flotación de 2018–2019,
+              r"""La tasa real fue moderada y positiva hasta 2011, saltó a 25–30 % en la crisis de 2018–2019,
 fue negativa en buena parte de Cepo II (represión financiera) y volvió a picos de 30 % en 2025. Esa variación entre
 regímenes y dentro de cada uno es la que usa H2; el hueco del REM explica por qué la sub-muestra A tiene menos
 observaciones que con el stock de deuda.""")
@@ -566,7 +566,7 @@ un desvío del shock, en % de la media de la dependiente. La banda es el IC 95 %
 horizontes significativos. Azul: sub-muestra A; rojo: sub-muestra B.""",
               r"""En el panel (a), la inversión de la sub-muestra A cae entre 2 % y 9 % y se mantiene abajo seis
 trimestres; la línea roja de B oscila alrededor de cero con una banda muy ancha. En el panel (b), el crédito de B cae
-de forma sostenida ante un aumento de la deuda remunerada, hasta −16 % de la media al año. Como muestra la nota al
+de forma sostenida ante un aumento de la deuda remunerada, hasta −18 % de la media al año. Como muestra la nota al
 pie y la sección 6, ese efecto rojo depende por completo del episodio 2024–2026.""")
     cr = pd.read_csv(R2 / "h2_credito_dos_shocks.csv")
     cr = cr[(cr["especificacion"] == "base") & (cr["ventana"] == "hasta 2026-Q2")]
@@ -667,7 +667,8 @@ ritmo mensual). Los coeficientes están en puntos logarítmicos: +30 equivale a 
 puntos en julio de 2024; con inflación y EMAE el salto es {ar(_i.loc[("(3) inflación + EMAE", "nivel_jul24"), "coef"], 1, True)},
 todavía significativo al 5 %. Al agregar el rezago de la dependiente (fila 4) el salto de julio deja de ser
 significativo y el cambio aparece en la pendiente de diciembre de 2023. La serie confirma un giro del crédito, pero
-no puede decir cuál de los dos eventos lo produjo.""")
+no puede decir cuál de los dos eventos lo produjo. El Durbin-Watson de las tres primeras filas es bajo: hay mucha
+autocorrelación, y con 53 meses los p-valores de Newey-West son optimistas.""")
     D.fig(FIG_PAPER / "fig_h9_estudio_eventos.png",
           "**Figura 6.** Crédito privado real observado contra dos contrafactuales estimados en enero de 2022 a mayo de "
           "2023 (con y sin tendencia), con placebo en junio a noviembre de 2023.")
@@ -675,14 +676,15 @@ no puede decir cuál de los dos eventos lo produjo.""")
 desarme, estimado con datos de enero de 2022 a mayo de 2023: una extrapola la tendencia de ese período y la otra no.
 La ventana de junio a noviembre de 2023 es un placebo: ahí todavía no había tratamiento y el crédito debería coincidir
 con el contrafactual.""",
-              r"""En el placebo el crédito observado está dentro de las bandas, que es lo esperable. En la primera
+              r"""Sin tendencia, el placebo se cumple: ningún mes sale de la banda. **Con tendencia no se cumple:** tres de los
+seis meses (junio, julio y octubre de 2023) quedan afuera, así que ese contrafactual es menos confiable. En la primera
 mitad de 2024 queda por debajo (devaluación e inflación de diciembre), y desde julio de 2024 se separa hacia arriba
-de los dos contrafactuales. La distancia final (de +38 a +119 puntos logarítmicos) depende de qué contrafactual se
+de los dos contrafactuales. La distancia final (de +35 a +105 puntos logarítmicos) depende de qué contrafactual se
 crea, y el mismo dibujo es compatible con la desinflación y la remonetización: por eso el diseño identificado es el
 de bancos.""")
     D.p(r"""
 La serie agregada se despega de los dos contrafactuales después de julio de 2024, pero el tamaño depende de si el
-contrafactual extrapola la caída de 2022–2023 (+38 a +119 puntos logarítmicos a mayo de 2026), y con el rezago de
+contrafactual extrapola la caída de 2022–2023 (+35 a +105 puntos logarítmicos a mayo de 2026; el extremo alto es el que no pasa el placebo), y con el rezago de
 la dependiente el giro se atribuye a la pendiente de diciembre de 2023 y no al salto de julio de 2024. Con siete
 meses entre los dos eventos, la serie agregada no los separa.
 """)
@@ -765,6 +767,20 @@ zona gris es el período previo, donde los coeficientes deberían estar cerca de
 siguen alrededor de cero, con o sin controles, y las bandas incluyen el cero en todo el período. Si el desarme
 hubiera liberado crédito en los bancos más expuestos, la línea tendría que subir después de julio de 2024, y no lo
 hace.""")
+    fu = pd.read_csv(RAIZ / "proyecto_final_macro3" / "documento_trabajo_2018" / "resultados" / "did_fusiones.csv")
+    fu = fu[fu["especificacion"] == "Base"]
+    tr_f = ["dic-23 a jun-24", "jul-24 a jun-25", "jul-25 a ago-26"]
+    filas = [[x["muestra"], {"prestamos_spnf": "Crédito privado (pp)", "depositos": "Depósitos (pp)"}[x["dependiente"]]] +
+             [f"${ar(x[f'b_{t}'], 1, True).replace(',', '{,}')}{estrellas(x[f'p_{t}'])}$" for t in tr_f]
+             for _, x in fu.iterrows()]
+    D.tabla("Tabla 10b. El mismo diseño con las fusiones consolidadas", ["Muestra", "Dependiente"] + tr_f, filas, alin="llrrr",
+            nota="Fusiones pro forma: HSBC se suma a Galicia, Itaú a Macro e IUDU a Supervielle desde el inicio de la muestra. "
+                 "Fuente: `documento_trabajo_2018/resultados/did_fusiones.csv`.")
+    D.lectura(r"""Las dos primeras filas repiten la tabla 10. En las otras, el banco absorbente y el absorbido se suman
+desde el inicio, así que la compra de un banco no cuenta como crecimiento de depósitos.""",
+              r"""El crédito sigue sin responder. La caída de depósitos del último tramo baja de 11,7 a 8,3 puntos y deja de
+ser significativa (p = 0,11): parte de la pérdida relativa venía de que bancos poco expuestos absorbieron a otros. El máximo
+del balance liberado que pudo ir a crédito entre julio de 2024 y junio de 2025 sube de 21 % a 42 %.""")
     D.sub("6.4 Fondeo y exposición alternativa")
     fo = pd.read_csv(R9 / "h9_bancos_fondeo.csv")
     fo = fo[fo["ponderación"] == "activo"].set_index("dependiente")
@@ -886,9 +902,10 @@ demanda de crédito, y este diseño no los separa.""")
 **La primera etapa funciona y la segunda no.** Los bancos más expuestos pierden su deuda del BCRA y solo la
 reemplazan en parte con deuda del Tesoro: su deuda pública total cae {ar(-deuda_pp['_coef jul-24..jun-25'], 1)} a
 {ar(-deuda_pp['_coef jul-25..fin'], 1)} puntos del activo por desvío de exposición. **Ese espacio no va a crédito**:
-el intervalo de jul-24..jun-25 descarta un traspaso de más de una quinta parte, y con exposiciones medidas antes
+el intervalo de jul-24..jun-25 descarta un traspaso de más de una quinta parte (42 % si se consolidan las fusiones), y con exposiciones medidas antes
 (2023, 2022) el efecto sobre el crédito es incluso negativo. Lo que cae son los **depósitos**, a la vista y del
-sector público, no los plazos fijos (los bancos expuestos tampoco bajaron su tasa pasiva más que el resto). La
+sector público, no los plazos fijos (los bancos expuestos tampoco bajaron su tasa pasiva más que el resto), aunque con las
+fusiones consolidadas esa caída no es significativa (tabla 10b). La
 expansión del crédito de 2024–2026 fue común a todos los bancos.
 """)
     D.caja("teoria", "Qué implica para el modelo", r"""
@@ -941,7 +958,7 @@ def replicacion():
     D = Doc("r")
     D.sec("Cómo reproducir este documento")
     D.p(r"""
-Todo el trabajo está en el repositorio privado `sw-tasa-endogena`. El `README.md` de la raíz tiene el orden
+Todo el trabajo está en el repositorio [`sw-tasa-endogena`](https://github.com/pedro-bonafe/sw-tasa-endogena). El `README.md` de la raíz tiene el orden
 completo; acá va lo necesario para este documento.
 
 **Requisitos.** Python 3.13 con los paquetes de `requirements.txt` (pandas 2.2.3, numpy 2.1.3, statsmodels 0.14.4,
@@ -983,6 +1000,7 @@ tablas del documento de trabajo están en `contenido.py`; las tablas de H2 y H9 
   errores robustos (Newey-West en series de tiempo; agrupados por banco en el panel de bancos).
 - Efectos de H2 en % de la media de la dependiente por un desvío estándar del shock. Efectos de H9 en puntos
   porcentuales del activo de noviembre de 2023 o en 100 × log, por un desvío de exposición.
-- A = Post-default + Cepo I + Flotación; B = Cepo II + Bandas.
+- A = Post-default + Cepo I + Liberación cambiaria; B = Cepo II + Bandas. Los notebooks conservan el rótulo anterior,
+  `flotacion`, para el período dic-2015 a ago-2019.
 """)
     return D.html()

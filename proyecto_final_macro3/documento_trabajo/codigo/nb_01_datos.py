@@ -128,7 +128,7 @@ convertibilidad, cuando los pasivos remunerados del BCRA casi no existían como 
 
 Los dos grupos que se comparan en todas las estimaciones son:
 
-- **Grupo A, 2002–2019:** posdefault, primer cepo y flotación (tasas de mercado, al menos en parte).
+- **Grupo A, 2002–2019:** posdefault, primer cepo y liberación cambiaria (tasas de mercado, al menos en parte).
 - **Grupo B, 2019–2026:** segundo cepo y bandas (tasa administrada, represión financiera).
 """)
 
@@ -142,7 +142,7 @@ reg_tab = pd.DataFrame({"Desde": reg["ini"].dt.strftime("%m/%Y").values, "Hasta"
                        index=pd.Index([NOMBRES_REG[r] for r in reg["r"]], name="Régimen"))
 tabla_latex(reg_tab, "Tabla 1.2. Regímenes cambiarios en el panel mensual", "t1_2_regimenes", dec=0, alinear="rrrl",
             nota="Fechas de corte en armonizar_datos.py: salida de la convertibilidad (ene-2002), primer cepo "
-                 "(nov-2011), flotación (17-dic-2015), segundo cepo (2-sep-2019) y bandas (11-abr-2025).")
+                 "(nov-2011), liberación cambiaria (17-dic-2015), segundo cepo (2-sep-2019) y bandas (11-abr-2025).")
 """)
 
 md(r"""
@@ -199,7 +199,7 @@ tiene 12.
 **Qué muestran.** El REM tiene un **hueco de septiembre de 2012 a mayo de 2016**: 2013, 2014 y 2015 tienen cero meses.
 En ese tramo no existe la tasa real *ex ante* y **no se rellena** con la inflación observada, porque eso sería otra
 variable (una tasa real *ex post* o con expectativas adaptativas). La consecuencia práctica es que la sub-muestra
-2002–2019 del eslabón 2 pierde casi todo el primer cepo y el comienzo de la flotación. La diferencia entre
+2002–2019 del eslabón 2 pierde casi todo el primer cepo y el comienzo de la liberación cambiaria. La diferencia entre
 `ell_t_bcra` y la suma de componentes es cero: la variable está bien construida.
 """)
 
@@ -248,7 +248,7 @@ d1 = pd.DataFrame({"ratio": (pm["ell_t_bcra"] / pm["prestamos_sector_privado"] *
                    "cred": pm["prestamos_sector_privado_real_ipc_empalmado"]}).loc["2004":"2026-06"].resample("QE").mean()
 d1["cred"] = d1["cred"] / d1["cred"].iloc[0] * 100
 REGIMENES_FIG = [("Post-default", "2004-01-01", "2011-11-01"), ("Cepo I", "2011-11-01", "2015-12-17"),
-                 ("Flotación", "2015-12-17", "2019-09-02"), ("Cepo II", "2019-09-02", "2025-04-11"),
+                 ("Liberación", "2015-12-17", "2019-09-02"), ("Cepo II", "2019-09-02", "2025-04-11"),
                  ("Bandas", "2025-04-11", "2026-06-30")]
 fig, axes = plt.subplots(2, 1, figsize=(6.5, 4.6), sharex=True)
 for ax, (col, color, titulo, ylab) in zip(axes, [
@@ -283,7 +283,7 @@ tabla_latex(tab, "Tabla 1.4. Los números de la Figura 1", "t1_4_fig1", dec=1, a
             nota="Ratio en %; crédito como índice 2004-T1 = 100. Promedios trimestrales.")
 anotar("Datos", "Pico del ratio deuda remunerada / crédito privado (%)", d1["ratio"].max(), 140, "§1: 'cerca de 140% en 2023'")
 anotar("Datos", "Crédito real 2023-T4 / máximo 2018 (%)", 100 * cr.loc["2023-10":"2023-12"].mean() / cr.loc[:"2019"].max(),
-       44, "§1: 'menos de la mitad (44%) de su máximo de 2018'")
+       42, "§1: 'menos de la mitad (42%) de su máximo de 2018'")
 """)
 
 md(r"""

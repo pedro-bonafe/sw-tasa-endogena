@@ -291,3 +291,13 @@ h=0..6 antes de 2019 y nada en Cepo II + Bandas, igual que con la BADLAR.
 
 **Lectura:** el canal de precio no depende de usar una tasa pasiva. La objeción de la consulta al profesor queda
 respondida.
+
+---
+
+## 2026-12-22 — Corrección del deflactor de los stocks reales
+
+Detalle del error en `../H9/hallazgos.md` y en `../datos/paneles/metodologia_limpieza_armonizacion.md` §8.2. En H2 solo cambia
+el crédito como dependiente: tasa real 0.1 / −4.2*** / 1.4 y stock −2.1 / 5.4*** / −6.6*** (agrupada / hasta 2019 / 2019–2026,
+% de la media por desvío estándar). La proyección local en el segundo cepo es negativa y significativa para h = 0…7 (antes 0…8),
+con mínimo de −17.7 % en h = 4, y si la muestra se corta en 2023-T4 queda entre −2.5 y +0.9. La especificación base de la FBKF no cambia; las
+que llevan crédito como control se mueven en décimas de punto (−5.5 → −5.7 % en la agrupada) sin cambiar de significancia al 5 %.

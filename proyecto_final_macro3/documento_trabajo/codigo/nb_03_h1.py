@@ -148,7 +148,7 @@ tabla_latex(t33, "Tabla 3.2. BADLAR: el efecto de la deuda por régimen, en dife
             negrita=pd.DataFrame({c: [c == "p" and x != "Agrupada" for x in t33["Muestra"]] for c in t33.columns}, index=t33.index),
             nota="Controles: un rezago de la BADLAR, tasa de la Fed, materias primas y EMBI; regresores estandarizados. "
                  "p de MCO (con el rezago de la dependiente el DW del panel diario está cerca de 2). "
-                 "2002–2019: posdefault, primer cepo y flotación; 2019–2026: segundo cepo y bandas.")
+                 "2002–2019: posdefault, primer cepo y liberación cambiaria; 2019–2026: segundo cepo y bandas.")
 for k, v, ref in [(("Stock en nivel, diaria", "2002–2019"), 0.38, "tabla de φ del apéndice: n.s. (p=0,38)"),
                   (("Stock en nivel, diaria", "2019–2026"), 0.26, "tabla de φ del apéndice: n.s. (p=0,26)"),
                   (("Stock en diferencias, diaria", "2002–2019"), 0.29, "tabla de φ del apéndice: p=0,29"),

@@ -335,7 +335,7 @@ for ax, (titulo, tabla, mues) in zip(axes, paneles):
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)
     ax.tick_params(axis="y", length=0)
-axes[0].set_yticks(range(3)); axes[0].set_yticklabels(["Agrupada", "Post-default +\nCepo I + Flotación", "Cepo II +\nBandas"])
+axes[0].set_yticks(range(3)); axes[0].set_yticklabels(["Agrupada", "Post-default +\nCepo I + Liberación", "Cepo II +\nBandas"])
 axes[0].invert_yaxis()
 h, l = axes[0].get_legend_handles_labels()
 fig.legend(h, l, loc="upper center", ncol=2, frameon=False, bbox_to_anchor=(0.55, 1.08), fontsize=8.5)
@@ -394,7 +394,7 @@ PANELES_LP = [("(a) FBKF real (deflactor INDEC) ante\nun aumento de la tasa real
               ("(b) Crédito privado real ante un\naumento de la deuda remunerada", PR, "ell_t_pc")]
 fig, axes = plt.subplots(1, 2, figsize=(6.8, 3.0))
 for ax, (titulo, dep, shock) in zip(axes, PANELES_LP):
-    for m, (color, mk, dx, et) in {"2006–2019": (AZUL, "o", -0.08, "Post-default + Cepo I + Flotación"),
+    for m, (color, mk, dx, et) in {"2006–2019": (AZUL, "o", -0.08, "Post-default + Cepo I + Liberación"),
                                    "2019–2024": (ROJO, "s", 0.08, "Cepo II + Bandas")}.items():
         t = proyeccion_local(dep, shock, regimenes=MUESTRAS[m]); x = t["h"] + dx
         ax.fill_between(x, t["efecto_%media"] - t["ic95_%media"], t["efecto_%media"] + t["ic95_%media"], color=color, alpha=0.12, lw=0)

@@ -9,7 +9,8 @@ A doctoral thesis chapter in macroeconomics: a theoretical extension of the Sarg
 (1981) "unpleasant monetarist arithmetic" model to emerging economies, adding an endogenous
 sovereign risk premium (r_t = r̄ + φ·b_{t-1}), an endogenous fiscal deficit (d_t = d̄ + γ·r_{t-1}),
 and a sterilization parameter z. This produces a second-order quadratic difference equation for
-debt dynamics; the central result is the "Sterilization Trap" (∂b*_max/∂z = -γ/2 < 0) under the
+debt dynamics; the central result is the "Sterilization Trap" (∂b*_max/∂z < 0 wherever b*_max > 0; its first
+term is -γ(1+n)/2, see `teorico/verificacion/`) under the
 resonance-risk condition γφ < 1.
 
 Git repository (initialized 2026-12-01, branch `main`, no remote). `README.md` is the

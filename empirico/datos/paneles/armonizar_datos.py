@@ -324,6 +324,16 @@ def agregar_a_periodo(df_diario: pd.DataFrame, regla: str) -> pd.DataFrame:
     if regla == "QE" and "resultado_primario_spnf" in df.columns:
         out["resultado_primario_spnf"] = df["resultado_primario_spnf"].resample(regla).sum(min_count=3)
 
+    # Reales de los STOCKS: se recalculan con el IPC y la población del propio período. "last" sobre la
+    # columna real ya calculada por día tomaba el último día hábil publicado, que si no es fin de mes
+    # todavía lleva el IPC del mes ANTERIOR (el índice entra el último día calendario): inflaba el valor
+    # real en (1 + inflación del mes), p. ej. 25,5% en dic-2023. Donde no había dato sigue sin haberlo
+    # (notna), y los flujos no se tocan. Corregido el 22-dic-2026.
+    for var in (v for v in VARIABLES_A_DEFLACTAR if v in COLUMNAS_STOCK):
+        for suf, precio in (("ipc_oficial", "ipc_oficial"), ("ipc_empalmado", "ipc_empalmado"), ("cer", "cer_rebasado")):
+            real = out[var] / out["poblacion_interpolada"] / (out[precio] / 100)
+            out[f"{var}_real_{suf}"] = real.where(out[f"{var}_real_{suf}"].notna())
+
     out["delta_ell_bcra_ars"] = out["ell_t_bcra"].diff()
     out = out.reset_index()
     return out

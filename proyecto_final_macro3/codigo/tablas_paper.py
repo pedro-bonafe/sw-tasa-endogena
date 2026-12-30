@@ -81,7 +81,7 @@ def tabla_precio_cantidad():
 \bottomrule
 \end{tabular}
 \begin{tablenotes}\footnotesize
-\item \emph{Notas:} Cada celda es el coeficiente de una regresión distinta de la FBKF real per cápita sobre el shock rezagado un trimestre, un rezago de la FBKF, el EMAE y el tipo de cambio real multilateral, con los regresores estandarizados. El efecto está en \% de la media de la FBKF por un desvío estándar del shock; entre paréntesis, la mitad del intervalo de confianza al 95\%. 2006--2019: posdefault, primer cepo y flotación; 2019--2024: segundo cepo y bandas. La muestra con la tasa real es más corta porque no hay expectativas del REM entre septiembre de 2012 y mayo de 2016. Errores de Newey-West (4 rezagos). La última fila cuenta los horizontes de 0 a 8 trimestres con efecto negativo significativo cuando el shock es la variación de la tasa. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
+\item \emph{Notas:} Cada celda es el coeficiente de una regresión distinta de la FBKF real per cápita sobre el shock rezagado un trimestre, un rezago de la FBKF, el EMAE y el tipo de cambio real multilateral, con los regresores estandarizados. El efecto está en \% de la media de la FBKF por un desvío estándar del shock; entre paréntesis, la mitad del intervalo de confianza al 95\%. 2006--2019: posdefault, primer cepo y liberación cambiaria; 2019--2024: segundo cepo y bandas. La muestra con la tasa real es más corta porque no hay expectativas del REM entre septiembre de 2012 y mayo de 2016. Errores de Newey-West (4 rezagos). La última fila cuenta los horizontes de 0 a 8 trimestres con efecto negativo significativo cuando el shock es la variación de la tasa. $^{***}p<0{,}01$; $^{**}p<0{,}05$; $^{*}p<0{,}1$.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

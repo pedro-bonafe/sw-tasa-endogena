@@ -12,9 +12,10 @@ Full work plan, phases and data list: **`plan_trabajo_crowding_in.md`** (this fo
 
 **Status (2026-12-01): aggregate monthly event study done** (`estudio_eventos_agregado.ipynb`,
 `hallazgos.md`, `resultados/`, figure `../../proyecto_final_macro3/figuras/fig_h9_estudio_eventos.png`).
-Breaks at dic-2023 and jul-2024, controls inflation + EMAE, NW(6). Clean placebo pre-trend;
+Breaks at dic-2023 and jul-2024, controls inflation + EMAE, NW(6). Placebo passes only without trend (with
+trend 3 of 6 months fall outside the band, after the 2026-12-22 deflator fix);
 private real credit ends well above both counterfactuals after jul-2024, but the size
-(+38 to +119 log pts by may-2026) depends on whether the counterfactual extrapolates the
+(+35 to +105 log pts by may-2026) depends on whether the counterfactual extrapolates the
 2022–23 trend, and the aggregate series can't separate the two break dates. Motivation only.
 
 **Bank-level design done (2026-12-01, `estudio_eventos_bancos.ipynb`; data from

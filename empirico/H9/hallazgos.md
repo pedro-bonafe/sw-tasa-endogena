@@ -296,3 +296,28 @@ parte del aumento real de depósitos es en moneda extranjera (+9,6 de +12,3 bill
 y ago-26). **Matiza la frase del paper** ("más compatible con la desinflación y la remonetización"): el término
 dominante es el que comparten un canal de cantidad común a todos los bancos y una recuperación de la demanda de
 crédito, y el diseño por banco no los separa.
+
+---
+
+## 2026-12-22 — Corrección del deflactor de los stocks reales
+
+**Qué pasó:** `armonizar_datos.py` tomaba el último dato diario del stock real. Cuando el último día hábil no era fin de mes, ese
+dato llevaba el IPC del mes anterior e inflaba el crédito real en 1+π. Afectaba 95 meses y 36 trimestres del crédito. Ahora el
+stock se deflacta con el IPC y la población del propio período. Los números de la entrada del 2026-12-01 quedan como registro.
+
+| | (1) | (2) | (3) | (4) |
+|---|---|---|---|---|
+| nivel dic-23 | −23.4*** | −21.4** | −13.7 | −4.8* |
+| pendiente dic-23 | +1.3 | +0.7 | −0.2 | +1.4** |
+| nivel jul-24 | +36.5*** | +37.2*** | +31.5** (p=0.021) | −1.4 |
+| pendiente jul-24 | +2.4* | +3.0 | +3.3 | −1.9*** |
+| Durbin-Watson | 0.63 | 0.64 | 0.66 | 2.35 |
+
+| Desvío (puntos log) | dic-24 | jun-25 | dic-25 | may-26 | Significativo desde | Placebo fuera de banda |
+|---|---|---|---|---|---|---|
+| Con tendencia | +54.8 | +86.3 | +101.4 | +105.1 | jul-2024 | **3 de 6** |
+| Sin tendencia | +10.3 | +31.2 | +36.8 | +35.2 | feb-2025 | 0 de 6 |
+
+**Qué cambia:** el contrafactual con tendencia deja de pasar su placebo. El ruido del deflactor ensanchaba la banda y tapaba
+autocorrelación (DW de 1.25–1.28 a 0.63–0.66). El efecto total de (3) en jul-24 baja de +24 (p=0.03) a +16.2 (p=0.12).
+**Qué no cambia:** el signo y el momento del giro; el diseño por banco, que no usa esta serie.

@@ -80,17 +80,17 @@ tabla_latex(T51, "Tabla 5.1 (tabla de series interrumpidas del apéndice del pap
             nota="Dependiente: 100 × log del crédito privado real per cápita, enero de 2022 a mayo de 2026 (n = 53). "
                  "Saltos en puntos log; pendientes en puntos por mes; todas las columnas con tendencia lineal. "
                  "Errores de Newey-West (6 rezagos) entre paréntesis.")
-for e, ref in [("(1)", 40), ("(3)", 30)]:
+for e, ref in [("(1)", 36.5), ("(3)", 32)]:
     anotar("H9 agregado", f"ITS {e}: salto de nivel en jul-24 (puntos log)",
-           its.query("especificacion == @e and regresor == 'nivel_jul24'")["coef"].iloc[0], ref, "§5.3")
+           its.query("especificacion == @e and regresor == 'nivel_jul24'")["coef"].iloc[0], ref, "§5.3" if e == "(3)" else "tabla de series interrumpidas del apéndice")
 anotar("H9 agregado", "ITS (3): p del salto de jul-24", its.query("especificacion == '(3)' and regresor == 'nivel_jul24'")["p_nw"].iloc[0],
-       0.048, "§5.3: p=0,048")
+       0.021, "§5.3: p=0,021")
 """)
 
 md(r"""
 **Cómo leer la tabla.** Cada columna es una especificación; cada par de filas, un coeficiente con su error estándar
-entre paréntesis. "Nivel, jul-24 = 30" significa que en julio de 2024 el crédito real salta 30 puntos logarítmicos
-(≈ 35 %) por encima de la trayectoria previa. Las filas de abajo marcan qué controles incluye cada columna. Un
+entre paréntesis. "Nivel, jul-24 = 32" significa que en julio de 2024 el crédito real salta 32 puntos logarítmicos
+(≈ 37 %) por encima de la trayectoria previa. Las filas de abajo marcan qué controles incluye cada columna. Un
 Durbin-Watson lejos de 2 indica autocorrelación (por eso los errores son de Newey-West).
 """)
 analisis("H9A_ITS")
@@ -172,8 +172,8 @@ for nombre, t in desvios.items():
 T53 = pd.DataFrame(filas).set_index("Contrafactual")
 tabla_latex(T53, "Tabla 5.3. Placebo y desvío final contra cada contrafactual", "t5_3_contrafactual", alinear="rrrr",
             nota="Desvíos en puntos log. 'Significativo desde': primer mes desde jul-24 en que la banda del 95 % queda por encima de cero.")
-for nombre, ref_ in [("sin tendencia", 38), ("con tendencia", 119)]:
-    anotar("H9 agregado", f"Desvío a may-26, contrafactual {nombre} (puntos log)", desvios[nombre]["desvio"].iloc[-1], ref_, "§5.3: 'entre 38 y 119'")
+for nombre, ref_ in [("sin tendencia", 35), ("con tendencia", 105)]:
+    anotar("H9 agregado", f"Desvío a may-26, contrafactual {nombre} (puntos log)", desvios[nombre]["desvio"].iloc[-1], ref_, "§5.3: 'entre 35 y 105'")
 
 colores = {"con tendencia": AZUL, "sin tendencia": ROJO}
 base = d9.loc["2023-11-30", "y"]

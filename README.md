@@ -31,7 +31,7 @@ descargar nada. El orden importa: las tablas del paper (paso 4) leen los CSV que
 | `teorico/` | Manuscritos LaTeX, `referencias.bib`, material de referencia |
 | `empirico/datos/` | Pipeline de datos: descarga (BCRA, fuentes externas) → paneles armonizados → validación |
 | `empirico/H1` … `empirico/H9` | Un notebook (o más) por hipótesis, más `hallazgos.md` (bitácora) y `resultados/` (tablas CSV) |
-| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/`, `documento_trabajo/` (notebook y HTML de revisión) |
+| `proyecto_final_macro3/` | Paper de Macroeconomía III: `paper.tex`, `codigo/`, `figuras/`, `documento_trabajo/` (notebook y HTML de revisión), `documento_trabajo_2018/` (ídem, crisis de 2018), `crisis_2018/` y `comentarios_profesor/` (datos, scripts e informes) |
 | `scripts empiricos/` | Reservada: acá van las versiones normalizadas de los scripts cuando termine el análisis empírico |
 
 ## Requisitos
@@ -169,6 +169,23 @@ Si se reconstruyen los paneles o se edita el paper, revisar los textos de `anali
 pestaña de conciliación. El HTML pesa ~3,6 MB: para verlo en el navegador del escritorio, abrirlo directamente
 o servir la carpeta con `python -m http.server`.
 
+### Documento de trabajo sobre la crisis de 2018
+
+`proyecto_final_macro3/documento_trabajo_2018/` extiende el paper a la crisis de 2018 y a los comentarios del
+profesor: datos nuevos y su verificación, marco conceptual, qué pasó en 2018, tenedor de los pasivos remunerados,
+réplica de Gallacher, Granados y Mann (2024), 2018 contra 2024, diseño por banco (fusiones, crédito por moneda,
+encajes de 2018) y correcciones propuestas. Usa los paneles y los datos ya bajados en `crisis_2018/datos/` y
+`comentarios_profesor/datos/`; no modifica el paper ni los paneles.
+
+```
+python proyecto_final_macro3/documento_trabajo_2018/codigo/construir_notebook.py   # arma y ejecuta (~1,5 min)
+python proyecto_final_macro3/documento_trabajo_2018/codigo/armar_html.py           # HTML autocontenido
+```
+
+El `.ipynb` se genera desde `codigo/nb_0*.py` y `codigo/analisis.py` (cita números: revisarlo si cambian los
+datos). `comun_*.py` son copias de las funciones y la estética de `documento_trabajo/`. No está publicado en
+GitHub Pages.
+
 ## Paso 4 — Manuscrito de tesis
 
 Desde `teorico/manuscritos/`:
@@ -176,6 +193,19 @@ Desde `teorico/manuscritos/`:
 ```
 python compilacion.py     # pdflatex → biber → pdflatex → pdflatex
 ```
+
+### Verificación simbólica del modelo
+
+`teorico/verificacion/verificacion_simbolica_SW.ipynb` rederiva con sympy, desde las primitivas, la ley de movimiento con
+esterilización, los equilibrios $b^*_{\min}$ y $b^*_{\max}$, su estabilidad, $\partial b^*_{\max}/\partial z$, el umbral $z^*$ y el $z$
+crítico, y documenta en LaTeX las correcciones aplicadas al manuscrito el 11-dic-2026 (ec. 741, Proposición de la trampa de
+la esterilización, ec. 796–809). Incluye barridos numéricos al azar (semillas fijas). Se ejecuta con
+
+```
+cd teorico/verificacion && jupyter nbconvert --to notebook --execute --inplace verificacion_simbolica_SW.ipynb
+```
+
+Necesita `sympy` (se corrió con sympy 1.14.0 y numpy 2.2.6). Las celdas comparten estado: ejecutarlas en orden.
 
 ## Notas para quien replique
 

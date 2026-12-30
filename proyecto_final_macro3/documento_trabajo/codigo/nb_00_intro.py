@@ -192,7 +192,7 @@ plt.rcParams.update({"font.family": "serif", "font.size": 9, "axes.edgecolor": M
 MESES = "ene feb mar abr may jun jul ago sep oct nov dic".split()
 fmt_mes = FuncFormatter(lambda x, _: (lambda f: f"{MESES[f.month - 1]}-{f.year % 100:02d}")(mdates.num2date(x)))
 NOMBRES_REG = {"convertibilidad": "Convertibilidad", "post_default": "Post-default", "cepo_i": "Cepo I",
-               "flotacion": "Flotación", "cepo_ii": "Cepo II", "bandas": "Bandas"}
+               "flotacion": "Liberación cambiaria", "cepo_ii": "Cepo II", "bandas": "Bandas"}
 
 def limpiar(ax, ejes=("top", "right")):
     for s in ejes:
